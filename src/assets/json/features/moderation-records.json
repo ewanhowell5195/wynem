@@ -95,8 +95,8 @@
           ["Member", "<@TheAnnoying>"],
           ["Moderator", "<@Ewan>"],
           ["Reason", "Spamming in chat"],
-          ["Total warnings", "1"],
-          ["Total timeouts", "0"]
+          ["Total warnings", "1", true],
+          ["Total timeouts", "0", true]
         ],
         "footer": ["987654321098765432"],
         "timestamp": "Today at 12:34"

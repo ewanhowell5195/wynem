@@ -71,8 +71,8 @@
           ["Member", "<@TheAnnoying> - `theannoying`"],
           ["Roles they had", "<@&Minecrafter>, <@&Member>"],
           ["Source", "Auto-ban channel"],
-          ["Total warnings", "0"],
-          ["Total timeouts", "0"]
+          ["Total warnings", "0", true],
+          ["Total timeouts", "0", true]
         ],
         "footer": ["987654321098765432"],
         "timestamp": "Today at 12:34"
