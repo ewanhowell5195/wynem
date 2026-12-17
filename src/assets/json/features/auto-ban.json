@@ -60,6 +60,24 @@
       ]
     },
     "The unban that follows is logged with the reason `Unbanned as part of compromised account kick process`.",
+    "The removal is logged with the `moderation-ban` log type, along with the roles the member had:",
+    {
+      "type": "embed",
+      "data": {
+        "colour": "#FEE75C",
+        "author": ["Compromised member removed", "/assets/images/icons/warning_yellow.webp"],
+        "thumbnail": "/assets/images/avatars/theannoying.webp",
+        "fields": [
+          ["Member", "<@TheAnnoying> - `theannoying`"],
+          ["Roles they had", "<@&Minecrafter>, <@&Member>"],
+          ["Source", "Auto-ban channel"],
+          ["Total warnings", "0"],
+          ["Total timeouts", "0"]
+        ],
+        "footer": ["987654321098765432"],
+        "timestamp": "Today at 12:34"
+      }
+    },
     {
       "type": "heading",
       "text": "Exemptions"
