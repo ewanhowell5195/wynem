@@ -3270,11 +3270,14 @@
               "extra": [
                 {
                   "title": "Supported models",
-                  "description": "\n\n**Entities**\n`allay` `armor_stand` `axolotl` `banner` `bat` `bed` `bee` `bell` `blaze` `boat` `cape` `cat` `cave_spider` `chest` `chest_boat` `chest_large` `chest_minecart` `chicken` `cod` `command_block_minecart` `conduit` `cow` `creeper` `creeper_head` `dolphin` `donkey` `dragon` `dragon_head` `drowned` `elder_guardian` `enchanting_book` `enderman` `endermite` `ender_chest` `ender_dragon` `end_crystal` `evoker` `evoker_fangs` `fox` `frog` `frog_tongue` `furnace_minecart` `ghast` `giant` `glow_squid` `goat` `guardian` `hoglin` `hopper_minecart` `horse` `husk` `illusioner` `iron_golem` `lead_knot` `lectern_book` `llama` `llama_spit` `magma_cube` `minecart` `mooshroom` `mule` `ocelot` `panda` `parrot` `phantom` `pig` `piglin` `piglin_brute` `salmon` `sheep` `shulker` `shulker_box` `shulker_bullet` `skeleton` `skeleton_head` `skeleton_horse` `slime` `spawner_minecart` `spider` `squid` `stray` `tadpole` `tnt_minecart` `trader_llama` `trapped_chest` `trapped_chest_large` `turtle` `villager` `vindicator` `wandering_trader` `warden` `witch` `wither` `wither_skeleton` `wither_skeleton_head` `wither_skull` `wolf` `zoglin` `zombie` `zombie_head` `zombie_horse` `zombified_piglin`",
                   "fields": [
                     [
                       "Blocks",
                       "`crop` `cube` `cube_sides` `cube_tiled` `tree`"
+                    ],
+                    [
+                      "Entities",
+                      "`allay` `armor_stand` `axolotl` `banner` `bat` `bed` `bee` `bell` `blaze` `boat` `cape` `cat` `cave_spider` `chest` `chest_boat` `chest_large` `chest_minecart` `chicken` `cod` `command_block_minecart` `conduit` `cow` `creeper` `creeper_head` `dolphin` `donkey` `dragon` `dragon_head` `drowned` `elder_guardian` `enchanting_book` `enderman` `endermite` `ender_chest` `ender_dragon` `end_crystal` `evoker` `evoker_fangs` `fox` `frog` `frog_tongue` `furnace_minecart` `ghast` `giant` `glow_squid` `goat` `guardian` `hoglin` `hopper_minecart` `horse` `husk` `illusioner` `iron_golem` `lead_knot` `lectern_book` `llama` `llama_spit` `magma_cube` `minecart` `mooshroom` `mule` `ocelot` `panda` `parrot` `phantom` `pig` `piglin` `piglin_brute` `salmon` `sheep` `shulker` `shulker_box` `shulker_bullet` `skeleton` `skeleton_head` `skeleton_horse` `slime` `spawner_minecart` `spider` `squid` `stray` `tadpole` `tnt_minecart` `trader_llama` `trapped_chest` `trapped_chest_large` `turtle` `villager` `vindicator` `wandering_trader` `warden` `witch` `wither` `wither_skeleton` `wither_skeleton_head` `wither_skull` `wolf` `zoglin` `zombie` `zombie_head` `zombie_horse` `zombified_piglin`"
                     ],
                     [
                       "Fun",
@@ -3284,7 +3287,8 @@
                       "Player",
                       "`cape_elytra` `cape_elytra_slim` `player` `player_back` `player_back_slim` `player_buff` `player_buff_slim` `player_dance` `player_dance_slim` `player_flop` `player_flop_slim` `player_floss` `player_floss_slim` `player_gigachad` `player_gigachad_slim` `player_head` `player_maid` `player_maid_slim` `player_rotate` `player_rotate_slim` `player_round` `player_slim` `player_spin` `player_spin_slim` `player_squish` `player_squish_slim` `player_wave` `player_wave_slim`"
                     ]
-                  ]
+                  ],
+                  "collapsible": true
                 }
               ],
               "slashCommand": "minecraft/rendermodel"
@@ -4481,7 +4485,7 @@
                     "voicecleanup"
                   ],
                   "description": [
-                    "Toggles whether messages sent in a voice channel's chat are deleted while nobody is in the voice channel.",
+                    "Toggles whether messages in a voice channel's chat are deleted while nobody is in the voice channel.",
                     "Members that spam in the channel get timed out."
                   ],
                   "permissions": [
@@ -5676,7 +5680,7 @@
                   "arguments": [
                     {
                       "name": "prefix",
-                      "description": "The new prefix to use"
+                      "description": "The new prefix to use, or \"reset\" to restore the default"
                     }
                   ],
                   "permissions": [
@@ -11437,7 +11441,7 @@
                 },
                 "voicechatcleanup": {
                   "description": [
-                    "Toggles whether messages sent in a voice channel's chat are deleted while nobody is in the voice channel.",
+                    "Toggles whether messages in a voice channel's chat are deleted while nobody is in the voice channel.",
                     "Members that spam in the channel get timed out."
                   ],
                   "permissions": [
