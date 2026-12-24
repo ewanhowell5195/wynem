@@ -1,0 +1,63 @@
+<script setup>
+  import { computed } from "vue"
+  import BotText from "./BotText.vue"
+  import { inputs } from "./inputs.js"
+
+  const props = defineProps({ field: Object, name: String, description: String, error: Object })
+
+  const value = defineModel()
+
+  const input = computed(() => Object.hasOwn(inputs, props.field.input) ? inputs[props.field.input] : null)
+</script>
+
+<template>
+  <div class="field" :class="{ inline: input?.inline }">
+    <div class="about">
+      <div class="name">{{ name }}</div>
+      <div v-if="description" class="description">{{ description }}</div>
+    </div>
+    <div class="control">
+      <component :is="input.component" v-if="input" v-model="value" v-bind="input.props(field, name)" :invalid="input.inline ? null : !!error" />
+      <div v-else class="description">This setting can't be changed here yet</div>
+      <BotText v-if="error" class="error" role="alert" :text="error.description ?? error.title" />
+    </div>
+  </div>
+</template>
+
+<style lang="stylus" scoped>
+  .field
+    display: flex
+    align-items: center
+    gap: 12px 32px
+
+  .about
+    flex: 1
+    min-width: 0
+
+  .name
+    font-size: 1.1rem
+    font-weight: 700
+
+  .description
+    margin-top: 4px
+    color: var(--dc-text-muted)
+
+  .control
+    width: 320px
+    flex-shrink: 0
+
+  .inline .control
+    width: auto
+
+  .error
+    margin-top: 8px
+    color: var(--dc-required)
+
+  @media only screen and (max-width: 768px)
+    .field:not(.inline)
+      flex-direction: column
+      align-items: stretch
+
+      .control
+        width: auto
+</style>

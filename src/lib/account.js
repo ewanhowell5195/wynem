@@ -16,9 +16,9 @@ function setAccount(value) {
   localStorage.setItem("user", JSON.stringify(value.user))
 }
 
-async function request(path = "", options) {
+export async function request(path = "", options) {
   const r = await fetch(API + path, Object.assign({ credentials: "include" }, options))
-  if (!r.ok) throw new Error(`/account${path} answered ${r.status}`)
+  if (!r.ok) throw Object.assign(new Error(`/account${path} answered ${r.status}`), { status: r.status })
   return r
 }
 
