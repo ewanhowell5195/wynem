@@ -196,16 +196,37 @@
           "content": [
             "To view a list of every FAQ in the server, use the <command:faq|faq> command with no arguments. The FAQ viewing commands can be used by anyone.",
             {
-              "type": "embed",
+              "type": "components",
               "data": {
-                "author": ["FAQ", "/assets/images/icons/faq.webp"],
-                "description": "Use the command <command:faq [category] [id]|faq category:[category] id:[id]> to view a specific FAQ entry",
-                "fields": [
-                  ["Getting Started", "`download`, `install`"],
-                  ["Resource packs", "`cem`, `emissive`"]
+                "topLevel": true,
+                "components": [
+                  {
+                    "type": "container",
+                    "accent": true,
+                    "components": [
+                      "## FAQ\nUse the command <command:faq [category] [id]|faq category:[category] id:[id]> to view a specific FAQ entry",
+                      {
+                        "type": "collapsible",
+                        "items": [
+                          {
+                            "label": "Getting Started",
+                            "description": "2 FAQs",
+                            "expanded": true,
+                            "components": ["`download`, `install`"]
+                          },
+                          {
+                            "label": "Resource Packs",
+                            "description": "2 FAQs",
+                            "components": ["`cem`, `emissive`"]
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 ]
               }
             },
+            "Press a category to open it and see its FAQs.",
             "To view a specific FAQ, provide its ID, or its category and ID together.\nFor example: <command:faq download|faq category:getting-started id:download>",
             {
               "type": "embed",
