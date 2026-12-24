@@ -33,6 +33,9 @@
       <h3>User Settings:</h3>
       <p>Your chosen text to speech language and your command usage statistics are stored in a local database on the bot server.</p>
       <p>If a user is banned from using Wynem for abuse, their user ID is stored in a local database on the bot server with a flag that blocks them from using the bot.</p>
+      <h3>Dashboard:</h3>
+      <p>When you sign in to the dashboard on Wynem's website, your user ID and an encrypted Discord access token are stored in a local database on the bot server, and a cookie is saved in your browser to keep you signed in, along with a copy of your display name and profile picture. Your sign-in is deleted when you sign out, and stops working after 7 days.</p>
+      <p>The access token is only used to identify you and to see which servers you can manage. Your list of servers is never stored in the database.</p>
       <h3>Custom Commands:</h3>
       <p>Personal and server custom commands, including their names, descriptions, aliases, and content, are stored in a local database on the bot server. Personal custom commands are kept until you remove them, and server custom commands are kept until they are removed or Wynem is removed from the server.</p>
       <p>Custom commands are not private: anyone can view any personal or server custom command, including its code, and copy it into their own server.</p>

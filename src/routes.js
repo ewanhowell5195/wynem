@@ -58,6 +58,14 @@ export default [
   },
   { path: "/features/:name([^/.]+)", page: "feature" },
   {
+    path: "/dashboard/:id([0-9]+|personal)?",
+    page: "dashboard",
+    meta: {
+      title: "Dashboard - Wynem",
+      description: "Manage Wynem in your servers"
+    }
+  },
+  {
     path: "/embeds",
     page: "embeds",
     meta: {

@@ -4,6 +4,7 @@
   import { inviteBot } from "./lib/utils.js"
   import Link from "./components/Link.vue"
   import Icon from "./components/Icon.js"
+  import AccountButton from "./components/AccountButton.vue"
 
   const sidebarActive = ref(false)
   const sidebar = ref()
@@ -57,9 +58,11 @@
       </Link>
       <Link class="page-button" :class="{ selected: site.selected === '/features' }" to="/features"><span>Features</span></Link>
       <Link class="page-button" :class="{ selected: site.selected === '/commands' }" to="/commands"><span>Commands</span></Link>
+      <Link class="page-button" :class="{ selected: site.selected === '/dashboard' }" to="/dashboard"><span>Dashboard</span></Link>
       <div class="spacer"></div>
       <a class="page-button" href="https://invite.wynem.com/" target="_blank" @click="inviteBot"><span>Invite Wynem</span></a>
-      <a class="page-button" href="https://discord.wynem.com/" target="_blank"><span>Discord Server</span></a>
+      <a class="page-button hide-narrow" href="https://discord.wynem.com/" target="_blank"><span>Discord Server</span></a>
+      <AccountButton />
     </div>
     <div class="sidebar-button hamburger-container outside" :class="{ active: sidebarActive }" ref="sidebarButton" @click="sidebarActive = !sidebarActive">
       <div class="hamburger">
@@ -72,6 +75,7 @@
     <div class="line"></div>
     <Link class="page-button" :class="{ selected: site.selected === '/features' }" to="/features"><span>Features</span></Link>
     <Link class="page-button" :class="{ selected: site.selected === '/commands' }" to="/commands"><span>Commands</span></Link>
+    <Link class="page-button" :class="{ selected: site.selected === '/dashboard' }" to="/dashboard"><span>Dashboard</span></Link>
     <div class="line"></div>
     <a class="page-button" href="https://invite.wynem.com/" target="_blank" @click="inviteBot"><span>Invite Wynem</span></a>
     <a class="page-button" href="https://discord.wynem.com/" target="_blank"><span>Discord Server</span></a>
