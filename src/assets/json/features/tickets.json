@@ -454,16 +454,41 @@
           "name": "Viewing Ticket Types",
           "content": [
             "If you have the permissions to manage the tickets system in the bot, you are able to use the <code class=\"command prefix\">e!viewtickets</code><code class=\"command slash\">/server viewtickets</code> command to view the ticket types.",
-            "Using the command without any arguments will show you a list of the current ticket types.",
+            "Using the command without any arguments will show you a list of the current ticket types. Press a ticket type to open it and see its details.",
             {
-              "type": "embed",
+              "type": "components",
               "data": {
-                "author": ["Tickets", "/assets/images/icons/faq.webp"],
-                "description": "Tickets are enabled in <#tickets> and the role for handling tickets is <@&Support>",
-                "fields": [["Ticket types", "`Ban Appeal`, `Ban Application`"]]
+                "topLevel": true,
+                "components": [
+                  {
+                    "type": "container",
+                    "accent": true,
+                    "components": [
+                      "## Tickets\nTickets are enabled in <#tickets> and the role for handling tickets is <@&Support>",
+                      "### Ticket types",
+                      {
+                        "type": "collapsible",
+                        "items": [
+                          {
+                            "label": "Ban Appeal",
+                            "description": "You would like to submit a ban appeal",
+                            "expanded": true,
+                            "components": ["**ID:** Ban Appeal\n**Mode:** Create\n**Sort priority:** 0\n\n**Text entry 1:** `Discord Username`\n**Placeholder:** `Your banned Discord account username`\n-# Required, single line, minimum length `3`\n\n**Text entry 2:** `Why were you banned?`\n**Placeholder:** `What was the reason that you were banned?`\n-# Required, multi-line, minimum length `32`\n\n**Text entry 3:** `Why should you be unbanned?`\n**Placeholder:** `For what reason should you be unbanned?`\n-# Required, multi-line, minimum length `3`"]
+                          },
+                          {
+                            "label": "Ban Application",
+                            "description": "You would like to get banned",
+                            "components": ["**ID:** Ban Application\n**Mode:** Deny\n**Sort priority:** 0\n\n**Denial title:** Unable to create ban application\n**Denial message:**\n> You can get banned without making a ticket"]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             },
-            "To view a specific ticket type, use the command <code class=\"command prefix\">e!viewtickets [type]</code><code class=\"command slash\">/server viewtickets ticket-type:[type]</code> command. For example: <code class=\"command prefix\">e!viewtickets Ban Appeal</code><code class=\"command slash\">/server viewtickets ticket-type:Ban Appeal</code>",
+            "If there are too many ticket types to fit in one message, arrow buttons appear so you can move between the pages.",
+            "To view just one ticket type, use the <code class=\"command prefix\">e!viewtickets [type]</code><code class=\"command slash\">/server viewtickets ticket-type:[type]</code> command. For example: <code class=\"command prefix\">e!viewtickets Ban Appeal</code><code class=\"command slash\">/server viewtickets ticket-type:Ban Appeal</code>",
             {
               "type": "embed",
               "data": {
