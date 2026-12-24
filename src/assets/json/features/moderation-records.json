@@ -378,15 +378,58 @@
                         "text": "## Member records\n**Records for** <@TheAnnoying>\n\n**Total records:** 3\n**Total notes:** 1\n**Total warnings:** 1\n**Total timeouts:** 1",
                         "thumbnail": "/assets/images/avatars/theannoying.webp"
                       },
-                      "### <:warn:> Warning\n**Given by <@Ewan> on <t:18 May 2025>\nReason:**\n> Spamming in chat\nRecord ID: `1`",
-                      "### <:mute:> Timeout\n**Given by <@Ewan> on <t:12 June 2025> for `3 days`\nReason:**\n> Continued spamming\nRecord ID: `2`",
-                      "### <:pencil:> Note\n**Given by <@Ewan> on <t:3 July 2025>\nNote:**\n> Keep an eye on this member\nRecord ID: `3`",
+                      {
+                        "type": "collapsible",
+                        "items": [
+                          {
+                            "label": "Note on 3 July 2025",
+                            "description": "Keep an eye on this member",
+                            "components": [{
+                              "type": "section",
+                              "text": "**Given by <@Ewan> on <t:3 July 2025>\nNote:**\n> Keep an eye on this member\nRecord ID: `3`",
+                              "button": {
+                                "label": "Delete",
+                                "emoji": "bin",
+                                "style": "red"
+                              }
+                            }]
+                          },
+                          {
+                            "label": "Timeout on 12 June 2025",
+                            "description": "Continued spamming",
+                            "expanded": true,
+                            "components": [{
+                              "type": "section",
+                              "text": "**Given by <@Ewan> on <t:12 June 2025> for `3 days`\nReason:**\n> Continued spamming\nRecord ID: `2`",
+                              "button": {
+                                "label": "Delete",
+                                "emoji": "bin",
+                                "style": "red"
+                              }
+                            }]
+                          },
+                          {
+                            "label": "Warning on 18 May 2025",
+                            "description": "Spamming in chat",
+                            "components": [{
+                              "type": "section",
+                              "text": "**Given by <@Ewan> on <t:18 May 2025>\nReason:**\n> Spamming in chat\nRecord ID: `1`",
+                              "button": {
+                                "label": "Delete",
+                                "emoji": "bin",
+                                "style": "red"
+                              }
+                            }]
+                          }
+                        ]
+                      },
                       "-# User ID: 987654321098765432"
                     ]
                   },
                   {
                     "type": "row",
                     "buttons": [{
+                      "label": "Delete all",
                       "emoji": "bin",
                       "style": "red"
                     }]
@@ -394,7 +437,7 @@
                 ]
               }
             },
-            "Records are shown `5` to a page. If a member has more than `5` records, arrow buttons appear so you can move between the pages.",
+            "Press a record to open it and see the full details. Records are shown `5` to a page, newest first. If a member has more than `5` records, arrow buttons appear so you can move between the pages.",
             "If the member has no records, you will be told instead.",
             {
               "type": "embed",
@@ -403,17 +446,26 @@
                 "description": "<@TheAnnoying> does not have any records"
               }
             },
-            "To delete records, press the red bin button. A modal will appear where you can enter the ID of the record to delete, shown under each record, or `ALL` to delete every record.",
+            "To delete a record, open it and press its `Delete` button. You will privately be asked to confirm first.",
             {
-              "type": "modal",
+              "type": "embed",
               "data": {
-                "title": "Delete record",
-                "rows": [
-                  ["Record ID", "The record ID to delete, or \"ALL\" to delete all records", true]
+                "warning": true,
+                "description": "Are you sure you want to delete the record with the ID of `2` for <@TheAnnoying>?\n\nThis action cannot be undone",
+                "buttons": [
+                  {
+                    "label": "Confirm",
+                    "emoji": "tick",
+                    "style": "red"
+                  },
+                  {
+                    "label": "Cancel",
+                    "emoji": "cross"
+                  }
                 ]
               }
             },
-            "After submitting a record ID, you will privately be told the record was deleted, and the records view will update.",
+            "After confirming, the record will be deleted and the records view will update.",
             {
               "type": "embed",
               "data": {
@@ -421,7 +473,7 @@
                 "description": "The record with the ID of `2` has been deleted"
               }
             },
-            "When deleting all records, you will privately be asked to confirm first.",
+            "If a member has more than one record, you can press the `Delete all` button to delete every record. You will privately be asked to confirm this too.",
             {
               "type": "embed",
               "data": {

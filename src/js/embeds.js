@@ -192,6 +192,19 @@ export function makeComponents($, parent, data, args = {}) {
       } else if (item.type === "row") {
         const row = E("div").addClass("cv2-buttons").appendTo(target)
         for (const button of item.buttons ?? []) row.append(makeButton($, button))
+      } else if (item.type === "collapsible") {
+        const collapsible = E("div").addClass("cv2-collapsible").appendTo(target)
+        for (const entry of item.items) {
+          const entryEl = E("div").addClass(`cv2-collapsible-item${entry.expanded ? " expanded" : ""}`).appendTo(collapsible)
+          E("div").addClass("cv2-collapsible-header").append(
+            E("div").append(
+              E("div").addClass("cv2-collapsible-label").text(entry.label),
+              entry.description ? E("div").addClass("cv2-collapsible-description").text(entry.description) : undefined
+            ),
+            $("#drop-icon").contents().clone()
+          ).on("click", () => entryEl.toggleClass("expanded")).appendTo(entryEl)
+          renderItems(entry.components, E("div").addClass("cv2-collapsible-content").appendTo(entryEl))
+        }
       } else if (item.type === "select") {
         makeSelect($, target, item)
       } else if (item.type === "gallery" || item.type === "image") {

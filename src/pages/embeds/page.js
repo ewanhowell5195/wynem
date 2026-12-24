@@ -124,7 +124,11 @@ export default class extends Page {
               { label: "Link", url: "https://wynem.com" }
             ] },
             { type: "select", placeholder: "Select inside a container", options: [["Option A", "Description here"], "Option B"] },
-            { type: "file", name: "capture.txt", size: "21 bytes" }
+            { type: "file", name: "capture.txt", size: "21 bytes" },
+            { type: "collapsible", items: [
+              { label: "Expanded item", description: "Description here", expanded: true, components: ["Text display inside a collapsible"] },
+              { label: "Collapsed item", components: [{ type: "section", text: "Section inside a collapsible", button: { label: "Accessory" } }] }
+            ] }
           ] },
           { type: "container", components: ["Container without an accent colour"] }
         ]

@@ -721,6 +721,59 @@ a.anchor, .embed a
   gap: 8px
   flex-wrap: wrap
 
+.cv2-collapsible
+  display: flex
+  flex-direction: column
+  border-radius: 8px
+  border: 1px solid var(--dc-border-strong)
+  overflow: hidden
+
+.cv2-collapsible-item + .cv2-collapsible-item
+  border-top: 1px solid var(--dc-border-strong)
+
+.cv2-collapsible-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 12px
+  padding: 10px 12px
+  cursor: pointer
+  user-select: none
+
+  > div
+    min-width: 0
+
+  svg
+    width: 20px
+    height: 20px
+    flex-shrink: 0
+    fill: var(--dc-text-muted)
+    transition: transform .15s
+
+.cv2-collapsible-label
+  font-weight: 600
+
+.cv2-collapsible-description
+  color: var(--dc-text-muted)
+  font-size: 12px
+  line-height: 16px
+  white-space: nowrap
+  overflow: hidden
+  text-overflow: ellipsis
+
+.cv2-collapsible-content
+  display: none
+  flex-direction: column
+  gap: 8px
+  padding: 2px 12px 12px
+
+.cv2-collapsible-item.expanded
+  .cv2-collapsible-content
+    display: flex
+
+  .cv2-collapsible-header svg
+    transform: rotate(180deg)
+
 .cv2-gallery
   border-radius: 8px
   overflow: hidden
