@@ -11649,8 +11649,7 @@
               "arguments": [
                 {
                   "name": "colour",
-                  "description": "The colour to preview. HEX codes supported",
-                  "required": true
+                  "description": "The colour to preview. HEX codes supported. Defaults to a random colour"
                 }
               ],
               "prefixCommand": "utility/colour"
