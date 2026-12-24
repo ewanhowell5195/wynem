@@ -1,0 +1,38 @@
+.embed-select-container
+  margin-top: 8px
+  position: relative
+  width: 100%
+  max-width: 400px
+
+.embed-select
+  background-color: var(--dc-input-bg)
+  border: 1px solid var(--dc-border-strong)
+  padding: 8px 8px 8px 12px
+  border-radius: 8px
+  display: grid
+  grid-template-columns: minmax(0, 1fr) 18px
+  gap: 8px
+  cursor: pointer
+  align-items: center
+  height: 40px
+  box-sizing: border-box
+  transition: border-color .1s
+  user-select: none
+  font-size: 16px
+  font-weight: 500
+
+  &.active
+    border-color: var(--dc-blurple)
+
+  > div:first-child
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+
+    &.placeholder
+      color: var(--dc-text-soft)
+
+  svg
+    width: 18px
+    height: 18px
+    fill: var(--dc-text)
