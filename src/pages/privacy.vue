@@ -9,7 +9,7 @@
   <Page>
     <div class="container">
       <h1 class="title">Privacy Policy</h1>
-      <p>Last updated: 25 November 2026</p>
+      <p>Last updated: 24 December 2026</p>
       <p>By using the Discord bot Wynem, you agree that you have read and agree to this policy.</p>
       <p>This is our Privacy Policy, which will describe the types of data collected, how it is used, how to opt out of data collection, and how to remove your data.</p>
       <p>The terms "we", "us", and "our" refer to the owner and moderators of Wynem. The terms "bot" and "Wynem" refer to the Discord bot itself. The terms "you" and "your" refer to you, the user.</p>
