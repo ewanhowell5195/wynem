@@ -122,7 +122,12 @@ export default class extends Page {
             { type: "row", buttons: [
               { label: "Row in container", style: "blue" },
               { label: "Danger", style: "red" },
-              { label: "Link", url: "https://wynem.com" }
+              { label: "Link", url: "https://wynem.com" },
+              { menu: [
+                { label: "Menu item", description: "Description here" },
+                { label: "Danger item", emoji: "bin", style: "red" },
+                { label: "Link item", url: "https://wynem.com" }
+              ] }
             ] },
             { type: "select", placeholder: "Select inside a container", options: [["Option A", "Description here"], "Option B"] },
             { type: "file", name: "capture.txt", size: "21 bytes" },

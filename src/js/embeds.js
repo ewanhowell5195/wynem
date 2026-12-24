@@ -3,6 +3,7 @@ const uploadIcon = '<svg viewBox="0 0 24 24"><path d="M11 16 V7.83 L8.41 10.41 L
 const hashIcon = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.25 3.35 8.51 8 H5.21 L4.89 10 H8.19 L7.55 14 H4.25 L3.93 16 H7.23 L6.49 20.65 H8.52 L9.26 16 H13.23 L12.49 20.65 H14.52 L15.26 16 H18.56 L18.88 14 H15.58 L16.22 10 H19.52 L19.84 8 H16.54 L17.28 3.35 H15.25 L14.51 8 H10.54 L11.28 3.35 Z M10.22 10 H14.19 L13.55 14 H9.58 Z"/></svg>'
 const personIcon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3.5 21 a8.5 8.5 0 0 1 17 0 Z" fill="currentColor"/></svg>'
 const roleIcon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="9.5" r="3.2" style="fill: var(--dc-popout)"/><path d="M6 18.5 a6 6 0 0 1 12 0 Z" style="fill: var(--dc-popout)"/></svg>'
+const dotsIcon = '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
 
 function makeChrome($, data, args = {}) {
   let reply, content
@@ -110,7 +111,29 @@ export function makeEmbed($, parent, data, args = {}) {
   parent.append(container)
 }
 
+function makeOverflow(items) {
+  const button = E("div").addClass("embed-button").html(dotsIcon)
+  const menu = E("div").addClass("overflow-menu").append(...items.map(item =>
+    E(item.url ? "a" : "div").attr(item.url ? { href: item.url, target: "_blank" } : {}).addClass(item.style === "red" ? "overflow-red" : "").append(
+      item.emoji ? E("img").attr("src", `/assets/images/emojis/${item.emoji}.webp`) : undefined,
+      E("div").append(
+        E("div").text(item.label),
+        item.description ? E("div").addClass("overflow-description").text(item.description) : undefined
+      )
+    )
+  )).hide()
+  function toggle() {
+    button.toggleClass("active")
+    menu.toggle()
+    if (button.hasClass("active")) openSelects.push([button[0], menu[0]])
+  }
+  button.on("click", toggle)
+  menu.on("click", toggle)
+  return E("div").addClass("overflow-container").append(button, menu)
+}
+
 function makeButton($, button) {
+  if (button.menu) return makeOverflow(button.menu)
   return E(button.url ? "a" : "div").attr(button.url ? { href: button.url, target: "_blank" } : {}).addClass(`embed-button${button.style ? ` embed-button-${button.style}` : ""}${button.disabled ? " disabled" : ""}`).append(
     button.emoji ? E("img").attr("src", `/assets/images/emojis/${button.emoji}.webp`) : undefined,
     button.label ? E("div").text(button.label) : undefined,

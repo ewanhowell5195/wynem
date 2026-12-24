@@ -473,6 +473,65 @@ a.anchor, .embed a
   &:hover
     background-color: var(--dc-red-hover)
 
+// ---------- overflow menus ----------
+
+.overflow-container
+  position: relative
+
+  > .embed-button
+    min-width: 0
+
+    &.active
+      background-color: var(--dc-secondary-hover)
+
+    > svg
+      width: 20px
+      height: 20px
+      margin: 0
+
+.overflow-menu
+  position: absolute
+  top: calc(100% + 8px)
+  left: 0
+  z-index: 2
+  min-width: 180px
+  padding: 8px
+  box-sizing: border-box
+  background-color: var(--dc-popout)
+  border: 1px solid var(--dc-border)
+  border-radius: 8px
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24)
+  user-select: none
+
+  > *
+    display: flex
+    align-items: center
+    gap: 8px
+    padding: 8px
+    border-radius: 4px
+    font-size: 14px
+    font-weight: 500
+    line-height: 18px
+    color: var(--dc-text)
+    text-decoration: none
+    white-space: nowrap
+    cursor: pointer
+
+    &:hover
+      background-color: var(--dc-secondary)
+
+  img
+    width: 18px
+    height: 18px
+
+  .overflow-red
+    color: var(--dc-required)
+
+.overflow-description
+  font-size: 12px
+  line-height: 16px
+  color: var(--dc-text-soft)
+
 // ---------- selects ----------
 
 .embed-selects

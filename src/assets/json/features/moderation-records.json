@@ -429,9 +429,11 @@
                   {
                     "type": "row",
                     "buttons": [{
-                      "label": "Delete all",
-                      "emoji": "bin",
-                      "style": "red"
+                      "menu": [{
+                        "label": "Delete all",
+                        "emoji": "bin",
+                        "style": "red"
+                      }]
                     }]
                   }
                 ]
@@ -473,7 +475,7 @@
                 "description": "The record with the ID of `2` has been deleted"
               }
             },
-            "If a member has more than one record, you can press the `Delete all` button to delete every record. You will privately be asked to confirm this too.",
+            "If a member has more than one record, you can open the `⋯` menu under the records and choose `Delete all` to delete every record. You will privately be asked to confirm this too.",
             {
               "type": "embed",
               "data": {
