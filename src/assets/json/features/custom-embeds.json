@@ -85,7 +85,7 @@
           {
             "label": "Colour",
             "description": "Changes the colour of the bar up the side",
-            "placeholder": "The embed colour"
+            "colour": true
           }
         ]
       }

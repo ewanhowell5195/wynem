@@ -946,6 +946,122 @@ a.anchor, .embed a
 .modal-row .embed-select-container
   max-width: none
 
+.colour-field
+  display: flex
+  padding: 8px 12px
+
+  > svg
+    flex-shrink: 0
+
+  &.active > svg
+    transform: rotate(180deg)
+
+.colour-swatch
+  width: 20px
+  height: 20px
+  flex-shrink: 0
+  box-sizing: border-box
+  border: 1px solid var(--dc-text-muted)
+  border-radius: 4px
+  background: linear-gradient(to bottom right, transparent 50%, var(--dc-text-muted) 50%)
+
+.colour-text
+  flex: 1
+
+  &.placeholder
+    color: var(--dc-text-soft)
+
+.colour-clear
+  width: 16px
+  height: 16px
+  flex-shrink: 0
+  border-radius: 50%
+  background-color: var(--dc-text-soft)
+
+  .embed-select & svg
+    display: block
+    width: 12px
+    height: 12px
+    margin: 2px
+    fill: var(--dc-popout)
+    transform: none
+
+.colour-popout
+  position: absolute
+  bottom: calc(100% + 8px)
+  left: 0
+  z-index: 2
+  width: 254px
+  max-width: 100%
+  box-sizing: border-box
+  padding: 16px
+  background-color: var(--dc-popout)
+  border: 1px solid var(--dc-border)
+  border-radius: 4px
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24)
+
+  > label
+    display: flex
+    align-items: center
+    gap: 4px
+    height: 40px
+    margin-top: 24px
+    padding: 0 12px
+    box-sizing: border-box
+    border: 1px solid var(--dc-border-strong)
+    border-radius: 8px
+    background-color: var(--dc-input-bg)
+    color: var(--dc-text-muted)
+
+    &:focus-within
+      border-color: var(--dc-blurple)
+
+  input
+    flex: 1
+    min-width: 0
+    padding: 0
+    border: 0
+    outline: none
+    background: none
+    color: var(--dc-text)
+    font-size: 16px
+
+.colour-area, .colour-hue
+  position: relative
+  cursor: pointer
+  user-select: none
+  touch-action: none
+
+.colour-area
+  height: 150px
+  overflow: hidden
+  border-radius: 2px
+  background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #FFF, transparent)
+
+  > div
+    position: absolute
+    width: 8px
+    height: 8px
+    box-sizing: border-box
+    border: 1px solid #FFF
+    border-radius: 50%
+    transform: translate(-50%, -50%)
+
+.colour-hue
+  height: 8px
+  margin-top: 8px
+  background: linear-gradient(to right, #F00, #FF0, #0F0, #0FF, #00F, #F0F, #F00)
+
+  > div
+    position: absolute
+    top: -4px
+    width: 8px
+    height: 16px
+    border-radius: 3px
+    background-color: #FFF
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.6)
+    transform: translateX(-50%)
+
 .modal-text
   font-size: 16px
   line-height: 22px

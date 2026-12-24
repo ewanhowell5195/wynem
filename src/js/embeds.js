@@ -169,6 +169,87 @@ function makeSelect($, parent, data) {
   }
 }
 
+function makeColourPicker($, parent) {
+  let hue = 0, saturation = 0, value = 0
+  const container = E("div").addClass("embed-select-container").appendTo(parent)
+  const swatch = E("div").addClass("colour-swatch")
+  const text = E("div").addClass("colour-text placeholder").text("Choose a colour")
+  const clear = E("div").addClass("colour-clear").append($("#close-icon").contents().clone()).hide()
+  const field = E("div").addClass("embed-select colour-field").append(swatch, text, clear, $("#drop-icon").contents().clone()).appendTo(container)
+  const area = E("div").addClass("colour-area").append(E("div"))
+  const slider = E("div").addClass("colour-hue").append(E("div"))
+  const input = E("input").attr({ maxlength: 6, spellcheck: "false" })
+  const popout = E("div").addClass("colour-popout").append(area, slider, E("label").append(E("span").text("#"), input)).hide().appendTo(container)
+  const getHex = () => [5, 3, 1].map(n => {
+    const k = (n + hue / 60) % 6
+    return Math.round((value - value * saturation * Math.max(0, Math.min(k, 4 - k, 1))) * 255).toString(16).padStart(2, "0")
+  }).join("").toUpperCase()
+  function drawControls() {
+    area.css("background-color", `hsl(${hue}, 100%, 50%)`)
+    area[0].firstChild.style.cssText = `left: ${saturation * 100}%; top: ${100 - value * 100}%`
+    slider[0].firstChild.style.left = `${hue / 3.6}%`
+  }
+  function select(hex) {
+    swatch.css("background", `#${hex}`)
+    text.text(`#${hex}`).removeClass("placeholder")
+    clear.show()
+  }
+  function reset() {
+    hue = saturation = value = 0
+    swatch.css("background", "")
+    text.text("Choose a colour").addClass("placeholder")
+    clear.hide()
+    input[0].value = "000000"
+    drawControls()
+  }
+  function onDrag(element, func) {
+    const update = e => {
+      const rect = element[0].getBoundingClientRect()
+      func(Math.max(0, Math.min((e.clientX - rect.left) / rect.width, 1)), Math.max(0, Math.min((e.clientY - rect.top) / rect.height, 1)))
+      const hex = getHex()
+      input[0].value = hex
+      select(hex)
+      drawControls()
+    }
+    element[0].addEventListener("pointerdown", e => {
+      element[0].setPointerCapture(e.pointerId)
+      update(e)
+    })
+    element[0].addEventListener("pointermove", e => {
+      if (element[0].hasPointerCapture(e.pointerId)) update(e)
+    })
+  }
+  onDrag(area, (x, y) => {
+    saturation = x
+    value = 1 - y
+  })
+  onDrag(slider, x => hue = x * 360)
+  input.on("input", () => {
+    const hex = input[0].value.toUpperCase()
+    if (!/^[0-9A-F]{6}$/.test(hex)) return
+    const [r, g, b] = hex.match(/../g).map(e => parseInt(e, 16) / 255)
+    const range = Math.max(r, g, b) - Math.min(r, g, b)
+    value = Math.max(r, g, b)
+    saturation = value ? range / value : 0
+    if (range) hue = 60 * (value === r ? ((g - b) / range + 6) % 6 : value === g ? (b - r) / range + 2 : (r - g) / range + 4)
+    select(hex)
+    drawControls()
+  })
+  clear.on("click", e => {
+    e.stopPropagation()
+    reset()
+  })
+  field.on("click", () => {
+    field.toggleClass("active")
+    popout.toggle()
+    if (field.hasClass("active")) {
+      openSelects.push([field[0], popout[0]])
+      input[0].focus({ preventScroll: true })
+    }
+  })
+  reset()
+}
+
 export function makeComponents($, parent, data, args = {}) {
   const { container, content } = makeChrome($, data, args)
   const cv2 = E("div").addClass("cv2").appendTo(content)
@@ -342,6 +423,8 @@ export function makeModal($, parent, data) {
       ).appendTo(modal)
       if (row.select) {
         makeSelect($, rowEl, row.select)
+      } else if (row.colour) {
+        makeColourPicker($, rowEl)
       } else if (row.file) {
         const count = row.file === true ? 1 : row.file
         rowEl.append(E("div").addClass("modal-file-upload").append(

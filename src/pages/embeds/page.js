@@ -96,6 +96,7 @@ export default class extends Page {
             { user: "Ewan", avatar: "/assets/images/logo/ewan.webp", username: "ewanhowell5195" },
             { user: "Wynem", avatar: "/assets/images/logo/logo.webp", username: "wynembot" }
           ] } },
+          { label: "Colour picker", description: "Pick a colour", colour: true },
           { label: "File upload", description: "Upload up to 3 files", file: 3 },
           { label: "Checkbox group", description: "Pick some options", required: true, checkboxes: [["Checkbox A", "Description for A", true], "Checkbox B"] },
           { label: "Radio group", description: "Pick one option", required: true, radios: [["Radio A", "Description for A", true], "Radio B"] },
