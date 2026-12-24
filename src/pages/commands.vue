@@ -2,6 +2,7 @@
   import { ref, computed } from "vue"
   import { useRoute } from "vue-router"
   import Page from "../components/Page.vue"
+  import SearchBar from "../components/ui/SearchBar.vue"
   import Link from "../components/Link.vue"
   import Icon from "../components/Icon.js"
   import MoreInfo from "../components/MoreInfo.vue"
@@ -161,9 +162,7 @@
             </template>
             <Link to="/commands"><span>Wynem</span></Link>
           </div>
-          <div id="search" @click="$event.currentTarget.querySelector('input').focus()">
-            <Icon name="search" />
-            <input v-model="query" placeholder="Search..." @input="onSearch">
+          <SearchBar id="search" v-model="query" compact @input="onSearch">
             <div id="search-results">
               <Link v-for="result of results" class="search-result" :to="`/commands${result.path}`">
                 <div class="name">{{ result.name }} <span v-if="result.command">({{ result.command }})</span></div>
@@ -175,7 +174,7 @@
                 </div>
               </Link>
             </div>
-          </div>
+          </SearchBar>
         </div>
         <div id="content">
           <div v-if="page?.command" id="command-info">
@@ -456,35 +455,6 @@
       &:active > *
         transform: translateY(3px)
 
-  #search
-    display: flex
-    align-items: center
-    background-color: var(--color-grey-light)
-    width: 168px
-    position: relative
-    padding-right: 10px
-
-    svg
-      width: 32px
-      height: 32px
-      padding: 0 4px
-      fill: var(--color-text-white)
-
-    input
-      position: absolute
-      left: 40px
-      border: none
-      outline: none
-      background-color: transparent
-      height: 40px
-      width: 128px
-      font-size: 1.2rem
-      padding: 0
-      z-index: 1
-
-      &::placeholder
-        color: var(--dc-text-faint)
-
   #search-results
     position: absolute
     background-color: var(--color-grey-light)
@@ -529,8 +499,10 @@
         text-transform: capitalize
 
       > svg
-        width: 14px !important
-        height: 14px !important
+        width: 14px
+        height: 14px
+        padding: 0 4px
+        fill: var(--color-text-white)
         filter: drop-shadow(-2px 2px 1px black)
         transform: translateY(2px)
 

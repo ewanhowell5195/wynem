@@ -1,8 +1,8 @@
 <script setup>
   import { ref, computed } from "vue"
   import Page from "../components/Page.vue"
+  import SearchBar from "../components/ui/SearchBar.vue"
   import Link from "../components/Link.vue"
-  import Icon from "../components/Icon.js"
   import { site } from "../lib/site.js"
   import { toTitleCase } from "../lib/titles.js"
   import { fetchJSON } from "../lib/utils.js"
@@ -11,7 +11,6 @@
 
   const loading = ref(true)
   const search = ref("")
-  const searchInput = ref()
   const categories = ref([])
 
   const query = computed(() => search.value.toLowerCase().trim())
@@ -37,10 +36,7 @@
     <div class="container">
       <h1>Wynem's Features</h1>
       <p>On this page you can view all of Wynem's main features, what they each do, and how you can use each one in your server!</p>
-      <div id="search" @click="searchInput.focus()">
-        <Icon name="search" />
-        <input v-model="search" ref="searchInput" placeholder="Search features...">
-      </div>
+      <SearchBar v-model="search" placeholder="Search features..." />
       <div id="features">
         <div v-for="category of categories" v-show="category.features.some(isShown)" class="feature-category">
           <h2>{{ category.name }}</h2>
@@ -69,35 +65,6 @@
   h1
     font-size: 2.5rem
     text-shadow: -4px 4px 1px var(--color-text-shadow)
-
-  #search
-    display: flex
-    align-items: center
-    background-color: var(--color-grey-light)
-    border-radius: 10px
-    margin-top: 20px
-    padding: 4px 10px
-    box-shadow: var(--box-shadow)
-    cursor: text
-
-    svg
-      width: 32px
-      height: 32px
-      padding: 0 4px
-      fill: var(--color-text-white)
-      flex-shrink: 0
-
-    input
-      border: none
-      outline: none
-      background-color: transparent
-      height: 40px
-      width: 100%
-      font-size: 1.2rem
-      padding: 0
-
-      &::placeholder
-        color: var(--dc-text-faint)
 
   #features
     display: flex

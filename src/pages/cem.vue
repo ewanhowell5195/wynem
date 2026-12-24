@@ -3,6 +3,7 @@
   import { useRoute } from "vue-router"
   import { saveAs } from "file-saver"
   import Page from "../components/Page.vue"
+  import SearchBar from "../components/ui/SearchBar.vue"
   import Icon from "../components/Icon.js"
   import { silentReplace } from "../router.js"
   import { site } from "../lib/site.js"
@@ -17,7 +18,6 @@
   const loading = ref(true)
   const categories = ref([])
   const search = ref("")
-  const searchInput = ref()
   const popup = shallowRef()
 
   let models, searchTimeout
@@ -139,10 +139,7 @@
     <div class="container">
       <div id="cem-header">
         <h1>OptiFine Custom Entity Models</h1>
-        <div id="search" @click="searchInput.focus()">
-          <Icon name="search" />
-          <input v-model="search" ref="searchInput" placeholder="Search..." @input="onSearch">
-        </div>
+        <SearchBar id="search" v-model="search" compact @input="onSearch" />
       </div>
       <div id="entity-container">
         <div v-for="category of categories" class="category">
@@ -225,36 +222,6 @@
     z-index: 1
     background-color: var(--color-grey)
     padding-top: 40px
-
-  #search
-    display: flex
-    align-items: center
-    background-color: var(--color-grey-light)
-    width: 168px
-    position: relative
-    padding-right: 10px
-    height: var(--header-height)
-
-    svg
-      width: 32px
-      height: 32px
-      padding: 0 4px
-      fill: var(--color-text-white)
-
-    input
-      position: absolute
-      left: 40px
-      border: none
-      outline: none
-      background-color: transparent
-      height: 40px
-      width: 128px
-      font-size: 1.2rem
-      padding: 0
-      z-index: 1
-
-      &::placeholder
-        color: var(--dc-text-faint)
 
   .entities
     display: flex
