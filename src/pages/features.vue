@@ -97,8 +97,7 @@
       padding: 0
 
       &::placeholder
-        color: var(--color-grey-light)
-        filter: brightness(2)
+        color: var(--dc-text-faint)
 
   #features
     display: flex

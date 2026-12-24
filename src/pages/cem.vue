@@ -254,8 +254,7 @@
       z-index: 1
 
       &::placeholder
-        color: var(--color-grey-light)
-        filter: brightness(2)
+        color: var(--dc-text-faint)
 
   .entities
     display: flex
