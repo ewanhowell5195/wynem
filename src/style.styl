@@ -14,6 +14,35 @@
   --color-grey: #1F1F21
   --color-grey-dark: #151515
   --color-grey-darker: #0F0F10
+  --dc-surface: var(--color-grey-lighter)
+  --dc-popout: var(--color-grey-light)
+  --dc-border: rgba(151, 151, 159, 0.12)
+  --dc-border-strong: rgba(151, 151, 159, 0.2)
+  --dc-border-subtle: rgba(151, 151, 159, 0.04)
+  --dc-border-light: rgba(255, 255, 255, 0.08)
+  --dc-border-checkbox: rgba(151, 151, 159, 0.64)
+  --dc-input-bg: rgba(0, 0, 0, 0.08)
+  --dc-text: #F3F3F4
+  --dc-text-soft: #C5C6CA
+  --dc-text-muted: #ABACB2
+  --dc-text-faint: #9D9EA5
+  --dc-link: #76AFF6
+  --dc-blurple: #5865F2
+  --dc-blurple-hover: #4452BB
+  --dc-green: #008545
+  --dc-green-hover: #006C37
+  --dc-red: #D22D39
+  --dc-red-hover: #A9232E
+  --dc-secondary: rgba(151, 151, 159, 0.12)
+  --dc-secondary-hover: rgba(151, 151, 159, 0.16)
+  --dc-mention-bg: rgba(88, 101, 242, 0.24)
+  --dc-mention-text: #CDD7FF
+  --dc-code-bg: rgba(88, 101, 242, 0.08)
+  --dc-warn: #FCB529
+  --dc-warn-bg: rgba(248, 163, 0, 0.08)
+  --dc-required: #FFA09B
+  --dc-quote-bar: #595A63
+  --dc-spoiler: #7D7E87
   --header-height: 40px
   --content-width: 1280px
   --box-shadow: 0 10px 10px var(--color-box-shadow)
@@ -21,18 +50,18 @@
   --font-code: consolas, monospace
   --font: Arial
   scroll-padding-top: calc(var(--header-height) + 20px)
-  
+
 body
   margin: 0
   background-color: var(--color-grey)
   overflow: auto
   min-height: 100vh
   
-*
+*:where(:not(.page *))
   font-family: var(--font)
   color: var(--color-text-white)
   
-.spacer
+.spacer:where(:not(.page *))
   flex: 1
 
 // scrollbar
@@ -111,7 +140,7 @@ body::-webkit-scrollbar-thumb
   &.logo > span::before
     content: "Home"
     
-.logo
+.logo:where(:not(.page *))
   padding-left: 0
 
   img
@@ -180,7 +209,7 @@ body::-webkit-scrollbar-thumb
     bottom: -8px
     transition: bottom 75ms ease .12s, transform 75ms cubic-bezier(.55, .055, .675, .19)
 
-#sidebar
+#sidebar:where(:not(.page *))
   right: 0
   position: fixed
   z-index: 1
@@ -277,7 +306,7 @@ body::-webkit-scrollbar-thumb
 
 // page
 
-#content
+#content:where(:not(.page *))
   min-height: calc(100vh - var(--header-height) * 2)
   position: relative
   z-index: 0
@@ -296,6 +325,26 @@ body::-webkit-scrollbar-thumb
     pointer-events: none
     animation: none
     opacity: 0
+
+.page-body
+  display: block
+  overflow-x: hidden
+  min-height: calc(100vh - var(--header-height) * 2)
+
+:where(.page)
+  [data-popupable], [data-popupable] *
+    cursor: pointer
+
+  ::-webkit-scrollbar-thumb
+    box-shadow: none
+    min-height: 0
+    background-color: var(--color-blue)
+
+    &:hover
+      background-color: var(--color-blue-light)
+
+      &:active
+        background-color: var(--color-blue-dark)
     
 // footer
 
@@ -312,62 +361,6 @@ body::-webkit-scrollbar-thumb
 #footer
   width: var(--content-width)
   display: flex
-
-// popups
-
-.popup
-  position: fixed
-  top: 0
-  left: 0
-  width: 100%
-  height: 100%
-  background-color: #00000080
-  z-index: 99
-  display: flex
-  justify-content: center
-  align-items: center
-  animation: fadeIn .25s forwards 1
-  opacity: 0
-
-  @keyframes fadeIn
-    from
-      opacity: 0
-    to
-      opacity: 1    
-
-.popup-container
-  position: relative
-  overflow: hidden
-  user-select: none
-  box-shadow: 0 8px 16px black
-
-.popup-image-close
-  fill: white
-  position: absolute
-  top: 0
-  right: -32px
-  filter: invert() drop-shadow(0 0 2px black) drop-shadow(0 0 4px black)
-  cursor: pointer
-  transition: right .15s, opacity .15s
-  opacity: 0
-  width: 32px
-  height: 32px
-  
-  &:hover
-    right: 0
-    opacity: 1
-  
-.popup-image
-  max-width: calc(90vw)
-  max-height: calc(90vh)
-  display: block
-  background-image: url("/assets/images/misc/transparent_dark.webp")
-  image-rendering: pixelated
-  object-fit: contain
-
-  &:hover ~ .popup-image-close
-    right: 0
-    opacity: 1
 
 // animations
 
@@ -389,9 +382,5 @@ body::-webkit-scrollbar-thumb
   #header > .page-button:not(.logo)
     display: none
 
-  .popup-image-close
-    right: 0
-    opacity: 1
-    
   .footer-desktop
     display: none
