@@ -1,6 +1,6 @@
 <script setup>
   import { computed } from "vue"
-  import NumberInput from "./NumberInput.vue"
+  import NumberInput from "../ui/NumberInput.vue"
   import ChoiceBar from "../ui/ChoiceBar.vue"
   import Button from "../ui/Button.vue"
   import { boxValues, isDistorted, setBoxValue, setDistorted } from "../../lib/quads.js"

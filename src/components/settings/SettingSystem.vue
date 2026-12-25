@@ -21,6 +21,7 @@
       :name="single ? system.name : field.label"
       :description="single ? system.description : field.description"
       :error="errors[`${system.id}.${field.id}`]"
+      :errors="errors[`${system.id}.${field.id}`]?.items"
       :model-value="values[`${system.id}.${field.id}`]"
       @update:model-value="emit('change', `${system.id}.${field.id}`, $event)"
     />

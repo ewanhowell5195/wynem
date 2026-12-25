@@ -2,13 +2,13 @@
   import { ref, watch } from "vue"
 
   defineOptions({ inheritAttrs: false })
-  defineProps({ label: String })
+  const props = defineProps({ label: String, unit: String, min: Number, max: Number })
 
   const number = defineModel({ type: Number })
   const text = ref(String(number.value))
 
   function onInput() {
-    if (/^-?\d+(\.\d+)?$/.test(text.value)) number.value = Number(text.value)
+    if (/^-?\d+(\.\d+)?$/.test(text.value) && !(Number(text.value) < props.min || Number(text.value) > props.max)) number.value = Number(text.value)
   }
 
   function restore() {
@@ -22,8 +22,9 @@
 
 <template>
   <label>
-    <span>{{ label }}</span>
+    <span v-if="label">{{ label }}</span>
     <input v-model="text" v-bind="$attrs" inputmode="numeric" autocomplete="off" @input="onInput" @blur="restore">
+    <span v-if="unit">{{ unit }}</span>
   </label>
 </template>
 

@@ -6,6 +6,7 @@
   import TextInput from "../ui/TextInput.vue"
   import { pickFile, pickUrl } from "../../lib/images.js"
 
+  defineProps({ title: { type: String, default: "Choose a background image" }, label: { type: String, default: "Background image URL" } })
   const emit = defineEmits(["pick"])
 
   const file = ref()
@@ -46,12 +47,12 @@
   <div class="picker">
     <button type="button" class="drop" :class="{ hovering }" :disabled="busy" @click="file.click()" @dragover.prevent="hovering = true" @dragleave="hovering = false" @drop.prevent="onDrop">
       <Icon name="upload" />
-      <span class="title">{{ busy ? "Opening…" : "Choose a background image" }}</span>
+      <span class="title">{{ busy ? "Opening…" : title }}</span>
       <span class="hint">Or drop one here. Up to 8 MB and 4096x4096.</span>
     </button>
     <input ref="file" type="file" accept="image/*" hidden @change="onChoose">
     <div class="url">
-      <TextInput v-model="url" placeholder="Or paste an image URL" aria-label="Background image URL" @keydown.enter.prevent="onUrl" />
+      <TextInput v-model="url" placeholder="Or paste an image URL" :aria-label="label" @keydown.enter.prevent="onUrl" />
       <Button :disabled="busy || !url.trim()" @click="onUrl">Use URL</Button>
     </div>
     <BotText v-if="problem" class="problem" role="alert" :text="problem" />
@@ -102,6 +103,9 @@
     display: flex
     gap: 12px
     margin-top: 12px
+
+    :deep(.input)
+      min-width: 0
 
     .button
       flex-shrink: 0

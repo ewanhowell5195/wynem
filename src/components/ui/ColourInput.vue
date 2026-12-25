@@ -2,7 +2,7 @@
   import { computed } from "vue"
   import ColourPicker from "../discord/ColourPicker.vue"
 
-  defineProps({ invalid: Boolean })
+  defineProps({ default: String, invalid: Boolean })
 
   const value = defineModel({ type: String })
 
@@ -13,7 +13,7 @@
 </script>
 
 <template>
-  <ColourPicker v-model="colour" class="colour" :class="{ invalid }" />
+  <ColourPicker v-model="colour" :default="$props.default?.slice(1)" class="colour" :class="{ invalid }" />
 </template>
 
 <style lang="stylus" scoped>
@@ -36,6 +36,10 @@
 
     &.invalid :deep(.colour-field)
       border-color: var(--dc-required)
+
+    :deep(.colour-popout)
+      top: calc(100% + 8px)
+      bottom: auto
 
     :deep(.placeholder)
       color: var(--dc-text-faint)

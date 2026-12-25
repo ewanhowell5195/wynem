@@ -3,6 +3,8 @@
   import Icon from "../Icon.js"
   import { onClickOutside } from "../../lib/outside.js"
 
+  const props = defineProps({ default: { type: String, default: null } })
+
   const container = ref()
   const input = ref()
   const open = ref(false)
@@ -52,7 +54,7 @@
 
   function reset() {
     hue.value = saturation.value = value.value = 0
-    if (colour.value) colour.value = null
+    if (colour.value) colour.value = props.default
     inputText.value = "000000"
   }
 
@@ -79,7 +81,7 @@
     <div class="embed-select colour-field" :class="{ active: open }" @click="toggle">
       <div class="colour-swatch" :style="{ background: colour && `#${colour}` }"></div>
       <div class="colour-text" :class="{ placeholder: !colour }">{{ colour ? `#${colour}` : "Choose a colour" }}</div>
-      <div v-if="colour" class="colour-clear" @click.stop="reset"><Icon name="close" /></div>
+      <div v-if="colour && colour !== props.default" class="colour-clear" @click.stop="reset"><Icon name="close" /></div>
       <Icon name="drop" />
     </div>
     <div v-show="open" class="colour-popout">

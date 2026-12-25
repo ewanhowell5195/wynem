@@ -1,5 +1,8 @@
 import { ref, reactive, computed, toValue } from "vue"
 import { loadServers, requestData } from "./account.js"
+import { same } from "./fields.js"
+import { uploadImage } from "./images.js"
+import { cleanText, textProblem } from "./validate.js"
 
 const cache = reactive({})
 const loading = new Map()
@@ -17,6 +20,13 @@ function loadCategories(target) {
   return loading.get(target)
 }
 
+async function prepare(field, value) {
+  if (field.input === "text" && value) return { value, error: textProblem(cleanText(value, field), field) }
+  if (field.input !== "wynemAvatar" || !value.image) return { value }
+  const result = await uploadImage(value.image)
+  return result && { value: Object.assign({}, value, { image: result.id }), error: result.error }
+}
+
 export function useCategories(target) {
   return { categories: computed(() => cache[toValue(target)]), load: () => loadCategories(toValue(target)) }
 }
@@ -30,7 +40,7 @@ export function useSettings(target) {
   const saving = ref(false)
 
   const fields = computed(() => (categories.value ?? []).flatMap(category => category.systems).flatMap(system => system.fields.map(field => ({ key: `${system.id}.${field.id}`, system, field }))))
-  const changes = computed(() => fields.value.filter(({ key, field }) => values.value[key] !== field.value))
+  const changes = computed(() => fields.value.filter(({ key, field }) => !same(values.value[key], field.value)))
 
   async function load() {
     failed.value = false
@@ -50,13 +60,18 @@ export function useSettings(target) {
     saving.value = true
     failed.value = false
     const before = Object.assign({}, values.value)
-    const body = JSON.stringify({ changes: changes.value.map(({ key, system, field }) => ({ system: system.id, field: field.id, value: values.value[key] })) })
     try {
-      const result = await send(target, { method: "POST", headers: { "Content-Type": "application/json" }, body })
-      if (!result) return
-      const problems = Object.fromEntries(result.errors.map(error => [`${error.system}.${error.field}`, error]))
+      const prepared = await Promise.all(changes.value.map(async ({ key, system, field }) => ({ key, system: system.id, field: field.id, result: await prepare(field, before[key]) })))
+      if (prepared.some(({ result }) => !result)) return
+      const problems = Object.fromEntries(prepared.filter(({ result }) => result.error).map(({ key, result }) => [key, { description: result.error }]))
+      const ready = prepared.filter(({ result }) => !result.error).map(({ system, field, result }) => ({ system, field, value: result.value }))
+      if (ready.length) {
+        const result = await send(target, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ changes: ready }) })
+        if (!result) return
+        for (const error of result.errors) problems[`${error.system}.${error.field}`] = error
+      }
       for (const { key, field } of fields.value) {
-        if (values.value[key] !== before[key]) delete problems[key]
+        if (!same(values.value[key], before[key])) delete problems[key]
         else if (!problems[key]) values.value[key] = field.value
       }
       errors.value = problems

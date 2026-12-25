@@ -59,6 +59,8 @@ async function store(pick) {
   }
 }
 
+export const uploadImage = id => store(picked.get(id))
+
 export async function uploadPicked(fields, content) {
   const uploaded = {}
   for (const { id } of fields.filter(field => field.input === "imageAreas")) {

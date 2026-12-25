@@ -9,6 +9,7 @@ export function textProblem(value, field, taken) {
   const [character] = field.invalidChars && value.match(new RegExp(field.invalidChars)) || []
   if (character) return `You can't use ${/\s/.test(character) ? "spaces" : `the \`${character}\` character`} here`
   if (value.length > field.maxLength) return `\`${value}\` is too long. The maximum length is \`${field.maxLength}\` characters.`
+  if (field.rule && new RegExp(field.rule.pattern).test(name)) return field.rule.message
   if (field.reserved?.includes(name)) return `\`${name}\` is reserved, please pick something else`
   if (field.unique && taken.has(name)) return `\`${name}\` is already in use by another command`
 }

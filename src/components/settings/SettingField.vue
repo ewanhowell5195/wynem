@@ -7,6 +7,7 @@
 
   const value = defineModel()
 
+  const problem = computed(() => props.error?.description ?? props.error?.title)
   const input = computed(() => Object.hasOwn(inputs, props.field.input) ? inputs[props.field.input] : null)
 </script>
 
@@ -20,7 +21,7 @@
     <div class="control">
       <component :is="input.component" v-if="input" v-model="value" v-bind="input.props(field, name, errors)" :invalid="input.inline ? null : !!error" />
       <div v-else class="description">This setting can't be changed here yet</div>
-      <BotText v-if="error" class="error" role="alert" :text="error.description ?? error.title" />
+      <BotText v-if="problem" class="error" role="alert" :text="problem" />
     </div>
   </div>
 </template>

@@ -1,4 +1,5 @@
 import MinecraftAccountInput from "./MinecraftAccountInput.vue"
+import WynemAvatarInput from "./WynemAvatarInput.vue"
 import ImageAreasInput from "../image/ImageAreasInput.vue"
 import ButtonsInput from "../lists/ButtonsInput.vue"
 import ItemsInput from "../lists/ItemsInput.vue"
@@ -10,6 +11,7 @@ import DateInput from "../ui/DateInput.vue"
 import LongTextInput from "../ui/LongTextInput.vue"
 import TextInput from "../ui/TextInput.vue"
 import Select from "../ui/Select.vue"
+import SliderInput from "../ui/SliderInput.vue"
 import Toggle from "../ui/Toggle.vue"
 
 const nested = (field, name, errors) => ({ field, errors })
@@ -19,7 +21,8 @@ export const inputs = {
   longText: { component: LongTextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, inserts: field.placeholders, "aria-label": name }) },
   code: { component: CodeInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, "aria-label": name }) },
   date: { component: DateInput, props: (field, name) => ({ "aria-label": name }) },
-  colour: { component: ColourInput, props: () => ({}) },
+  colour: { component: ColourInput, props: field => ({ default: field.default }) },
+  number: { component: SliderInput, props: (field, name) => ({ min: field.min, max: field.max, unit: field.unit, "aria-label": name }) },
   minecraftAccount: { component: MinecraftAccountInput, props: (field, name) => ({ placeholder: field.placeholder, clearable: field.optional, "aria-label": name }) },
   select: { component: Select, props: (field, name) => ({ options: field.options, default: field.default, label: name }) },
   toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
@@ -27,5 +30,6 @@ export const inputs = {
   items: { component: ItemsInput, props: nested },
   textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
   buttons: { component: ButtonsInput, props: nested },
-  imageAreas: { component: ImageAreasInput, props: nested }
+  imageAreas: { component: ImageAreasInput, props: nested },
+  wynemAvatar: { component: WynemAvatarInput, props: field => ({ default: field.default }) }
 }

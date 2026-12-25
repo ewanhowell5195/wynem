@@ -1,19 +1,21 @@
 <script setup>
-  import { ref, inject } from "vue"
+  import { ref, computed, inject } from "vue"
   import Icon from "../Icon.js"
   import BotText from "../settings/BotText.vue"
-  import { cleanText } from "../../lib/validate.js"
+  import { cleanText, textProblem } from "../../lib/validate.js"
 
   defineOptions({ inheritAttrs: false })
-  const props = defineProps({ field: Object, errors: Object, invalid: Boolean })
+  const props = defineProps({ field: Object, errors: { type: Object, default: () => ({}) }, invalid: Boolean })
 
   const items = defineModel({ type: Array })
 
-  const checkText = inject("checkText")
+  const checkText = inject("checkText", (field, text) => textProblem(text, field))
 
   const input = ref()
   const draft = ref("")
   const problem = ref()
+
+  const commas = computed(() => new RegExp(props.field.invalidChars ?? ",").test(","))
 
   function setDraft(text, reason) {
     draft.value = text
@@ -37,10 +39,10 @@
       } else added.push(part)
     }
     if (added.length > items.value.length) items.value = added
-    setDraft(refused.join(", "), reason)
+    setDraft(refused.join(commas.value ? ", " : " "), reason)
   }
 
-  const separate = text => text.split(/[\s,]+/)
+  const separate = text => text.split(commas.value ? /[\s,]+/ : /\s+/)
 
   function onInput() {
     const parts = separate(draft.value)
