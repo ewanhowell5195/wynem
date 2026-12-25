@@ -16,6 +16,7 @@
 
 <template>
   <div class="input" :class="{ invalid }">
+    <slot />
     <input v-model="text" ref="input" v-bind="$attrs" spellcheck="false" autocomplete="off">
     <button v-if="clearable && text" type="button" title="Clear" @click="clear"><Icon name="close" /></button>
   </div>
