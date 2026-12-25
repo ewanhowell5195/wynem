@@ -44,7 +44,7 @@
     color: var(--dc-text-muted)
 
   .control
-    width: 320px
+    width: @css { min(320px, 55%) }
     flex-shrink: 0
 
   .inline .control

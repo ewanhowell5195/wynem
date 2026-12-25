@@ -16,9 +16,11 @@
 </script>
 
 <template>
-  <h1>Welcome, {{ name }}!</h1>
+  <div class="top">
+    <h1>Welcome, {{ name }}!</h1>
+    <SearchBar v-if="servers.length" v-model="search" placeholder="Search servers..." />
+  </div>
   <p>Change your personal settings, or select a server to manage. You'll see every server where you can change at least one of Wynem's settings.</p>
-  <SearchBar v-if="servers.length" v-model="search" placeholder="Search servers..." />
   <div v-for="group of groups" :key="group.name">
     <h2>{{ group.name }}</h2>
     <div class="servers">
@@ -30,13 +32,27 @@
 </template>
 
 <style lang="stylus" scoped>
+  p
+    margin-top: 0
+
+  .top
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 0 32px
+
+    .search
+      flex: 0 1 420px
+
   h1
+    flex: 1 1 400px
+    min-width: 0
     font-size: 2.5rem
     text-shadow: -4px 4px 1px var(--color-text-shadow)
     overflow-wrap: anywhere
 
   h2
-    font-size: 1.8rem
+    font-size: 1.5rem
     margin: 32px 0 12px
     text-shadow: -3px 3px 1px var(--color-text-shadow)
 
@@ -53,5 +69,11 @@
 
   @media only screen and (max-width: 768px)
     h1
+      flex-basis: 100%
       font-size: 2rem
+      margin-bottom: 0
+
+    .top .search
+      flex-basis: 100%
+      margin-bottom: 16px
 </style>

@@ -2,6 +2,8 @@
   import { ref, computed, nextTick, provide } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import FieldList from "./FieldList.vue"
+  import RemoveModal from "./RemoveModal.vue"
+  import TypeIcon from "./TypeIcon.vue"
   import TypePicker from "./TypePicker.vue"
   import PageHeading from "../dashboard/PageHeading.vue"
   import ButtonsPreview from "../previews/ButtonsPreview.vue"
@@ -9,8 +11,7 @@
   import MessagePreview from "../previews/MessagePreview.vue"
   import SaveBar from "../settings/SaveBar.vue"
   import Button from "../ui/Button.vue"
-  import Card from "../ui/Card.vue"
-  import ConfirmModal from "../ui/ConfirmModal.vue"
+  import Section from "../ui/Section.vue"
   import { notFound, silentReplace } from "../../router.js"
   import { useList } from "../../lib/lists.js"
   import { copy, emptyValues, errorsWithin, errorsWithout, groupFields, same } from "../../lib/fields.js"
@@ -55,10 +56,10 @@
     return details.value && `New ${type.value?.name.replace(/^[A-Z](?=[a-z])/, letter => letter.toLowerCase()) ?? details.value.item}`
   })
   const back = computed(() => {
-    const list = details.value?.name ?? "Back"
+    const list = details.value?.name
     if (props.action === "duplicate") return { to: `${path}/edit/${encodeURIComponent(from.name)}`, name: from.name }
-    if (props.action === "import") return { to: `${path}/import`, name: details.value ? `Import a ${details.value.item}` : "Back" }
-    return choosing || editing ? { to: path, name: list } : { to: `${path}/new`, name: `New ${details.value?.item ?? ""}` }
+    if (props.action === "import") return { to: `${path}/import`, name: "importing" }
+    return choosing || editing ? { to: path, name: list } : { to: `${path}/new`, name: "the types" }
   })
   const can = action => details.value.actions.includes(action)
   const hasRoom = computed(() => details.value.entries.length < details.value.limit)
@@ -175,46 +176,29 @@
 </script>
 
 <template>
-  <div class="page" :class="{ wide: preview }">
-    <PageHeading :title="title" :back="back.to" :back-name="back.name" />
-    <template v-if="ready">
-      <template v-if="choosing">
-        <p>What type of {{ details.item }} would you like to create?</p>
-        <TypePicker :types="details.types" :path="`${path}/new`" />
+  <div class="editor-page">
+    <PageHeading :title="title" :back="back.to" :back-name="back.name">
+      <div v-if="ready && type" class="type-name"><TypeIcon :type="type.id" />{{ type.name }}</div>
+      <p v-else-if="ready">What type of {{ details.item }} would you like to create?</p>
+      <template v-if="ready && editing" #actions>
+        <Button v-if="can('add') && hasRoom" secondary icon="copy" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`">Duplicate</Button>
+        <Button v-if="can('remove')" danger icon="bin" @click="askToRemove">Remove</Button>
       </template>
-      <div v-else class="columns">
+    </PageHeading>
+    <template v-if="ready">
+      <TypePicker v-if="choosing" :types="details.types" :path="`${path}/new`" />
+      <div v-else class="columns" :class="{ previewed: preview }">
         <form id="entry-form" ref="form" :inert="editing && !can('edit')" @submit.prevent="save">
-          <section>
-            <h2>Details</h2>
-            <Card class="group"><FieldList :fields="details.fields" :values="state.values" :errors="valueErrors" @change="(id, value) => change('values', id, value)" /></Card>
-          </section>
-          <section v-for="group of groupFields(type.fields)" :key="group.name">
-            <h2>{{ group.name ?? type.name }}</h2>
-            <Card class="group"><FieldList :fields="group.fields" :values="state.content" :errors="errorsWithin(errors, 'content.')" :hide-label="group.name ?? (group.fields.length === 1 ? type.name : null)" @change="(id, value) => change('content', id, value)" /></Card>
-          </section>
+          <Section class="details" title="Details"><FieldList :fields="details.fields" :values="state.values" :errors="valueErrors" @change="(id, value) => change('values', id, value)" /></Section>
+          <div class="contents">
+            <Section v-for="group of groupFields(type.fields)" :key="group.name" :title="group.name ?? type.name"><FieldList :fields="group.fields" :values="state.content" :errors="errorsWithin(errors, 'content.')" :hide-label="group.name ?? (group.fields.length === 1 ? type.name : null)" @change="(id, value) => change('content', id, value)" /></Section>
+          </div>
         </form>
-        <aside v-if="preview">
-          <h2>Preview</h2>
-          <Card class="preview"><component :is="preview" :values="state.content" :fields="type.fields" /></Card>
-        </aside>
-        <Card v-if="editing" class="actions">
-          <div v-if="can('add') && hasRoom">
-            <span>Duplicate this {{ details.item }}</span>
-            <Button secondary :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`">Duplicate</Button>
-          </div>
-          <div v-if="can('remove')">
-            <span>Remove this {{ details.item }}</span>
-            <Button danger @click="askToRemove">Remove</Button>
-          </div>
-        </Card>
+        <Section v-if="preview" class="preview" title="Preview"><component :is="preview" :values="state.content" :fields="type.fields" /></Section>
       </div>
-      <ConfirmModal v-if="removing" :title="`Remove ${entry.name}?`" confirm="Remove" :busy="saving" :failed="saveFailed" @confirm="removeEntry" @close="removing = false">
-        This {{ details.item }} will be gone for good. This can't be undone.
-      </ConfirmModal>
-      <Teleport to="body">
-        <SaveBar v-if="editing && (changed || saveFailed && !removing)" form="entry-form" :saving="saving" :failed="saveFailed && !removing" :blocked="blocked" @reset="reset" />
-        <SaveBar v-else-if="!editing && !choosing" form="entry-form" :text="`This ${details.item} hasn't been created yet`" reset="Cancel" submit="Create" :saving="saving" :failed="saveFailed" :blocked="blocked" @reset="leave" />
-      </Teleport>
+      <RemoveModal v-if="removing" :name="entry.name" :item="details.item" :busy="saving" :failed="saveFailed" @confirm="removeEntry" @close="removing = false" />
+      <SaveBar v-if="editing && (changed || saveFailed && !removing)" form="entry-form" :saving="saving" :failed="saveFailed && !removing" :blocked="blocked" @reset="reset" />
+      <SaveBar v-else-if="!editing && !choosing" form="entry-form" :text="`This ${details.item} hasn't been created yet`" reset="Cancel" submit="Create" :saving="saving" :failed="saveFailed" :blocked="blocked" @reset="leave" />
     </template>
     <div v-else-if="loadFailed" class="failed">
       <p>This page couldn't be loaded. Please try again later.</p>
@@ -224,65 +208,81 @@
 </template>
 
 <style lang="stylus" scoped>
-  .page
-    max-width: 800px
-    margin: 0 auto
-    padding-bottom: 80px
+  .editor-page
+    flex: 1
+    display: flex
+    flex-direction: column
 
-    &.wide
-      max-width: none
+  p
+    margin: 4px 0 0
+    color: var(--dc-text-muted)
 
-  h2
-    font-size: 1.8rem
-    margin: 32px 0 12px
-    text-shadow: -3px 3px 1px var(--color-text-shadow)
+  .type-name
+    display: flex
+    align-items: center
+    gap: 8px
+    margin-top: 4px
+    color: var(--dc-text-muted)
 
-  .wide .columns
+    svg
+      width: 18px
+      height: 18px
+      fill: var(--color-blue-light)
+
+  .columns, .contents
     display: grid
-    grid-template-columns: minmax(0, 1fr) minmax(0, 460px)
+    grid-template-columns: minmax(0, 1fr)
     align-items: start
-    gap: 0 32px
+    gap: 24px
 
-  .wide form, .wide .actions
-    grid-column: 1
+  .columns
+    margin-bottom: 24px
 
-  aside
-    grid-column: 2
-    grid-row: 1 / span 2
-    position: sticky
-    top: calc(var(--header-height) + 8px)
-    max-height: calc(100vh - var(--header-height) - 110px)
-    overflow: hidden auto
+  form
+    display: contents
 
-  .group, .preview
+  .columns :deep(.fields), .preview > :deep(:not(h2))
     padding: 20px
 
-  .actions
-    margin-top: 32px
+  @container dashboard (min-width: 860px)
+    .columns
+      grid-template-columns: 300px minmax(0, 1fr)
 
-    > div
-      display: flex
-      align-items: center
-      justify-content: space-between
-      gap: 12px
-      padding: 20px
+      &.previewed
+        grid-template-columns: minmax(0, 1fr) 400px
+        grid-template-rows: auto 1fr
 
-      & + div
-        border-top: 1px solid var(--color-grey-lighter)
+        .contents
+          grid-column: 1
 
-    .button
-      min-width: 100px
+        .preview
+          grid-column: 2
+          grid-row: 1 / span 2
 
-  @media only screen and (max-width: 1100px)
-    .page.wide
-      max-width: 800px
+    .columns:not(.previewed) .details, .preview
+      position: sticky
+      top: calc(var(--header-height) + 20px)
 
-    .wide .columns
-      grid-template-columns: minmax(0, 1fr)
+    .preview
+      max-height: calc(100vh - var(--header-height) - 40px)
+      overflow: hidden auto
 
-    aside
-      grid-column: 1
-      grid-row: auto
-      position: static
-      max-height: none
+  @container dashboard (min-width: 1240px)
+    .columns
+      grid-template-columns: 340px minmax(0, 1fr)
+
+      &.previewed
+        grid-template-columns: 340px minmax(0, 1fr) 440px
+        grid-template-rows: auto
+
+        .contents
+          grid-column: 2
+
+        .preview
+          grid-column: 3
+          grid-row: 1
+
+    .columns.previewed .details
+      position: sticky
+      top: calc(var(--header-height) + 20px)
 </style>

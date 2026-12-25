@@ -23,18 +23,17 @@
 
 <style lang="stylus" scoped>
   .save-bar
-    position: fixed
+    position: sticky
     bottom: 20px
-    left: 20px
-    right: 20px
-    z-index: 0
+    z-index: 4
     display: flex
     flex-wrap: wrap
     align-items: center
     justify-content: flex-end
     gap: 12px
+    width: 100%
     max-width: 800px
-    margin: 0 auto
+    margin: auto auto 0
     padding: 12px 12px 12px 20px
     box-sizing: border-box
     border: 2px solid var(--color-grey-lighter)

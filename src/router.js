@@ -62,5 +62,7 @@ router.beforeEach((to, from) => {
 })
 
 router.afterEach((to, from, failure) => {
-  if (!failure && !silent) site.view++
+  if (failure || silent) return
+  site.view++
+  if (!to.meta.persistent || to.matched[0] !== from.matched[0]) site.page++
 })

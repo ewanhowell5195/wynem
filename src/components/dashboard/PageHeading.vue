@@ -1,65 +1,61 @@
 <script setup>
-  import Icon from "../Icon.js"
-  import Link from "../Link.vue"
+  import IconButton from "../ui/IconButton.vue"
   import ServerIcon from "./ServerIcon.vue"
 
   defineProps({ title: String, back: String, backName: String, server: Object })
 </script>
 
 <template>
-  <Link class="back" :to="back"><Icon name="arrow_left" /><span>{{ backName }}</span></Link>
   <div class="heading">
-    <ServerIcon v-if="server" :server="server" large />
-    <h1>{{ title }}</h1>
+    <IconButton class="back" icon="arrow_left" :label="`Back to ${backName}`" :to="back" />
+    <ServerIcon v-if="server" :server="server" />
+    <div class="about">
+      <h1>{{ title }}</h1>
+      <slot />
+    </div>
+    <div v-if="$slots.actions" class="actions"><slot name="actions" /></div>
   </div>
 </template>
 
 <style lang="stylus" scoped>
-  .back
-    display: inline-flex
-    align-items: center
-    gap: 8px
-    max-width: 100%
-    margin-top: 12px
-    padding: 8px 14px 8px 10px
-    box-sizing: border-box
-    border-radius: 8px
-    background-color: var(--color-grey-light)
-    color: var(--color-text-white)
-    font-weight: 700
-    text-decoration: none
-    user-select: none
-    transition: background-color .15s
-
-    &:hover
-      background-color: var(--color-grey-lighter)
-
-    span
-      white-space: nowrap
-      overflow: hidden
-      text-overflow: ellipsis
-
-    svg
-      width: 18px
-      height: 18px
-      flex-shrink: 0
-      fill: currentColor
-
   .heading
     display: flex
+    flex-wrap: wrap
     align-items: center
-    gap: 20px
-    margin-top: 20px
+    gap: 12px 16px
+    margin-bottom: 24px
+
+  .back
+    padding: 11px
+    background-color: var(--color-grey-light)
+    box-shadow: var(--box-shadow)
+
+  .about
+    flex: 1
+    min-width: 0
 
   h1
     margin: 0
-    min-width: 0
     min-height: 1.2em
-    font-size: 2.5rem
-    text-shadow: -4px 4px 1px var(--color-text-shadow)
+    font-size: 2rem
+    text-shadow: -3px 3px 1px var(--color-text-shadow)
     overflow-wrap: anywhere
 
-  @media only screen and (max-width: 768px)
+  .actions
+    display: flex
+    flex-wrap: wrap
+    gap: 12px
+
+    > :deep(.button)
+      min-width: 0
+
+  @media only screen and (max-width: 600px)
     h1
-      font-size: 2rem
+      font-size: 1.6rem
+
+    .actions
+      width: 100%
+
+      > :deep(*)
+        flex: 1
 </style>

@@ -8,8 +8,8 @@
 
 <template>
   <div class="server-settings">
-    <PageHeading :title="server.name" :server="server" back="/dashboard" back-name="Dashboard" />
-    <SettingsForm :key="server.id" :target="server.id">
+    <PageHeading :title="server.name" :server="server" back="/dashboard" back-name="all servers" />
+    <SettingsForm :target="server.id">
       <ExportData :target="server.id" />
     </SettingsForm>
   </div>
@@ -17,6 +17,5 @@
 
 <style lang="stylus" scoped>
   .server-settings
-    max-width: 800px
-    margin: 0 auto
+    display: contents
 </style>

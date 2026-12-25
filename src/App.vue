@@ -107,7 +107,7 @@
   </div>
   <div id="content">
     <RouterView v-slot="{ Component }">
-      <component :is="Component" :key="site.view" />
+      <component :is="Component" :key="site.page" />
     </RouterView>
   </div>
   <div id="footer-container">

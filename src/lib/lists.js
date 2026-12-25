@@ -5,6 +5,8 @@ const cache = reactive({})
 
 const entryPath = name => `/${encodeURIComponent(name)}`
 
+export const listDetails = (target, page) => cache[`/${target}/${page}`]
+
 export function useList(target, page) {
   const list = `/${target}/${page}`
   const path = `/settings${list}`

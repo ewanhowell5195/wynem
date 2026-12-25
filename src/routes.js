@@ -61,6 +61,7 @@ export default [
     path: "/dashboard/:id([0-9]+|personal)?/:section([\\w-]+)?/:action(new|edit|import|duplicate)?/:name?/:command?",
     page: "dashboard",
     meta: {
+      persistent: true,
       title: "Dashboard - Wynem",
       description: "Manage Wynem in your servers"
     }

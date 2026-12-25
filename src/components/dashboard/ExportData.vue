@@ -2,7 +2,7 @@
   import { ref } from "vue"
   import { saveAs } from "file-saver"
   import Button from "../ui/Button.vue"
-  import Card from "../ui/Card.vue"
+  import Section from "../ui/Section.vue"
   import { request } from "../../lib/account.js"
 
   const props = defineProps({ target: String })
@@ -35,25 +35,19 @@
 </script>
 
 <template>
-  <section v-if="allowed">
-    <h2>Data</h2>
-    <Card class="export">
+  <Section v-if="allowed" title="Data">
+    <div class="export">
       <div class="about">
         <div class="name">Export data</div>
         <div class="description">Download the data Wynem has stored about {{ personal ? "you" : "this server" }}</div>
         <div v-if="message" class="message" role="status">{{ message }}</div>
       </div>
       <Button icon="download" :disabled="exporting" @click="exportData">Export</Button>
-    </Card>
-  </section>
+    </div>
+  </Section>
 </template>
 
 <style lang="stylus" scoped>
-  h2
-    font-size: 1.8rem
-    margin: 32px 0 12px
-    text-shadow: -3px 3px 1px var(--color-text-shadow)
-
   .export
     display: flex
     align-items: center

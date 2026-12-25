@@ -6,6 +6,7 @@
   import ServerIcon from "../dashboard/ServerIcon.vue"
   import Button from "../ui/Button.vue"
   import Card from "../ui/Card.vue"
+  import Dropdown from "../ui/Dropdown.vue"
   import SearchBar from "../ui/SearchBar.vue"
   import { notFound } from "../../router.js"
   import { useList } from "../../lib/lists.js"
@@ -23,7 +24,12 @@
 
   const query = computed(() => search.value.toLowerCase().trim())
   const matches = entry => [entry.name, entry.values.description].some(text => text.toLowerCase().includes(query.value))
-  const found = computed(() => sources.value.map(source => Object.assign({}, source, { entries: source.name.toLowerCase().includes(query.value) ? source.entries : source.entries.filter(matches) })).filter(source => source.entries.length))
+  const own = computed(() => {
+    const { name, actions, entries } = details.value
+    return { id: props.target.id, name: props.target.id === "personal" ? name : props.target.name, icon: props.target.icon, entries: actions.includes("add") ? entries : [], own: true }
+  })
+  const groups = computed(() => [own.value].concat(sources.value).filter(source => source.entries.length))
+  const found = computed(() => groups.value.map(source => Object.assign({}, source, { entries: source.name.toLowerCase().includes(query.value) ? source.entries : source.entries.filter(matches) })).filter(source => source.entries.length))
 
   async function open() {
     failed.value = false
@@ -40,16 +46,19 @@
 </script>
 
 <template>
-  <div class="page">
-    <PageHeading :title="details && `Import a ${details.item}`" :back="path" :back-name="details?.name ?? 'Back'" />
+  <div class="import">
+    <PageHeading :title="details && `Import a ${details.item}`" :back="path" :back-name="details?.name">
+      <p v-if="details">Copy a {{ details.item }} from your own, or from another server that you and Wynem are both in. Choosing one that's already here duplicates it.</p>
+    </PageHeading>
     <template v-if="sources">
-      <p>Copy a {{ details.item }} from your own settings, or from another server that you and Wynem are both in.</p>
-      <template v-if="sources.length">
+      <template v-if="groups.length">
         <SearchBar v-model="search" :placeholder="`Search ${details.item}s and servers...`" />
-        <section v-for="source of found" :key="source.id">
-          <h2><ServerIcon :server="source" /><span>{{ source.name }}</span></h2>
-          <EntryList :entries="source.entries" :types="details.types" :path="`${path}/import/${source.id}`" />
-        </section>
+        <div class="sources">
+          <Dropdown v-for="source of found" :key="source.id" :title="source.name" :note="`${source.entries.length} ${details.item}${source.entries.length === 1 ? '' : 's'}`" :expanded="!!query || groups.length === 1">
+            <template #icon><ServerIcon :server="source" small /></template>
+            <EntryList :entries="source.entries" :types="details.types" :path="source.own ? `${path}/duplicate` : `${path}/import/${source.id}`" :icon="source.own ? 'copy' : undefined" />
+          </Dropdown>
+        </div>
         <div v-if="!found.length" class="no-results">Nothing matched your search</div>
       </template>
       <Card v-else class="empty">There is nothing to import yet</Card>
@@ -62,23 +71,19 @@
 </template>
 
 <style lang="stylus" scoped>
-  .page
-    max-width: 800px
-    margin: 0 auto
+  p
+    margin: 4px 0 0
+    color: var(--dc-text-muted)
 
-  h2
+  .search
+    margin: 0 0 24px
+
+  .sources
     display: flex
-    align-items: center
+    flex-direction: column
     gap: 12px
-    margin: 32px 0 12px
-    font-size: 1.5rem
-
-    span
-      min-width: 0
-      overflow-wrap: anywhere
 
   .empty
-    margin-top: 24px
     padding: 40px 20px
     text-align: center
     color: var(--dc-text-muted)
