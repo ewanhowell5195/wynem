@@ -1,5 +1,5 @@
 <script setup>
-  import { ref, nextTick } from "vue"
+  import { ref, watch, nextTick } from "vue"
   import Icon from "../Icon.js"
   import { onClickOutside } from "../../lib/outside.js"
 
@@ -10,7 +10,7 @@
   const saturation = ref(0)
   const value = ref(0)
   const inputText = ref("000000")
-  const colour = ref()
+  const colour = defineModel({ type: String })
 
   const clamp = n => Math.max(0, Math.min(n, 1))
 
@@ -52,7 +52,7 @@
 
   function reset() {
     hue.value = saturation.value = value.value = 0
-    colour.value = null
+    if (colour.value) colour.value = null
     inputText.value = "000000"
   }
 
@@ -62,6 +62,14 @@
     await nextTick()
     input.value.focus({ preventScroll: true })
   }
+
+  watch(colour, hex => {
+    if (!hex) reset()
+    else if (hex !== getHex()) {
+      inputText.value = hex
+      onInput()
+    }
+  }, { immediate: true })
 
   onClickOutside(container, () => open.value = false)
 </script>

@@ -1,15 +1,23 @@
 <script setup>
   import Button from "../ui/Button.vue"
 
-  defineProps({ form: String, saving: Boolean, failed: Boolean, blocked: Number })
+  defineProps({
+    form: String,
+    text: { type: String, default: "You have unsaved changes" },
+    reset: { type: String, default: "Reset" },
+    submit: { type: String, default: "Save" },
+    saving: Boolean,
+    failed: Boolean,
+    blocked: Number
+  })
   defineEmits(["reset"])
 </script>
 
 <template>
   <div class="save-bar" :class="{ blocked }" :key="blocked" role="status">
-    <div class="text">{{ failed ? "Couldn't save your changes. Please try again." : "You have unsaved changes" }}</div>
-    <Button secondary :disabled="saving" @click="$emit('reset')">Reset</Button>
-    <Button submit :form="form" :disabled="saving">{{ saving ? "Saving…" : "Save" }}</Button>
+    <div class="text">{{ failed ? "Couldn't save your changes. Please try again." : text }}</div>
+    <Button secondary :disabled="saving" @click="$emit('reset')">{{ reset }}</Button>
+    <Button submit :form="form" :disabled="saving">{{ saving ? "Saving…" : submit }}</Button>
   </div>
 </template>
 
