@@ -11,7 +11,7 @@
   import ListPage from "../components/lists/ListPage.vue"
   import { notFound } from "../router.js"
   import { site } from "../lib/site.js"
-  import { account, loadAccount } from "../lib/account.js"
+  import { account, user, servers, serversLoaded, loadAccount, loadServers } from "../lib/account.js"
   import { analytics } from "../lib/utils.js"
 
   const props = defineProps({ id: String, section: String, action: String, name: String, command: String })
@@ -20,13 +20,14 @@
 
   const route = useRoute()
 
-  const loading = ref(!account.value)
   const failed = ref(false)
+  const serversFailed = ref(false)
 
-  const servers = computed(() => (account.value?.servers ?? []).toSorted((a, b) => a.name.localeCompare(b.name)))
+  const sorted = computed(() => servers.value.toSorted((a, b) => a.name.localeCompare(b.name)))
   const personal = computed(() => ({ id: "personal", name: "Personal settings", icon: account.value?.user?.avatar }))
-  const targets = computed(() => [personal.value].concat(servers.value.filter(server => !server.invite)))
+  const targets = computed(() => [personal.value].concat(sorted.value.filter(server => !server.invite)))
   const selected = computed(() => targets.value.find(target => target.id === props.id))
+  const waiting = computed(() => !!account.value?.user && !!props.id && !selected.value && !serversLoaded.value)
 
   function isPage() {
     if (!props.section) return !props.action && !props.name && (!props.id || !!selected.value)
@@ -35,26 +36,42 @@
     return props.action === "new" || (props.action === "import" ? !props.name === !props.command : !!props.name)
   }
 
-  async function load() {
+  async function getAccount() {
+    failed.value = false
     try {
       await loadAccount()
-      failed.value = false
     } catch (err) {
       console.error(err)
       failed.value = !account.value
     }
-    loading.value = false
+  }
+
+  async function getServers() {
+    serversFailed.value = false
+    try {
+      await loadServers(props.id)
+    } catch (err) {
+      console.error(err)
+      serversFailed.value = !serversLoaded.value
+    }
+  }
+
+  async function load() {
+    const known = !!user.value
+    if (known) getServers()
+    await getAccount()
+    if (!known && user.value) getServers()
   }
 
   function checkPage() {
-    if (account.value?.user && !isPage()) notFound(route)
+    if (account.value?.user && !waiting.value && !isPage()) notFound(route)
   }
 
   function refresh() {
     if (account.value?.user) load()
   }
 
-  watch([() => site.view, account], checkPage, { immediate: true })
+  watch([() => site.view, account, servers, serversLoaded], checkPage, { immediate: true })
   watch(() => site.view, () => nextTick(analytics))
 
   load()
@@ -64,8 +81,8 @@
 </script>
 
 <template>
-  <Page :loading="loading">
-    <SignIn v-if="!account?.user" :failed="failed" @retry="load" />
+  <Page :loading="!failed && !account || waiting && !serversFailed">
+    <SignIn v-if="!account?.user || waiting" :failed="failed || waiting" @retry="load" />
     <DashboardLayout v-else-if="selected && isPage()" :target="selected" :targets="targets" :section="section" :action="action" :name="name">
       <ImportPage v-if="action === 'import' && !name" :key="`import ${site.view}`" :target="selected" :page="section" />
       <EntryEditor v-else-if="action" :key="`entry ${site.view}`" :target="selected" :page="section" :action="action" :name="name" :command="command" />
@@ -73,7 +90,7 @@
       <ServerSettings v-else :key="`settings ${site.view}`" :server="selected" />
     </DashboardLayout>
     <div v-else-if="!id" class="container">
-      <ServerList :name="account.user.name" :personal="personal" :servers="servers" />
+      <ServerList :name="account.user.name" :personal="personal" :servers="sorted" :loading="!serversLoaded" :failed="serversFailed" @retry="getServers" />
     </div>
   </Page>
 </template>

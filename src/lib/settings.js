@@ -1,5 +1,5 @@
 import { ref, reactive, computed, toValue } from "vue"
-import { loadAccount, requestData } from "./account.js"
+import { loadServers, requestData } from "./account.js"
 
 const cache = reactive({})
 const loading = new Map()
@@ -39,7 +39,7 @@ export function useSettings(target) {
       reset()
       ready.value = true
     } catch (err) {
-      if (err.status === 404) return loadAccount()
+      if (err.status === 404) return loadServers()
       console.error(err)
       failed.value = true
     }
