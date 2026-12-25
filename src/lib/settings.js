@@ -6,11 +6,17 @@ import { cleanText, textProblem } from "./validate.js"
 
 const cache = reactive({})
 const loading = new Map()
+const saves = new Map()
+
+const listFields = categories => categories.flatMap(category => category.systems).flatMap(system => system.fields)
 
 async function send(target, options) {
+  const before = saves.get(target)
   const body = await requestData(`/settings/${target}`, options)
   if (!body) return
-  for (const field of body.categories.flatMap(category => category.systems).flatMap(system => system.fields)) field.value ??= ""
+  if (options) saves.set(target, (saves.get(target) ?? 0) + 1)
+  else if (saves.get(target) !== before) return body
+  for (const field of listFields(body.categories)) field.value ??= ""
   cache[target] = body.categories
   return body
 }
@@ -18,6 +24,11 @@ async function send(target, options) {
 function loadCategories(target) {
   if (!loading.has(target)) loading.set(target, send(target).finally(() => loading.delete(target)))
   return loading.get(target)
+}
+
+export function setListCount(target, page, count) {
+  const field = listFields(cache[target] ?? []).find(field => field.page === page)
+  if (field) field.count = count
 }
 
 async function prepare(field, value) {
@@ -44,14 +55,17 @@ export function useSettings(target) {
 
   async function load() {
     failed.value = false
+    ready.value = !!categories.value
+    reset()
+    const before = Object.assign({}, values.value)
     try {
       if (!await loadCategories()) return
-      reset()
+      for (const { key, field } of fields.value) if (same(values.value[key], before[key])) values.value[key] = field.value
       ready.value = true
     } catch (err) {
       if (err.status === 404) return loadServers()
       console.error(err)
-      failed.value = true
+      failed.value = !ready.value
     }
   }
 

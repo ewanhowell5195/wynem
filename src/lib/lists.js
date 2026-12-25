@@ -1,5 +1,6 @@
 import { reactive, computed } from "vue"
 import { requestData } from "./account.js"
+import { setListCount } from "./settings.js"
 
 const cache = reactive({})
 
@@ -17,6 +18,7 @@ export function useList(target, page) {
     if (!result) return
     const { entry, errors, sources, ...details } = result
     cache[list] = details
+    setListCount(target, page, details.entries.length)
     return { entry, errors, sources }
   }
 

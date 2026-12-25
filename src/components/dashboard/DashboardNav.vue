@@ -14,7 +14,7 @@
   const root = computed(() => `/dashboard/${props.target.id}`)
   const lists = computed(() => (categories.value ?? []).flatMap(category => category.systems).flatMap(system => system.fields.filter(field => field.input === "list").map(field => {
     const details = listDetails(props.target.id, field.page)
-    return { page: field.page, name: system.name, item: field.item, count: details?.entries.length ?? field.count, limit: field.limit, details }
+    return { page: field.page, name: system.name, item: field.item, count: field.count, limit: field.limit, details }
   })))
   const canAdd = ({ details }) => details.actions.includes("add") && details.entries.length < details.limit
 

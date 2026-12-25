@@ -1,3 +1,7 @@
+<script>
+  const known = new Map()
+</script>
+
 <script setup>
   import { ref } from "vue"
   import { saveAs } from "file-saver"
@@ -9,12 +13,13 @@
 
   const personal = props.target === "personal"
 
-  const allowed = ref(personal)
+  const allowed = ref(personal || known.get(props.target))
   const exporting = ref(false)
   const message = ref()
 
   async function checkAllowed() {
     allowed.value = await request(`/export/${props.target}/allowed`).then(r => r.json()).then(e => e.allowed)
+    known.set(props.target, allowed.value)
   }
 
   async function exportData() {
