@@ -68,18 +68,22 @@
   <BackgroundPicker v-if="!image" @pick="pickBackground" />
   <div v-else class="editor">
     <img v-if="!size && !broken" class="measure" :src="image.url" alt="" referrerpolicy="no-referrer" @load="onLoad($event.target)" @error="broken = true">
-    <div v-if="broken" class="broken">The background image couldn't be loaded. Choose a new one to carry on editing.</div>
-    <ImageStage v-else-if="size" v-model:selected="selected" :url="image.url" :size="size" :areas="image.areas" @change="change" />
-    <div class="tools">
-      <Button secondary icon="upload" @click="choosing = true">Change background</Button>
-      <div v-if="size" class="hint">{{ size.width }}x{{ size.height }}</div>
+    <div class="columns">
+      <div>
+        <div v-if="broken" class="broken">The background image couldn't be loaded. Choose a new one to carry on editing.</div>
+        <ImageStage v-else-if="size" v-model:selected="selected" :url="image.url" :size="size" :areas="image.areas" @change="change" />
+        <div class="tools">
+          <Button secondary icon="upload" @click="choosing = true">Change background</Button>
+          <div v-if="size" class="hint">{{ size.width }}x{{ size.height }}</div>
+        </div>
+      </div>
+      <div v-if="size && !broken">
+        <AreaList v-model:selected="selected" :areas="image.areas" :problems="image.areas.map((area, i) => problem(i))" :max="field.max" @move="move" @add="add" />
+        <AreaPanel v-if="image.areas[selected]" :key="selected" :model-value="image.areas[selected]" @update:model-value="change(selected, $event)" @remove="remove" />
+        <template v-for="(area, i) of image.areas" :key="i"><BotText v-if="problem(i)" class="problem" role="alert" :text="`Image ${i + 1}: ${problem(i)}`" /></template>
+        <div class="hint notes">Each box is where one of the images people give the command will go, in the order above. Drag them into a different order if you need to.{{ image.areas[selected] ? ` ${isDistorted(image.areas[selected]) ? distortedHint : boxHint}` : "" }}</div>
+      </div>
     </div>
-    <template v-if="size && !broken">
-      <AreaList v-model:selected="selected" :areas="image.areas" :problems="image.areas.map((area, i) => problem(i))" :max="field.max" @move="move" @add="add" />
-      <AreaPanel v-if="image.areas[selected]" :key="selected" :model-value="image.areas[selected]" @update:model-value="change(selected, $event)" @remove="remove" />
-      <template v-for="(area, i) of image.areas" :key="i"><BotText v-if="problem(i)" class="problem" role="alert" :text="`Image ${i + 1}: ${problem(i)}`" /></template>
-      <div class="hint notes">Each box is where one of the images people give the command will go, in the order above. Drag them into a different order if you need to.{{ image.areas[selected] ? ` ${isDistorted(image.areas[selected]) ? distortedHint : boxHint}` : "" }}</div>
-    </template>
     <Modal v-if="choosing" title="Change background" @close="choosing = false">
       <BackgroundPicker @pick="pickBackground" />
     </Modal>
@@ -87,6 +91,14 @@
 </template>
 
 <style lang="stylus" scoped>
+  .editor
+    container: image / inline-size
+
+  .columns
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    gap: 20px
+
   .measure
     position: absolute
     visibility: hidden
@@ -105,7 +117,7 @@
     flex-wrap: wrap
     align-items: center
     gap: 12px 16px
-    margin: 12px 0 20px
+    margin-top: 12px
 
     .button
       padding: 6px 16px
@@ -121,4 +133,8 @@
   .problem
     margin-top: 12px
     color: var(--dc-required)
+
+  @container image (min-width: 900px)
+    .columns
+      grid-template-columns: minmax(0, 1fr) 380px
 </style>
