@@ -26,6 +26,16 @@ export async function loadAccount() {
   setAccount(await request().then(r => r.json()))
 }
 
+export async function requestData(path, options) {
+  try {
+    return await request(path, options).then(r => r.json())
+  } catch (err) {
+    if (err.status !== 401) throw err
+    await loadAccount()
+    if (account.value.user) throw err
+  }
+}
+
 export async function signOut() {
   await request("/signout", { method: "POST", headers: { "Content-Type": "application/json" } })
   setAccount({ user: null })

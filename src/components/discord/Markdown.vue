@@ -1,13 +1,16 @@
 <script setup>
   import { computed } from "vue"
   import { parseString } from "../../lib/markdown.js"
+  import { parseMessage } from "../../lib/messages.js"
 
   const props = defineProps({
     text: String,
+    untrusted: Boolean,
+    placeholders: Array,
     tag: { type: String, default: "div" }
   })
 
-  const html = computed(() => parseString(props.text))
+  const html = computed(() => props.untrusted ? parseMessage(props.text, props.placeholders) : parseString(props.text))
 </script>
 
 <template>
@@ -77,6 +80,11 @@
   :deep(.timestamp)
     padding: 0 2px
     border-radius: 3px
+    background-color: var(--dc-secondary-hover)
+
+  :deep(.spoiler)
+    padding: 0 2px
+    border-radius: 4px
     background-color: var(--dc-secondary-hover)
 
   :deep(.listbar)

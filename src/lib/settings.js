@@ -1,5 +1,5 @@
 import { ref, computed } from "vue"
-import { account, request, loadAccount } from "./account.js"
+import { requestData } from "./account.js"
 
 export function useSettings(target) {
   const categories = ref()
@@ -12,16 +12,9 @@ export function useSettings(target) {
   const changes = computed(() => fields.value.filter(({ key, field }) => values.value[key] !== field.value))
 
   async function send(options) {
-    try {
-      const body = await request(`/settings/${target}`, options).then(r => r.json())
-      for (const field of body.categories.flatMap(category => category.systems).flatMap(system => system.fields)) field.value ??= ""
-      return body
-    } catch (err) {
-      if (err.status !== 401) throw err
-      await loadAccount()
-      if (!account.value.user) return
-      throw err
-    }
+    const body = await requestData(`/settings/${target}`, options)
+    for (const field of (body?.categories ?? []).flatMap(category => category.systems).flatMap(system => system.fields)) field.value ??= ""
+    return body
   }
 
   async function load() {

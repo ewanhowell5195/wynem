@@ -58,7 +58,7 @@ export default [
   },
   { path: "/features/:name([^/.]+)", page: "feature" },
   {
-    path: "/dashboard/:id([0-9]+|personal)?",
+    path: "/dashboard/:id([0-9]+|personal)?/:section([\\w-]+)?/:action(new|edit|import|duplicate)?/:name?/:command?",
     page: "dashboard",
     meta: {
       title: "Dashboard - Wynem",

@@ -3,7 +3,7 @@
   import BotText from "./BotText.vue"
   import { inputs } from "./inputs.js"
 
-  const props = defineProps({ field: Object, name: String, description: String, error: Object })
+  const props = defineProps({ field: Object, name: String, description: String, error: Object, errors: Object, stacked: Boolean, hideName: Boolean })
 
   const value = defineModel()
 
@@ -11,13 +11,14 @@
 </script>
 
 <template>
-  <div class="field" :class="{ inline: input?.inline }">
-    <div class="about">
-      <div class="name">{{ name }}</div>
-      <div v-if="description" class="description">{{ description }}</div>
+  <div class="field" :class="{ inline: input?.inline, stacked }">
+    <div v-if="!hideName || description" class="about">
+      <div v-if="!hideName" class="name">{{ name }}</div>
+      <BotText v-if="description" class="description" :text="description" />
+      <a v-if="field.link" :href="field.link.url" target="_blank">{{ field.link.text }}</a>
     </div>
     <div class="control">
-      <component :is="input.component" v-if="input" v-model="value" v-bind="input.props(field, name)" :invalid="input.inline ? null : !!error" />
+      <component :is="input.component" v-if="input" v-model="value" v-bind="input.props(field, name, errors)" :invalid="input.inline ? null : !!error" />
       <div v-else class="description">This setting can't be changed here yet</div>
       <BotText v-if="error" class="error" role="alert" :text="error.description ?? error.title" />
     </div>
@@ -48,6 +49,18 @@
 
   .inline .control
     width: auto
+
+  a
+    display: inline-block
+    margin-top: 4px
+    color: var(--dc-link)
+
+  .stacked:not(.inline)
+    flex-direction: column
+    align-items: stretch
+
+    .control
+      width: auto
 
   .error
     margin-top: 8px

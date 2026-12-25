@@ -1,36 +1,17 @@
 <script setup>
-  import { ref, watch, onMounted, onBeforeUnmount } from "vue"
-  import { onBeforeRouteLeave, onBeforeRouteUpdate } from "vue-router"
+  import { computed } from "vue"
   import Button from "../ui/Button.vue"
   import Card from "../ui/Card.vue"
   import SaveBar from "./SaveBar.vue"
   import SettingSystem from "./SettingSystem.vue"
   import { useSettings } from "../../lib/settings.js"
+  import { useUnsavedGuard } from "../../lib/unsaved.js"
 
   const props = defineProps({ target: String })
 
   const { categories, values, errors, failed, saving, changes, load, save, reset, change } = useSettings(props.target)
 
-  const blocked = ref(0)
-
-  function guard() {
-    if (!changes.value.length) return
-    blocked.value++
-    return false
-  }
-
-  function onUnload(e) {
-    if (changes.value.length) e.preventDefault()
-  }
-
-  watch(() => changes.value.length, length => {
-    if (!length) blocked.value = 0
-  })
-
-  onBeforeRouteLeave(guard)
-  onBeforeRouteUpdate(guard)
-  onMounted(() => addEventListener("beforeunload", onUnload))
-  onBeforeUnmount(() => removeEventListener("beforeunload", onUnload))
+  const blocked = useUnsavedGuard(computed(() => changes.value.length > 0))
 
   load()
 </script>
@@ -43,6 +24,7 @@
         <SettingSystem v-for="system of category.systems" :key="system.id" :system="system" :values="values" :errors="errors" @change="change" />
       </Card>
     </section>
+    <p v-if="!categories.length">There are no settings you can change here.</p>
     <slot />
     <Teleport to="body">
       <SaveBar v-if="changes.length" form="settings-form" :saving="saving" :failed="failed" :blocked="blocked" @reset="reset" />

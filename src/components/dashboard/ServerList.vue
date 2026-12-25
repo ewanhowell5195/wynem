@@ -17,7 +17,7 @@
 
 <template>
   <h1>Welcome, {{ name }}!</h1>
-  <p>Change your personal settings, or select a server to manage. You can manage Wynem in any server where you have the Manage Server permission.</p>
+  <p>Change your personal settings, or select a server to manage. You'll see every server where you can change at least one of Wynem's settings.</p>
   <SearchBar v-if="servers.length" v-model="search" placeholder="Search servers..." />
   <div v-for="group of groups" :key="group.name">
     <h2>{{ group.name }}</h2>
@@ -25,7 +25,7 @@
       <ServerCard v-for="server of group.servers" :key="server.id" :server="server" />
     </div>
   </div>
-  <div v-if="!servers.length" class="no-results">You don't have the Manage Server permission in any servers</div>
+  <div v-if="!servers.length" class="no-results">There are no servers you can manage Wynem in</div>
   <div v-else-if="!groups.length" class="no-results">No servers matched your search</div>
 </template>
 

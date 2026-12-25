@@ -1,11 +1,31 @@
 import MinecraftAccountInput from "./MinecraftAccountInput.vue"
+import ImageAreasInput from "../image/ImageAreasInput.vue"
+import ButtonsInput from "../lists/ButtonsInput.vue"
+import ItemsInput from "../lists/ItemsInput.vue"
+import ListLink from "../lists/ListLink.vue"
+import TextListInput from "../lists/TextListInput.vue"
+import CodeInput from "../ui/CodeInput.vue"
+import ColourInput from "../ui/ColourInput.vue"
+import DateInput from "../ui/DateInput.vue"
+import LongTextInput from "../ui/LongTextInput.vue"
 import TextInput from "../ui/TextInput.vue"
 import Select from "../ui/Select.vue"
 import Toggle from "../ui/Toggle.vue"
 
+const nested = (field, name, errors) => ({ field, errors })
+
 export const inputs = {
-  text: { component: TextInput, props: (field, name) => ({ placeholder: field.placeholder, clearable: field.optional, "aria-label": name }) },
+  text: { component: TextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, clearable: field.optional, inserts: field.placeholders, "aria-label": name }) },
+  longText: { component: LongTextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, inserts: field.placeholders, "aria-label": name }) },
+  code: { component: CodeInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, "aria-label": name }) },
+  date: { component: DateInput, props: (field, name) => ({ "aria-label": name }) },
+  colour: { component: ColourInput, props: () => ({}) },
   minecraftAccount: { component: MinecraftAccountInput, props: (field, name) => ({ placeholder: field.placeholder, clearable: field.optional, "aria-label": name }) },
   select: { component: Select, props: (field, name) => ({ options: field.options, default: field.default, label: name }) },
-  toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true }
+  toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
+  list: { component: ListLink, props: nested, inline: true },
+  items: { component: ItemsInput, props: nested },
+  textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
+  buttons: { component: ButtonsInput, props: nested },
+  imageAreas: { component: ImageAreasInput, props: nested }
 }

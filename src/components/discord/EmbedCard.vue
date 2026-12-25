@@ -2,13 +2,16 @@
   import { computed } from "vue"
   import Markdown from "./Markdown.vue"
 
-  const props = defineProps({ data: Object })
+  const props = defineProps({ data: Object, untrusted: Boolean, placeholders: Array })
 
   const author = computed(() => props.data.author ?? (props.data.warning ? ["Warning!", "/assets/images/emojis/warn.webp"] : null))
 
   const isEmpty = computed(() => !(author.value || ["title", "description", "fields", "image", "footer", "timestamp", "thumbnail"].some(key => props.data[key])))
 
+  const markdown = computed(() => ({ untrusted: props.untrusted, placeholders: props.placeholders }))
+
   const fieldRows = computed(() => {
+    if (props.data.fieldRows) return props.data.fieldRows
     const rows = []
     for (const field of props.data.fields) {
       if (!rows.length || !field[2]) rows.push([])
@@ -25,14 +28,14 @@
       <a v-if="author[2]" :href="author[2]" target="_blank">{{ author[0] }}</a>
       <span v-else>{{ author[0] }}</span>
     </div>
-    <div v-if="data.title && data.url" class="embed-title"><Markdown tag="a" :href="data.url" target="_blank" :text="data.title" /></div>
-    <Markdown v-else-if="data.title" class="embed-title" :text="data.title" />
-    <Markdown v-if="data.description" class="embed-description" :text="data.description" />
+    <div v-if="data.title && data.url" class="embed-title"><Markdown tag="a" v-bind="markdown" :href="data.url" target="_blank" :text="data.title" /></div>
+    <Markdown v-else-if="data.title" class="embed-title" v-bind="markdown" :text="data.title" />
+    <Markdown v-if="data.description" class="embed-description" v-bind="markdown" :text="data.description" />
     <div v-if="data.fields" class="embed-fields">
       <div v-for="row of fieldRows" class="embed-field-row">
         <div v-for="field of row">
-          <Markdown class="embed-field-name" :text="field[0]" />
-          <Markdown class="embed-field-value" :text="field[1]" />
+          <Markdown class="embed-field-name" v-bind="markdown" :text="field[0]" />
+          <Markdown class="embed-field-value" v-bind="markdown" :text="field[1]" />
         </div>
       </div>
     </div>

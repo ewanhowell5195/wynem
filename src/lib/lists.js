@@ -1,0 +1,30 @@
+import { reactive, computed } from "vue"
+import { requestData } from "./account.js"
+
+const cache = reactive({})
+
+const entryPath = name => `/${encodeURIComponent(name)}`
+
+export function useList(target, page) {
+  const list = `/${target}/${page}`
+  const path = `/settings${list}`
+  const importPath = `/settings/import${list}`
+
+  async function send(url, method, body) {
+    const result = await requestData(url, method && { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) })
+    if (!result) return
+    const { entry, errors, sources, ...details } = result
+    cache[list] = details
+    return { entry, errors, sources }
+  }
+
+  return {
+    details: computed(() => cache[list]),
+    load: name => send(path + (name ? entryPath(name) : "")),
+    loadSources: () => send(importPath),
+    loadFrom: ({ source, name }) => send((source === target ? path : importPath + entryPath(source)) + entryPath(name)),
+    create: (type, state, from) => send(path, "POST", Object.assign({ type, from }, state)),
+    update: (name, state) => send(path + entryPath(name), "PUT", state),
+    remove: name => send(path + entryPath(name), "DELETE")
+  }
+}
