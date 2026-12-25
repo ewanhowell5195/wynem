@@ -1,6 +1,7 @@
 <script setup>
   import Icon from "../Icon.js"
   import Link from "../Link.vue"
+  import ExportData from "./ExportData.vue"
   import ServerIcon from "./ServerIcon.vue"
   import SettingsForm from "../settings/SettingsForm.vue"
 
@@ -14,8 +15,13 @@
       <ServerIcon :server="server" large />
       <h1>{{ server.name }}</h1>
     </div>
-    <SettingsForm v-if="server.id === 'personal'" :key="server.id" :target="server.id" />
-    <p v-else>There are no settings to manage here yet.</p>
+    <SettingsForm v-if="server.id === 'personal'" :key="server.id" :target="server.id">
+      <ExportData :target="server.id" />
+    </SettingsForm>
+    <template v-else>
+      <p>There are no settings to manage here yet.</p>
+      <ExportData :key="server.id" :target="server.id" />
+    </template>
   </div>
 </template>
 

@@ -43,6 +43,7 @@
         <SettingSystem v-for="system of category.systems" :key="system.id" :system="system" :values="values" :errors="errors" @change="change" />
       </Card>
     </section>
+    <slot />
     <Teleport to="body">
       <SaveBar v-if="changes.length" form="settings-form" :saving="saving" :failed="failed" :blocked="blocked" @reset="reset" />
     </Teleport>
