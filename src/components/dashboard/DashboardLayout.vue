@@ -23,7 +23,7 @@
 
 <template>
   <div class="layout">
-    <aside><DashboardNav v-bind="$attrs" :target="target" /></aside>
+    <aside><div class="side"><DashboardNav v-bind="$attrs" :target="target" /></div></aside>
     <button type="button" class="menu" @click="openMenu"><Icon name="menu" /><ServerIcon :server="target" small /><span>{{ target.name }}</span></button>
     <dialog v-if="open" ref="drawer" aria-label="Dashboard menu" @cancel.prevent="open = false" @click="event => (event.target === drawer || event.target.closest('a')) && (open = false)"><DashboardNav v-bind="$attrs" :target="target" /></dialog>
     <main><div class="content"><slot /></div></main>
@@ -36,14 +36,15 @@
     min-height: calc(100vh - var(--header-height) * 2)
 
   aside
-    position: sticky
-    top: var(--header-height)
-    align-self: flex-start
     flex-shrink: 0
     width: 288px
-    height: calc(100vh - var(--header-height))
-    overflow: hidden auto
     background-color: var(--color-grey-darker)
+
+  .side
+    position: sticky
+    top: var(--header-height)
+    height: calc(100vh - var(--header-height) * 2)
+    overflow: hidden auto
 
   main
     flex: 1
