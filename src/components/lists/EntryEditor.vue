@@ -50,14 +50,17 @@
   const problems = computed(() => findProblems(details.value, state.value.values, entry.value?.name))
   const valueErrors = computed(() => Object.assign({}, problems.value, errorsWithin(errors.value, "values.")))
   const preview = computed(() => previews[type.value?.preview])
+  const listed = computed(() => props.action !== "import" && details.value?.entries.find(entry => entry.name === props.name))
+  const shown = computed(() => entry.value ?? source.value ?? listed.value)
+  const shownType = computed(() => type.value ?? details.value?.types.find(type => type.id === shown.value?.type))
   const title = computed(() => {
-    if (entry.value) return entry.value.title
-    if (from) return source.value && `${props.action === "import" ? "Import" : "Duplicate"} ${source.value.title}`
+    if (editing) return shown.value?.title
+    if (from) return shown.value && `${props.action === "import" ? "Import" : "Duplicate"} ${shown.value.title}`
     return details.value && `New ${details.value.item}`
   })
   const back = computed(() => {
     const list = details.value?.name
-    if (props.action === "duplicate") return { to: `${path}/edit/${encodeURIComponent(from.name)}`, name: source.value?.title }
+    if (props.action === "duplicate") return { to: `${path}/edit/${encodeURIComponent(from.name)}`, name: shown.value?.title }
     if (props.action === "import") return { to: `${path}/import`, name: "importing" }
     return choosing || editing || details.value?.types.length === 1 ? { to: path, name: list } : { to: `${path}/new`, name: "the types" }
   })
@@ -179,10 +182,10 @@
 <template>
   <div class="editor-page">
     <PageHeading :title="title" :back="back.to" :back-name="back.name">
-      <div v-if="ready && type && details.types.length > 1" class="type-name"><Icon :name="type.icon" />{{ type.name }}</div>
+      <div v-if="shownType && details.types.length > 1" class="type-name"><Icon :name="shownType.icon" />{{ shownType.name }}</div>
       <p v-else-if="ready && choosing">What type of {{ details.item }} would you like to create?</p>
-      <template v-if="ready && editing" #actions>
-        <Button v-if="can('add') && hasRoom" secondary icon="copy" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`">Duplicate</Button>
+      <template v-if="editing && shown" #actions>
+        <Button v-if="can('add') && hasRoom" secondary icon="copy" :to="`${path}/duplicate/${encodeURIComponent(shown.name)}`">Duplicate</Button>
         <Button v-if="can('remove')" danger icon="bin" @click="askToRemove">Remove</Button>
       </template>
     </PageHeading>
