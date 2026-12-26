@@ -5,7 +5,6 @@ import WynemAvatarInput from "./WynemAvatarInput.vue"
 import ImageAreasInput from "../image/ImageAreasInput.vue"
 import ButtonsInput from "../lists/ButtonsInput.vue"
 import ItemsInput from "../lists/ItemsInput.vue"
-import ListLink from "../lists/ListLink.vue"
 import RolesInput from "../lists/RolesInput.vue"
 import TextListInput from "../lists/TextListInput.vue"
 import CodeInput from "../ui/CodeInput.vue"
@@ -35,7 +34,6 @@ export const inputs = {
   role: chooser,
   roles: { component: RolesInput, props: field => ({ field }) },
   toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
-  list: { component: ListLink, props: nested, inline: true },
   items: { component: ItemsInput, props: nested, wide: () => true },
   textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
   buttons: { component: ButtonsInput, props: nested },

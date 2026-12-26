@@ -5,14 +5,14 @@
   import ListPage from "../lists/ListPage.vue"
   import Button from "../ui/Button.vue"
   import { loadServers } from "../../lib/account.js"
-  import { isListPage, useCategories } from "../../lib/settings.js"
+  import { findListField, useSections } from "../../lib/settings.js"
 
   const props = defineProps({ target: Object, page: String })
 
-  const { categories, load } = useCategories(props.target.id)
+  const { sections, load } = useSections(props.target.id)
 
   const failed = ref(false)
-  const system = computed(() => categories.value?.flatMap(category => category.systems).find(system => system.page === props.page && !isListPage(system)))
+  const found = computed(() => sections.value?.pages.find(page => page.id === props.page && !findListField(page)))
 
   async function open() {
     failed.value = false
@@ -25,12 +25,12 @@
     }
   }
 
-  if (!categories.value) open()
+  if (!sections.value) open()
 </script>
 
 <template>
-  <SystemPage v-if="system" :target="target" :system="system" />
-  <ListPage v-else-if="categories" :target="target" :page="page" />
+  <SystemPage v-if="found" :target="target" :page="found" />
+  <ListPage v-else-if="sections" :target="target" :page="page" />
   <div v-else>
     <PageHeading :back="`/dashboard/${target.id}`" :back-name="target.name" />
     <div v-if="failed" class="failed">

@@ -8,16 +8,9 @@ const cache = reactive({})
 const loading = new Map()
 const saves = new Map()
 
-const listFields = categories => categories.flatMap(category => category.systems).flatMap(system => system.fields)
+const listSystems = settings => (settings?.categories ?? []).concat(settings?.pages ?? []).flatMap(group => group.systems)
 
-export const isListPage = system => system.fields.some(field => field.input === "list")
-
-export function pageField(system) {
-  const [field] = system.fields
-  if (isListPage(system)) return field
-  const [count, limit] = field.input === "items" ? [field.value.length, field.max] : [system.fields.filter(field => field.value).length, system.fields.length]
-  return { input: "list", page: system.page, count, limit }
-}
+export const findListField = page => page.systems.flatMap(system => system.fields).find(field => field.input === "list")
 
 async function send(target, options) {
   const before = saves.get(target)
@@ -25,22 +18,22 @@ async function send(target, options) {
   if (!body) return
   if (options) saves.set(target, (saves.get(target) ?? 0) + 1)
   else if (saves.get(target) !== before) return body
-  for (const field of listFields(body.categories)) {
+  for (const field of listSystems(body).flatMap(system => system.fields)) {
     field.value ??= ""
     if (field.input === "channel") field.options = body.channels
   }
-  cache[target] = body.categories
+  cache[target] = { categories: body.categories, pages: body.pages }
   return body
 }
 
-function loadCategories(target) {
+function loadTarget(target) {
   if (!loading.has(target)) loading.set(target, send(target).finally(() => loading.delete(target)))
   return loading.get(target)
 }
 
-export function setListCount(target, page, count) {
-  const field = listFields(cache[target] ?? []).find(field => field.page === page)
-  if (field) field.count = count
+export function setListCount(target, id, count) {
+  const page = cache[target]?.pages.find(page => page.id === id)
+  if (page) findListField(page).count = count
 }
 
 async function prepare(field, value) {
@@ -54,28 +47,28 @@ async function prepare(field, value) {
   return result && { value: Object.assign({}, value, { image: result.id }), error: result.error }
 }
 
-export function useCategories(target) {
-  return { categories: computed(() => cache[toValue(target)]), load: () => loadCategories(toValue(target)) }
+export function useSections(target) {
+  return { sections: computed(() => cache[toValue(target)]), load: () => loadTarget(toValue(target)) }
 }
 
 export function useSettings(target) {
-  const { categories, load: loadCategories } = useCategories(target)
+  const { sections, load: loadSections } = useSections(target)
   const ready = ref(false)
   const values = ref({})
   const errors = ref({})
   const failed = ref(false)
   const saving = ref(false)
 
-  const fields = computed(() => (categories.value ?? []).flatMap(category => category.systems).flatMap(system => system.fields.map(field => ({ key: `${system.id}.${field.id}`, system, field }))))
+  const fields = computed(() => listSystems(sections.value).flatMap(system => system.fields.map(field => ({ key: `${system.id}.${field.id}`, system, field }))))
   const changes = computed(() => fields.value.filter(({ key, field }) => !same(values.value[key], field.value)))
 
   async function load() {
     failed.value = false
-    ready.value = !!categories.value
+    ready.value = !!sections.value
     reset()
     const before = Object.assign({}, values.value)
     try {
-      if (!await loadCategories()) return
+      if (!await loadSections()) return
       for (const { key, field } of fields.value) if (same(values.value[key], before[key])) values.value[key] = field.value
       ready.value = true
     } catch (err) {
@@ -124,5 +117,5 @@ export function useSettings(target) {
     delete errors.value[key]
   }
 
-  return { categories, ready, values, errors, failed, saving, changes, load, save, reset, change }
+  return { sections, ready, values, errors, failed, saving, changes, load, save, reset, change }
 }

@@ -4,34 +4,42 @@
   import Link from "../Link.vue"
   import ServerSwitcher from "./ServerSwitcher.vue"
   import TypeIcon from "../lists/TypeIcon.vue"
-  import { isListPage, pageField, useCategories } from "../../lib/settings.js"
+  import { findListField, useSections } from "../../lib/settings.js"
   import { listDetails } from "../../lib/lists.js"
 
   const props = defineProps({ target: Object, targets: Array, section: String, action: String, name: String })
 
-  const { categories, load } = useCategories(() => props.target.id)
+  const { sections, load } = useSections(() => props.target.id)
 
   const root = computed(() => `/dashboard/${props.target.id}`)
-  const lists = computed(() => (categories.value ?? []).flatMap(category => category.systems).filter(system => system.page).map(system => {
-    const { page, item, count, limit } = pageField(system)
-    return { page, name: system.name, icon: system.icon ?? "slash", item, count, limit, details: isListPage(system) && listDetails(props.target.id, page) }
-  }))
+  const groups = computed(() => Array.from(Map.groupBy(sections.value?.pages ?? [], page => page.category)).sort(([a], [b]) => a.localeCompare(b)).map(([name, pages]) => ({ name, pages: pages.map(describePage) })))
   const canAdd = ({ details }) => details.actions.includes("add") && details.entries.length < details.limit
 
-  watch(() => props.target.id, () => categories.value || load().catch(console.error), { immediate: true })
+  function describePage(page) {
+    const { id, name, icon = "slash" } = page
+    const list = findListField(page)
+    if (list) return { id, name, icon, item: list.item, count: list.count, details: listDetails(props.target.id, id) }
+    const items = page.systems.flatMap(system => system.fields).find(field => field.input === "items")
+    return { id, name, icon, count: items?.value.length }
+  }
+
+  watch(() => props.target.id, () => sections.value || load().catch(console.error), { immediate: true })
 </script>
 
 <template>
   <div class="nav">
     <ServerSwitcher :target="target" :targets="targets" :section="section" />
     <nav aria-label="Dashboard">
-      <Link class="link" :class="{ selected: !section }" :to="root"><Icon name="settings" /><span class="name">Settings</span></Link>
-      <template v-for="list of lists" :key="list.page">
-        <Link class="link" :class="{ selected: section === list.page && !action }" :to="`${root}/${list.page}`"><Icon :name="list.icon" /><span class="name">{{ list.name }}</span><span class="count">{{ list.count }}</span></Link>
-        <div v-if="section === list.page && list.details" class="entries">
-          <Link v-for="entry of list.details.entries" :key="entry.name" class="link entry-link" :class="{ selected: action === 'edit' && entry.name === name }" :to="`${root}/${list.page}/edit/${encodeURIComponent(entry.name)}`"><TypeIcon :type="entry.type" /><span class="name">{{ entry.name }}</span></Link>
-          <Link v-if="canAdd(list)" class="link entry-link" :class="{ selected: action === 'new' }" :to="`${root}/${list.page}/new`"><Icon name="add" /><span class="name">New {{ list.item }}</span></Link>
-        </div>
+      <Link class="link" :class="{ selected: !section }" :to="root"><Icon name="settings" /><span class="name">General</span></Link>
+      <template v-for="group of groups" :key="group.name">
+        <div class="group">{{ group.name }}</div>
+        <template v-for="page of group.pages" :key="page.id">
+          <Link class="link" :class="{ selected: section === page.id && !action }" :to="`${root}/${page.id}`"><Icon :name="page.icon" /><span class="name">{{ page.name }}</span><span v-if="page.count != null" class="count">{{ page.count }}</span></Link>
+          <div v-if="section === page.id && page.details" class="entries">
+            <Link v-for="entry of page.details.entries" :key="entry.name" class="link entry-link" :class="{ selected: action === 'edit' && entry.name === name }" :to="`${root}/${page.id}/edit/${encodeURIComponent(entry.name)}`"><TypeIcon :type="entry.type" /><span class="name">{{ entry.name }}</span></Link>
+            <Link v-if="canAdd(page)" class="link entry-link" :class="{ selected: action === 'new' }" :to="`${root}/${page.id}/new`"><Icon name="add" /><span class="name">New {{ page.item }}</span></Link>
+          </div>
+        </template>
       </template>
     </nav>
   </div>
@@ -77,6 +85,13 @@
       height: 20px
       flex-shrink: 0
       fill: currentColor
+
+  .group
+    margin: 12px 12px 2px
+    font-size: .85rem
+    font-weight: 700
+    color: var(--dc-text-faint)
+    user-select: none
 
   .name
     flex: 1

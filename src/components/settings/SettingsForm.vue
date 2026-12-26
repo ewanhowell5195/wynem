@@ -7,7 +7,7 @@
 
   const props = defineProps({ target: String })
 
-  const { categories, ready, values, errors, failed, saving, changes, load, save, reset, change } = useSettings(props.target)
+  const { sections, ready, values, errors, failed, saving, changes, load, save, reset, change } = useSettings(props.target)
 
   const blocked = useUnsavedGuard(computed(() => changes.value.length > 0))
 
@@ -16,7 +16,7 @@
 
 <template>
   <template v-if="ready">
-    <form id="settings-form" @submit.prevent="save"><slot :categories="categories" :values="values" :errors="errors" :change="change" /></form>
+    <form id="settings-form" @submit.prevent="save"><slot :sections="sections" :values="values" :errors="errors" :change="change" /></form>
     <SaveBar v-if="changes.length" form="settings-form" :saving="saving" :failed="failed" :blocked="blocked" @reset="reset" />
   </template>
   <div v-else-if="failed" class="failed">

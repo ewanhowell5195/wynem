@@ -12,7 +12,7 @@
 </script>
 
 <template>
-  <div class="field" :class="{ inline: input?.inline, stacked: stacked || input?.wide?.(field) }">
+  <div class="field" :class="{ inline: input?.inline, stacked: stacked || hideName || input?.wide?.(field) }">
     <div v-if="!hideName || description" class="about">
       <div v-if="!hideName" class="name">{{ name }}</div>
       <BotText v-if="description" class="description" :text="description" />
