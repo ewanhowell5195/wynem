@@ -83,7 +83,7 @@
 <template>
   <Page :loading="!failed && !account || waiting && !serversFailed">
     <SignIn v-if="!account?.user || waiting" :failed="failed || waiting" @retry="load" />
-    <DashboardLayout v-else-if="selected && isPage()" :target="selected" :targets="targets" :section="section" :action="action" :name="name">
+    <DashboardLayout v-else-if="selected && isPage()" :target="selected" :targets="targets" :section="section">
       <ImportPage v-if="action === 'import' && !name" :key="`import ${site.view}`" :target="selected" :page="section" />
       <EntryEditor v-else-if="action" :key="`entry ${site.view}`" :target="selected" :page="section" :action="action" :name="name" :command="command" />
       <SectionPage v-else-if="section" :key="`section ${site.view}`" :target="selected" :page="section" />
