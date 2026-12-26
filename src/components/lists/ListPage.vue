@@ -5,7 +5,7 @@
   import ListActions from "./ListActions.vue"
   import RemoveModal from "./RemoveModal.vue"
   import BotText from "../settings/BotText.vue"
-  import SystemSections from "../settings/SystemSections.vue"
+  import SettingCards from "../settings/SettingCards.vue"
   import UsedBy from "../settings/UsedBy.vue"
   import PageHeading from "../dashboard/PageHeading.vue"
   import Button from "../ui/Button.vue"
@@ -14,15 +14,15 @@
   import SearchBar from "../ui/SearchBar.vue"
   import Section from "../ui/Section.vue"
   import { notFound } from "../../router.js"
+  import { makeCards } from "../../lib/cards.js"
   import { groupEntries, matchesSearch, useList } from "../../lib/lists.js"
 
-  const props = defineProps({ target: Object, page: String, section: Object })
+  const props = defineProps({ target: Object, page: String, section: Object, back: String, backName: String })
 
   const route = useRoute()
   const { details, load, remove } = useList(props.target.id, props.page)
 
-  const parent = `/dashboard/${props.target.id}`
-  const path = `${parent}/${props.page}`
+  const path = `/dashboard/${props.target.id}/${props.page}`
 
   const failed = ref(false)
   const search = ref("")
@@ -31,6 +31,7 @@
   const removeFailed = ref(false)
 
   const settings = computed(() => props.section?.systems.filter(system => !system.fields.some(field => field.input === "list")) ?? [])
+  const cards = computed(() => settings.value.length ? makeCards({ name: props.section.name, systems: settings.value }) : [])
 
   const query = computed(() => search.value.toLowerCase().trim())
   const found = computed(() => details.value.entries.filter(entry => matchesSearch(entry, query.value)))
@@ -75,12 +76,12 @@
 
 <template>
   <div class="list">
-    <PageHeading :title="settings.length ? section.name : details?.name" :back="parent" :back-name="target.name">
+    <PageHeading :title="settings.length ? section.name : details?.name" :back="back" :back-name="backName">
       <BotText v-if="settings.length || details" class="about" :text="settings.length ? section.description : about" />
       <UsedBy v-if="details?.commands && !settings.length" :commands="details.commands" />
       <template v-if="details && !settings.length" #actions><ListActions :details="details" :path="path" /></template>
     </PageHeading>
-    <div v-if="settings.length" class="settings"><SystemSections :target="target.id" :page="section.name" :systems="settings" /></div>
+    <div v-if="settings.length" class="settings"><SettingCards :target="target.id" :cards="cards" /></div>
     <template v-if="details">
       <div v-if="settings.length" class="list-heading">
         <div class="names">

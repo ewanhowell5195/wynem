@@ -1,19 +1,23 @@
 <script setup>
+  import { computed } from "vue"
   import PageHeading from "./PageHeading.vue"
   import BotText from "../settings/BotText.vue"
-  import SystemSections from "../settings/SystemSections.vue"
+  import SettingCards from "../settings/SettingCards.vue"
   import UsedBy from "../settings/UsedBy.vue"
+  import { makeCards } from "../../lib/cards.js"
 
-  defineProps({ target: Object, page: Object })
+  const props = defineProps({ target: Object, page: Object, back: String, backName: String })
+
+  const cards = computed(() => makeCards(props.page))
 </script>
 
 <template>
   <div class="system-page">
-    <PageHeading :title="page.name" :back="`/dashboard/${target.id}`" :back-name="target.name">
+    <PageHeading :title="page.name" :back="back" :back-name="backName">
       <BotText class="about" :text="page.description" />
       <UsedBy v-if="page.commands" :commands="page.commands" />
     </PageHeading>
-    <SystemSections :target="target.id" :page="page.name" :systems="page.systems" />
+    <SettingCards :target="target.id" :cards="cards" />
   </div>
 </template>
 

@@ -4,13 +4,20 @@ import { same } from "./fields.js"
 import { isPicked, uploadImage } from "./images.js"
 import { cleanText, textProblem } from "./validate.js"
 
+const FRESH_FOR = 2000
+
 const cache = reactive({})
+const loadedAt = new Map()
 const loading = new Map()
 const saves = new Map()
 
-const listSystems = settings => (settings?.categories ?? []).concat(settings?.pages ?? []).flatMap(group => group.systems)
+const listSystems = settings => (settings?.categories ?? []).flatMap(category => [category].concat(category.groups, category.pages)).flatMap(group => group.systems)
 
 export const findListField = page => page.systems.flatMap(system => system.fields).find(field => field.input === "list")
+
+export const countItems = page => findListField(page)?.count ?? page.systems.flatMap(system => system.fields).find(field => field.input === "items")?.value.length
+
+export const findCategory = (sections, id) => sections?.categories.find(category => category.id === id || category.pages.some(page => page.id === id))
 
 async function send(target, options) {
   const before = saves.get(target)
@@ -22,17 +29,21 @@ async function send(target, options) {
     field.value ??= ""
     if (field.input === "channel") field.options ??= body.channels
   }
-  cache[target] = { categories: body.categories, pages: body.pages }
+  cache[target] = { categories: body.categories }
+  loadedAt.set(target, Date.now())
   return body
 }
 
 function loadTarget(target) {
+  if (Date.now() - loadedAt.get(target) < FRESH_FOR) return cache[target]
   if (!loading.has(target)) loading.set(target, send(target).finally(() => loading.delete(target)))
   return loading.get(target)
 }
 
+export const expireSettings = target => loadedAt.delete(target)
+
 export function setListCount(target, id, count) {
-  const page = cache[target]?.pages.find(page => page.id === id)
+  const page = findCategory(cache[target], id)?.pages.find(page => page.id === id)
   if (page) findListField(page).count = count
 }
 
@@ -117,5 +128,5 @@ export function useSettings(target) {
     delete errors.value[key]
   }
 
-  return { sections, ready, values, errors, failed, saving, changes, load, save, reset, change }
+  return { ready, values, errors, failed, saving, changes, load, save, reset, change }
 }

@@ -21,7 +21,7 @@ import Toggle from "../ui/Toggle.vue"
 
 const choices = field => (field.optional ? [{ value: "", label: "None" }] : []).concat(field.options, field.current)
 const chooser = { component: Select, props: (field, name) => ({ options: choices(field), label: name, placeholder: field.placeholder ?? `Choose a ${field.input}` }) }
-const picker = { component: PicksInput, props: field => ({ field }) }
+const picker = { component: PicksInput, props: field => ({ field }), wide: () => true }
 const nested = (field, name, errors) => ({ field, errors })
 
 const inputs = {
@@ -40,10 +40,10 @@ const inputs = {
   emoji: { component: EmojiInput, props: (field, name) => ({ options: field.options, label: name }) },
   emojis: picker,
   role: chooser,
-  roles: { component: RolesInput, props: field => ({ field }) },
+  roles: { component: RolesInput, props: field => ({ field }), wide: () => true },
   toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
   items: { component: ItemsInput, props: nested, wide: () => true },
-  textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
+  textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }), wide: () => true },
   buttons: { component: ButtonsInput, props: nested },
   image: { component: ImageInput, props: (field, name) => ({ field, name }) },
   imageAreas: { component: ImageAreasInput, props: nested },

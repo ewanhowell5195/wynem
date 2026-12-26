@@ -1,7 +1,7 @@
 <script setup>
   import { computed } from "vue"
 
-  const props = defineProps({ items: Array })
+  const props = defineProps({ items: Array, halves: Boolean })
 
   const columns = computed(() => {
     const sides = [{ size: 0, items: [] }, { size: 0, items: [] }]
@@ -10,14 +10,14 @@
       side.items.push({ order, item })
       side.size += item.size
     }
-    return sides.map(side => side.items).filter(items => items.length)
+    return sides.map(side => side.items).filter(items => props.halves || items.length)
   })
 </script>
 
 <template>
   <div class="columns">
     <div v-for="(column, i) of columns" :key="i" class="column">
-      <div v-for="{ order, item } of column" :key="item.name" class="item" :style="{ order }"><slot :item="item" /></div>
+      <div v-for="{ order, item } of column" :key="order" class="item" :style="{ order }"><slot :item="item" /></div>
     </div>
   </div>
 </template>

@@ -1,6 +1,6 @@
 import { reactive, computed } from "vue"
 import { requestData } from "./account.js"
-import { setListCount } from "./settings.js"
+import { expireSettings, setListCount } from "./settings.js"
 
 const cache = reactive({})
 
@@ -18,7 +18,10 @@ export function useList(target, page) {
   const importPath = `/settings/import${list}`
 
   async function send(url, method, body) {
-    const result = await requestData(url, method && { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) })
+    const result = await requestData(url, method && { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) }).catch(err => {
+      expireSettings(target)
+      throw err
+    })
     if (!result) return
     const { entry, errors, sources, ...details } = result
     cache[list] = details

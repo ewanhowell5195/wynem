@@ -1,18 +1,25 @@
 <script setup>
-  import { ref, computed } from "vue"
+  import { ref, computed, watchEffect } from "vue"
+  import { useRouter } from "vue-router"
+  import CategoryPage from "./CategoryPage.vue"
   import PageHeading from "./PageHeading.vue"
   import SystemPage from "./SystemPage.vue"
   import ListPage from "../lists/ListPage.vue"
   import Button from "../ui/Button.vue"
   import { loadServers } from "../../lib/account.js"
-  import { findListField, useSections } from "../../lib/settings.js"
+  import { findCategory, findListField, useSections } from "../../lib/settings.js"
 
   const props = defineProps({ target: Object, page: String })
 
+  const router = useRouter()
   const { sections, load } = useSections(props.target.id)
 
+  const root = `/dashboard/${props.target.id}`
+
   const failed = ref(false)
-  const found = computed(() => sections.value?.pages.find(page => page.id === props.page))
+  const category = computed(() => findCategory(sections.value, props.page))
+  const found = computed(() => category.value?.pages.find(page => page.id === props.page))
+  const back = computed(() => category.value ? { back: `${root}/${category.value.id}`, backName: category.value.name } : { back: root, backName: props.target.name })
 
   async function open() {
     failed.value = false
@@ -25,15 +32,22 @@
     }
   }
 
+  watchEffect(() => {
+    const first = sections.value?.categories[0]
+    if (!props.page && first) router.replace(`${root}/${first.id}`)
+  })
+
   if (!sections.value) open()
 </script>
 
 <template>
-  <SystemPage v-if="found && !findListField(found)" :target="target" :page="found" />
-  <ListPage v-else-if="sections" :target="target" :page="page" :section="found" />
+  <CategoryPage v-if="category && !found" :target="target" :category="category" />
+  <SystemPage v-else-if="found && !findListField(found)" v-bind="back" :target="target" :page="found" />
+  <ListPage v-else-if="sections && page" v-bind="back" :target="target" :page="page" :section="found" />
   <div v-else>
-    <PageHeading :back="`/dashboard/${target.id}`" :back-name="target.name" />
-    <div v-if="failed" class="failed">
+    <PageHeading back="/dashboard" back-name="all servers" />
+    <p v-if="sections && !sections.categories.length">There are no settings you can change here.</p>
+    <div v-else-if="failed" class="failed">
       <p>This page couldn't be loaded. Please try again later.</p>
       <Button @click="open">Try again</Button>
     </div>

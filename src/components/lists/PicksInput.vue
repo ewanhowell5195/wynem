@@ -22,11 +22,11 @@
     <div v-if="picks.length" class="chips">
       <Chip v-for="(value, i) of picks" :key="value" :name="nameOf(value)" @remove="picks = picks.toSpliced(i, 1)"><Emoji v-if="emojis" :emoji="value" /><template v-else>{{ nameOf(value) }}</template></Chip>
     </div>
-    <template v-if="picks.length < field.max">
-      <EmojiInput v-if="emojis" :model-value="''" :options="field.options" :taken="picks" :invalid="invalid" :label="field.label" :placeholder="adding" @update:model-value="picks = picks.concat($event)" />
-      <Select v-else :model-value="''" :options="available" :invalid="invalid" :label="field.label" :placeholder="adding" @update:model-value="picks = picks.concat($event)" />
-    </template>
-    <div class="count">{{ picks.length }} of {{ field.max }}</div>
+    <div class="add">
+      <EmojiInput v-if="emojis && picks.length < field.max" :model-value="''" :options="field.options" :taken="picks" :invalid="invalid" :label="field.label" :placeholder="adding" @update:model-value="picks = picks.concat($event)" />
+      <Select v-else-if="picks.length < field.max" :model-value="''" :options="available" :invalid="invalid" :label="field.label" :placeholder="adding" @update:model-value="picks = picks.concat($event)" />
+      <span class="count">{{ picks.length }} of {{ field.max }}</span>
+    </div>
   </div>
 </template>
 
@@ -41,7 +41,17 @@
     flex-wrap: wrap
     gap: 6px
 
+  .add
+    display: flex
+    align-items: center
+    gap: 12px
+
+    > :first-child:not(.count)
+      flex: 1
+      min-width: 0
+
   .count
+    flex-shrink: 0
     font-size: .9rem
     color: var(--dc-text-faint)
 </style>

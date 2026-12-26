@@ -1,24 +1,13 @@
 <script setup>
-  import { computed, watch } from "vue"
+  import { watch } from "vue"
   import Icon from "../Icon.js"
   import Link from "../Link.vue"
   import ServerSwitcher from "./ServerSwitcher.vue"
-  import { findListField, useSections } from "../../lib/settings.js"
+  import { useSections } from "../../lib/settings.js"
 
   const props = defineProps({ target: Object, targets: Array, section: String })
 
   const { sections, load } = useSections(() => props.target.id)
-
-  const root = computed(() => `/dashboard/${props.target.id}`)
-  const groups = computed(() => Array.from(Map.groupBy(sections.value?.pages ?? [], page => page.category)).sort(([a], [b]) => a.localeCompare(b)).map(([name, pages]) => ({ name, pages: pages.map(describePage) })))
-
-  function describePage(page) {
-    const { id, name, icon = "slash" } = page
-    const list = findListField(page)
-    if (list) return { id, name, icon, count: list.count }
-    const items = page.systems.flatMap(system => system.fields).find(field => field.input === "items")
-    return { id, name, icon, count: items?.value.length }
-  }
 
   watch(() => props.target.id, () => sections.value || load().catch(console.error), { immediate: true })
 </script>
@@ -27,10 +16,11 @@
   <div class="nav">
     <ServerSwitcher :target="target" :targets="targets" :section="section" />
     <nav aria-label="Dashboard">
-      <Link class="link" :class="{ selected: !section }" :to="root"><Icon name="settings" /><span class="name">General</span></Link>
-      <template v-for="group of groups" :key="group.name">
-        <div class="group">{{ group.name }}</div>
-        <Link v-for="page of group.pages" :key="page.id" class="link" :class="{ selected: section === page.id }" :to="`${root}/${page.id}`"><Icon :name="page.icon" /><span class="name">{{ page.name }}</span><span v-if="page.count != null" class="count">{{ page.count }}</span></Link>
+      <template v-for="category of sections?.categories" :key="category.id">
+        <Link class="link" :class="{ selected: section === category.id }" :to="`/dashboard/${target.id}/${category.id}`"><Icon :name="category.icon" /><span class="name">{{ category.name }}</span></Link>
+        <div v-if="category.pages.length" class="subpages">
+          <Link v-for="page of category.pages" :key="page.id" class="link subpage" :class="{ selected: section === page.id }" :to="`/dashboard/${target.id}/${page.id}`"><span class="name">{{ page.name }}</span></Link>
+        </div>
       </template>
     </nav>
   </div>
@@ -54,7 +44,7 @@
     display: flex
     align-items: center
     gap: 12px
-    padding: 10px 12px
+    padding: 8px 12px
     border-radius: 8px
     color: var(--dc-text-soft)
     font-weight: 700
@@ -77,12 +67,18 @@
       flex-shrink: 0
       fill: currentColor
 
-  .group
-    margin: 12px 12px 2px
-    font-size: .85rem
-    font-weight: 700
-    color: var(--dc-text-faint)
-    user-select: none
+  .subpages
+    display: flex
+    flex-direction: column
+    gap: 2px
+    margin: 0 0 6px 21px
+    padding-left: 11px
+    border-left: 2px solid var(--color-grey-lighter)
+
+  .subpage
+    padding: 6px 10px
+    font-size: .95rem
+    font-weight: 400
 
   .name
     flex: 1
@@ -90,11 +86,4 @@
     white-space: nowrap
     overflow: hidden
     text-overflow: ellipsis
-
-  .count
-    padding: 2px 8px
-    border-radius: 10px
-    background-color: rgba(0, 0, 0, .3)
-    font-size: .8rem
-    text-shadow: none
 </style>
