@@ -5,7 +5,6 @@
   import PageHeading from "../dashboard/PageHeading.vue"
   import ServerIcon from "../dashboard/ServerIcon.vue"
   import Button from "../ui/Button.vue"
-  import Card from "../ui/Card.vue"
   import Dropdown from "../ui/Dropdown.vue"
   import SearchBar from "../ui/SearchBar.vue"
   import { notFound } from "../../router.js"
@@ -56,12 +55,12 @@
         <div class="sources">
           <Dropdown v-for="source of found" :key="source.id" :title="source.name" :note="`${source.entries.length} ${details.item}${source.entries.length === 1 ? '' : 's'}`" :expanded="!!query || groups.length === 1">
             <template #icon><ServerIcon :server="source" small /></template>
-            <EntryList :entries="source.entries" :types="details.types" :path="source.own ? `${path}/duplicate` : `${path}/import/${source.id}`" :icon="source.own ? 'copy' : undefined" />
+            <EntryList :groups="[{ entries: source.entries }]" :columns="details.columns" :types="details.types" :path="source.own ? `${path}/duplicate` : `${path}/import/${source.id}`" :icon="source.own ? 'copy' : undefined" />
           </Dropdown>
         </div>
         <div v-if="!found.length" class="no-results">Nothing matched your search</div>
       </template>
-      <Card v-else class="empty">There is nothing to import yet</Card>
+      <div v-else class="empty">There is nothing to import yet</div>
     </template>
     <div v-else-if="failed" class="failed">
       <p>This page couldn't be loaded. Please try again later.</p>

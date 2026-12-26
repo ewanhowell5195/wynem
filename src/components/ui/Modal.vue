@@ -53,6 +53,7 @@
     border: 2px solid var(--color-grey-lighter)
     border-radius: 10px
     background-color: var(--color-grey-light)
+    --color-inset: var(--color-grey)
     box-shadow: 0 10px 30px var(--color-shadow)
 
   .top

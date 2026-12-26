@@ -21,12 +21,12 @@ import Toggle from "../ui/Toggle.vue"
 
 const choices = field => (field.optional ? [{ value: "", label: "None" }] : []).concat(field.options, field.current)
 const chooser = { component: Select, props: (field, name) => ({ options: choices(field), label: name, placeholder: field.placeholder ?? `Choose a ${field.input}` }) }
-const picker = { component: PicksInput, props: field => ({ field }), wide: () => true }
+const picker = { component: PicksInput, props: field => ({ field }) }
 const nested = (field, name, errors) => ({ field, errors })
 
 const inputs = {
-  text: { component: TextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, clearable: field.optional, inserts: field.placeholders, "aria-label": name }), wide: field => !!field.placeholders || field.placeholder?.length > 25 },
-  longText: { component: LongTextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, inserts: field.placeholders, "aria-label": name }), wide: () => true },
+  text: { component: TextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, clearable: field.optional, inserts: field.placeholders, "aria-label": name }) },
+  longText: { component: LongTextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, inserts: field.placeholders, "aria-label": name }) },
   code: { component: CodeInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, "aria-label": name }) },
   date: { component: DateInput, props: (field, name) => ({ "aria-label": name }) },
   colour: { component: ColourInput, props: field => ({ default: field.default }) },
@@ -40,10 +40,10 @@ const inputs = {
   emoji: { component: EmojiInput, props: (field, name) => ({ options: field.options, label: name }) },
   emojis: picker,
   role: chooser,
-  roles: { component: RolesInput, props: field => ({ field }), wide: () => true },
+  roles: { component: RolesInput, props: field => ({ field }) },
   toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
-  items: { component: ItemsInput, props: nested, wide: () => true },
-  textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }), wide: () => true },
+  items: { component: ItemsInput, props: nested },
+  textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
   buttons: { component: ButtonsInput, props: nested },
   image: { component: ImageInput, props: (field, name) => ({ field, name }) },
   imageAreas: { component: ImageAreasInput, props: nested },

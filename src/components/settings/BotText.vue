@@ -18,7 +18,7 @@
   code
     padding: 1px 4px
     border-radius: 4px
-    background-color: var(--color-grey)
+    background-color: var(--color-inset, var(--color-grey))
     font-family: var(--font-code)
     font-size: .9em
     white-space: pre-wrap

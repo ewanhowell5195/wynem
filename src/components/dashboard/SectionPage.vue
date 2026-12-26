@@ -41,15 +41,27 @@
 </script>
 
 <template>
-  <CategoryPage v-if="category && !found" :target="target" :category="category" />
-  <SystemPage v-else-if="found && !findListField(found)" v-bind="back" :target="target" :page="found" />
-  <ListPage v-else-if="sections && page" v-bind="back" :target="target" :page="page" :section="found" />
-  <div v-else>
-    <PageHeading back="/dashboard" back-name="all servers" />
-    <p v-if="sections && !sections.categories.length">There are no settings you can change here.</p>
-    <div v-else-if="failed" class="failed">
-      <p>This page couldn't be loaded. Please try again later.</p>
-      <Button @click="open">Try again</Button>
+  <div class="section-page">
+    <CategoryPage v-if="category && !found" :target="target" :category="category" />
+    <SystemPage v-else-if="found && !findListField(found)" v-bind="back" :target="target" :page="found" />
+    <ListPage v-else-if="sections && page" v-bind="back" :target="target" :page="page" :section="found" />
+    <div v-else>
+      <PageHeading back="/dashboard" back-name="all servers" />
+      <p v-if="sections && !sections.categories.length">There are no settings you can change here.</p>
+      <div v-else-if="failed" class="failed">
+        <p>This page couldn't be loaded. Please try again later.</p>
+        <Button @click="open">Try again</Button>
+      </div>
     </div>
   </div>
 </template>
+
+<style lang="stylus" scoped>
+  .section-page
+    flex: 1
+    display: flex
+    flex-direction: column
+    width: 100%
+    max-width: 1040px
+    --color-inset: var(--color-grey-light)
+</style>

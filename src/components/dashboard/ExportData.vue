@@ -2,7 +2,8 @@
   import { ref } from "vue"
   import { saveAs } from "file-saver"
   import Button from "../ui/Button.vue"
-  import Section from "../ui/Section.vue"
+  import Panel from "../ui/Panel.vue"
+  import SettingRow from "../settings/SettingRow.vue"
   import { request } from "../../lib/account.js"
 
   const props = defineProps({ target: String })
@@ -28,42 +29,21 @@
 </script>
 
 <template>
-  <Section>
-    <div class="export">
-      <div class="about">
-        <div class="name">Export data</div>
-        <div class="description">Download the data Wynem has stored about {{ personal ? "you" : "this server" }}</div>
-        <div v-if="message" class="message" role="status">{{ message }}</div>
-      </div>
+  <Panel>
+    <SettingRow class="row" name="Export data" :description="`Download the data Wynem has stored about ${personal ? 'you' : 'this server'}`">
       <Button icon="download" :disabled="exporting" @click="exportData">Export</Button>
-    </div>
-  </Section>
+      <div v-if="message" class="message" role="status">{{ message }}</div>
+    </SettingRow>
+  </Panel>
 </template>
 
 <style lang="stylus" scoped>
-  .export
-    display: flex
-    align-items: center
-    gap: 12px 32px
+  .row
     padding: 20px
 
-  .about
-    flex: 1
-    min-width: 0
-
-  .name
-    font-size: 1.1rem
-    font-weight: 700
-
-  .description
-    margin-top: 4px
-    color: var(--dc-text-muted)
+  .button
+    box-shadow: none
 
   .message
     margin-top: 8px
-
-  @media only screen and (max-width: 768px)
-    .export
-      flex-direction: column
-      align-items: stretch
 </style>

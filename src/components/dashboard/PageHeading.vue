@@ -7,12 +7,12 @@
 
 <template>
   <div class="heading">
-    <IconButton class="back" icon="arrow_left" :label="`Back to ${backName}`" :to="back" />
-    <ServerIcon v-if="server" :server="server" />
-    <div class="about">
+    <div class="title">
+      <IconButton class="back" icon="arrow_left" :label="`Back to ${backName}`" :to="back" />
+      <ServerIcon v-if="server" :server="server" />
       <h1>{{ title }}</h1>
-      <slot />
     </div>
+    <div v-if="$slots.default" class="about"><slot /></div>
     <div v-if="$slots.actions" class="actions"><slot name="actions" /></div>
   </div>
 </template>
@@ -22,17 +22,23 @@
     display: flex
     flex-wrap: wrap
     align-items: center
-    gap: 12px 16px
-    margin-bottom: 24px
+    gap: 8px 16px
+    margin-bottom: 28px
 
-  .back
-    padding: 11px
-    background-color: var(--color-grey-light)
-    box-shadow: var(--box-shadow)
-
-  .about
+  .title
     flex: 1
     min-width: 0
+    display: flex
+    align-items: center
+    gap: 14px
+
+  .back
+    padding: 8px
+    background-color: var(--color-grey-light)
+
+  .about
+    order: 1
+    width: 100%
 
   h1
     margin: 0
@@ -53,8 +59,13 @@
     h1
       font-size: 1.6rem
 
+    .title
+      flex-basis: 100%
+
     .actions
+      order: 2
       width: 100%
+      margin-top: 4px
 
       > :deep(*)
         flex: 1

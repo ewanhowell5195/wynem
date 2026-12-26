@@ -5,16 +5,15 @@
   import ListActions from "./ListActions.vue"
   import RemoveModal from "./RemoveModal.vue"
   import BotText from "../settings/BotText.vue"
-  import SettingCards from "../settings/SettingCards.vue"
+  import SettingList from "../settings/SettingList.vue"
   import UsedBy from "../settings/UsedBy.vue"
   import PageHeading from "../dashboard/PageHeading.vue"
   import Button from "../ui/Button.vue"
-  import Card from "../ui/Card.vue"
   import IconButton from "../ui/IconButton.vue"
+  import Panel from "../ui/Panel.vue"
   import SearchBar from "../ui/SearchBar.vue"
-  import Section from "../ui/Section.vue"
   import { notFound } from "../../router.js"
-  import { makeCards } from "../../lib/cards.js"
+  import { makeGroups } from "../../lib/groups.js"
   import { groupEntries, matchesSearch, useList } from "../../lib/lists.js"
 
   const props = defineProps({ target: Object, page: String, section: Object, back: String, backName: String })
@@ -31,7 +30,7 @@
   const removeFailed = ref(false)
 
   const settings = computed(() => props.section?.systems.filter(system => !system.fields.some(field => field.input === "list")) ?? [])
-  const cards = computed(() => settings.value.length ? makeCards({ name: props.section.name, systems: settings.value }) : [])
+  const groups = computed(() => settings.value.length ? makeGroups({ name: props.section.name, systems: settings.value }) : [])
 
   const query = computed(() => search.value.toLowerCase().trim())
   const found = computed(() => details.value.entries.filter(entry => matchesSearch(entry, query.value)))
@@ -81,7 +80,7 @@
       <UsedBy v-if="details?.commands && !settings.length" :commands="details.commands" />
       <template v-if="details && !settings.length" #actions><ListActions :details="details" :path="path" /></template>
     </PageHeading>
-    <div v-if="settings.length" class="settings"><SettingCards :target="target.id" :cards="cards" /></div>
+    <div v-if="settings.length" class="settings"><SettingList :target="target.id" :groups="groups" /></div>
     <template v-if="details">
       <div v-if="settings.length" class="list-heading">
         <div class="names">
@@ -95,16 +94,14 @@
         <SearchBar v-if="details.entries.length > 5" v-model="search" :placeholder="`Search ${details.item}s...`" />
         <div class="count">{{ details.entries.length }} of {{ details.limit }} {{ details.item }}s</div>
       </div>
-      <Card v-if="!details.entries.length" class="empty">There are no {{ details.item }}s yet</Card>
-      <Card v-else-if="!found.length" class="empty">No {{ details.item }}s matched your search</Card>
-      <div v-else class="groups">
-        <Section v-for="group of groupEntries(found)" :key="group.name" :title="group.name">
-          <EntryList v-slot="{ entry }" :entries="group.entries" :types="details.types" :path="`${path}/edit`">
-            <IconButton v-if="can('add') && hasRoom" icon="copy" :label="`Duplicate ${entry.title}`" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`" />
-            <IconButton v-if="can('remove')" danger icon="bin" :label="`Remove ${entry.title}`" @click="askToRemove(entry)" />
-          </EntryList>
-        </Section>
-      </div>
+      <div v-if="!details.entries.length" class="empty">There are no {{ details.item }}s yet</div>
+      <div v-else-if="!found.length" class="empty">No {{ details.item }}s matched your search</div>
+      <Panel v-else>
+        <EntryList v-slot="{ entry }" :groups="groupEntries(found)" :columns="details.columns" :types="details.types" :path="`${path}/edit`">
+          <IconButton v-if="can('add') && hasRoom" icon="copy" :label="`Duplicate ${entry.title}`" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`" />
+          <IconButton v-if="can('remove')" danger icon="bin" :label="`Remove ${entry.title}`" @click="askToRemove(entry)" />
+        </EntryList>
+      </Panel>
       <RemoveModal v-if="removing" :name="removing.title" :item="details.item" :busy="busy" :failed="removeFailed" @confirm="removeEntry" @close="removing = null" />
     </template>
     <div v-else-if="failed" class="failed">
@@ -119,11 +116,8 @@
     margin-top: 4px
     color: var(--dc-text-muted)
 
-    :deep(code)
-      background-color: var(--color-grey-light)
-
   .settings
-    margin-bottom: 32px
+    margin-bottom: 36px
 
   .list-heading
     display: flex
@@ -144,11 +138,6 @@
     display: flex
     flex-wrap: wrap
     gap: 12px
-
-  .groups
-    display: flex
-    flex-direction: column
-    gap: 24px
 
   .top
     display: flex

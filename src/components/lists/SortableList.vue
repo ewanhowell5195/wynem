@@ -38,7 +38,7 @@
     display: flex
     align-items: stretch
     border-radius: 8px
-    background-color: var(--color-grey)
+    background-color: var(--color-inset, var(--color-grey))
 
   .held
     position: relative

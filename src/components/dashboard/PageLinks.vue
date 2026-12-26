@@ -1,15 +1,16 @@
 <script setup>
   import Icon from "../Icon.js"
   import Link from "../Link.vue"
+  import Panel from "../ui/Panel.vue"
   import { countItems } from "../../lib/settings.js"
 
   defineProps({ pages: Array, path: String })
 </script>
 
 <template>
-  <div class="tiles">
+  <Panel class="links">
     <Link v-for="page of pages" :key="page.id" class="tile" :to="`${path}/${page.id}`">
-      <span class="picture"><Icon :name="page.icon ?? 'slash'" /></span>
+      <Icon class="picture" :name="page.icon ?? 'slash'" />
       <span class="about">
         <span class="name">{{ page.name }}</span>
         <span class="description">{{ page.description }}</span>
@@ -17,43 +18,38 @@
       <span v-if="countItems(page) != null" class="count">{{ countItems(page) }}</span>
       <Icon class="arrow" name="arrow_right" />
     </Link>
-  </div>
+  </Panel>
 </template>
 
 <style lang="stylus" scoped>
-  .tiles
-    display: grid
-    grid-template-columns: minmax(0, 1fr)
-    grid-auto-rows: 1fr
-    gap: 16px 24px
+  .links
+    overflow: hidden
     margin-bottom: 24px
 
   .tile
     display: flex
     align-items: center
     gap: 16px
-    padding: 16px 20px
-    border-radius: 10px
-    background-color: var(--color-grey-light)
-    box-shadow: var(--box-shadow)
+    padding: 14px 20px
     color: var(--color-text-white)
     text-decoration: none
     user-select: none
     transition: background-color .15s
 
+    & + .tile
+      border-top: 1px solid var(--color-grey-lighter)
+
     &:hover
       background-color: var(--color-grey-lighter)
 
-  .picture
-    display: flex
-    padding: 10px
-    border-radius: 8px
-    background-color: var(--color-grey)
+      .arrow
+        fill: var(--color-text-white)
 
-    svg
-      width: 20px
-      height: 20px
-      fill: var(--color-blue-light)
+  .picture
+    flex-shrink: 0
+    width: 22px
+    height: 22px
+    fill: var(--color-blue-light)
 
   .about
     flex: 1
@@ -70,19 +66,12 @@
     color: var(--dc-text-muted)
 
   .count
-    padding: 2px 8px
-    border-radius: 10px
-    background-color: rgba(0, 0, 0, .3)
-    font-size: .85rem
     font-weight: 700
+    color: var(--dc-text-muted)
 
   .arrow
     flex-shrink: 0
     width: 20px
     height: 20px
     fill: var(--dc-text-faint)
-
-  @media only screen and (min-width: 1336px)
-    .tiles
-      grid-template-columns: repeat(2, minmax(0, 1fr))
 </style>

@@ -45,7 +45,7 @@
     width: 96px
     height: 96px
     border-radius: 8px
-    background-color: var(--color-grey)
+    background-color: var(--color-inset, var(--color-grey))
     color: var(--dc-text-faint)
     object-fit: contain
     user-select: none
