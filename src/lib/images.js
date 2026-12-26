@@ -59,7 +59,13 @@ async function store(pick) {
   }
 }
 
+export const isPicked = id => picked.has(id)
+
 export const uploadImage = id => store(picked.get(id))
+
+export function shapeProblem({ width, height }, { minSize, maxSize }) {
+  if (width / height > maxSize[0] / minSize[1] || height / width > maxSize[1] / minSize[0]) return `The image must be between \`${minSize.join("x")}\` and \`${maxSize.join("x")}\` in size`
+}
 
 export async function uploadPicked(fields, content) {
   const uploaded = {}

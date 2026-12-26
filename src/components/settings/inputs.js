@@ -1,3 +1,4 @@
+import ImageInput from "./ImageInput.vue"
 import MinecraftAccountInput from "./MinecraftAccountInput.vue"
 import WynemAvatarInput from "./WynemAvatarInput.vue"
 import ImageAreasInput from "../image/ImageAreasInput.vue"
@@ -36,6 +37,7 @@ export const inputs = {
   items: { component: ItemsInput, props: nested },
   textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
   buttons: { component: ButtonsInput, props: nested },
+  image: { component: ImageInput, props: (field, name) => ({ field, name }) },
   imageAreas: { component: ImageAreasInput, props: nested },
   wynemAvatar: { component: WynemAvatarInput, props: field => ({ default: field.default }) }
 }

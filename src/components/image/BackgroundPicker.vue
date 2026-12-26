@@ -6,7 +6,7 @@
   import TextInput from "../ui/TextInput.vue"
   import { pickFile, pickUrl } from "../../lib/images.js"
 
-  defineProps({ title: { type: String, default: "Choose a background image" }, label: { type: String, default: "Background image URL" } })
+  const props = defineProps({ title: { type: String, default: "Choose a background image" }, label: { type: String, default: "Background image URL" }, check: Function })
   const emit = defineEmits(["pick"])
 
   const file = ref()
@@ -20,7 +20,8 @@
     problem.value = null
     const result = await choice
     busy.value = false
-    if (result.error) problem.value = result.error
+    const error = result.error ?? props.check?.(result)
+    if (error) problem.value = error
     else emit("pick", result)
   }
 

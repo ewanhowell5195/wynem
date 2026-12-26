@@ -1,7 +1,7 @@
 import { ref, reactive, computed, toValue } from "vue"
 import { loadServers, requestData } from "./account.js"
 import { same } from "./fields.js"
-import { uploadImage } from "./images.js"
+import { isPicked, uploadImage } from "./images.js"
 import { cleanText, textProblem } from "./validate.js"
 
 const cache = reactive({})
@@ -36,6 +36,10 @@ export function setListCount(target, page, count) {
 
 async function prepare(field, value) {
   if (field.input === "text" && value) return { value, error: textProblem(cleanText(value, field), field) }
+  if (field.input === "image" && isPicked(value)) {
+    const result = await uploadImage(value)
+    return result && { value: result.id, error: result.error }
+  }
   if (field.input !== "wynemAvatar" || !value.image) return { value }
   const result = await uploadImage(value.image)
   return result && { value: Object.assign({}, value, { image: result.id }), error: result.error }
