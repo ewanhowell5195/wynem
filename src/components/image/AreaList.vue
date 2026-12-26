@@ -1,92 +1,47 @@
 <script setup>
-  import { ref, nextTick } from "vue"
+  import { ref } from "vue"
   import { sampleColours } from "./samples.js"
   import Icon from "../Icon.js"
   import { isDistorted } from "../../lib/quads.js"
+  import { useReorder } from "../../lib/reorder.js"
 
   const props = defineProps({ areas: Array, problems: Array, max: Number })
   const emit = defineEmits(["move", "add"])
 
   const selected = defineModel("selected", { type: Number })
 
-  const DRAG_DISTANCE = 5
-
   const list = ref()
-  const drag = ref()
 
-  const boxes = () => Array.from(list.value.querySelectorAll(".area"))
+  const { placeOf, offset, start, move, drop, onKey, cancel, dragging, isHeld } = useReorder(list, { box: ".area", count: () => props.areas.length, onMove: (from, to) => emit("move", from, to) })
 
-  function placeOf(i) {
-    if (!drag.value) return i
-    const { from, to } = drag.value
-    if (i === from) return to
-    if (from < i && i <= to) return i - 1
-    if (to <= i && i < from) return i + 1
-    return i
-  }
-
-  function offset(i) {
-    if (!drag.value?.moving) return
-    const { from, dx, dy, places } = drag.value
-    const [x, y] = i === from ? [dx, dy] : [places[placeOf(i)].x - places[i].x, places[placeOf(i)].y - places[i].y]
-    return { transform: `translate(${x}px, ${y}px)` }
-  }
-
-  function start(e, i) {
+  function press(e, i) {
     if (e.button) return
     selected.value = i
-    drag.value = { from: i, to: i, x: e.clientX, y: e.clientY, dx: 0, dy: 0, moving: false, places: boxes().map(box => ({ x: box.offsetLeft, y: box.offsetTop })) }
-    e.currentTarget.setPointerCapture(e.pointerId)
-  }
-
-  function move(e) {
-    if (!drag.value) return
-    const { from, x, y, moving, places } = drag.value
-    const [dx, dy] = [e.clientX - x, e.clientY - y]
-    if (!moving && Math.hypot(dx, dy) < DRAG_DISTANCE) return
-    const distances = places.map(place => Math.hypot(place.x - places[from].x - dx, place.y - places[from].y - dy))
-    Object.assign(drag.value, { dx, dy, moving: true, to: distances.indexOf(Math.min(...distances)) })
-  }
-
-  function drop() {
-    if (!drag.value) return
-    const { from, to } = drag.value
-    drag.value = null
-    if (from !== to) emit("move", from, to)
+    start(e, i)
   }
 
   function onClick(e, i) {
     if (!e.detail) selected.value = i
   }
 
-  async function onKey(e, i) {
-    const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]
-    if (!by) return
-    e.preventDefault()
-    if (!props.areas[i + by]) return
-    emit("move", i, i + by)
-    await nextTick()
-    boxes()[i + by].focus()
-  }
-
   const describe = area => `${isDistorted(area) ? "Distorted" : area.type === "rotated" ? "Rotated" : "Simple"}, ${area.location === "behind" ? "behind" : "in front"}`
 </script>
 
 <template>
-  <div ref="list" class="areas" :class="{ dragging: drag?.moving }">
+  <div ref="list" class="areas" :class="{ dragging }">
     <button
       v-for="(area, i) of areas"
       :key="i"
       type="button"
       class="area"
-      :class="{ active: i === selected, invalid: problems[i], held: drag?.moving && i === drag.from }"
+      :class="{ active: i === selected, invalid: problems[i], held: isHeld(i) }"
       :style="offset(i)"
       :aria-pressed="i === selected"
       :aria-label="`Image ${i + 1}. Use the arrow keys to change its order.`"
-      @pointerdown="start($event, i)"
+      @pointerdown="press($event, i)"
       @pointermove="move"
       @pointerup="drop"
-      @pointercancel="drag = null"
+      @pointercancel="cancel"
       @click="onClick($event, i)"
       @keydown="onKey($event, i)"
     >

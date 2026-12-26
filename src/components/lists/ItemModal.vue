@@ -5,8 +5,9 @@
   import Modal from "../ui/Modal.vue"
   import ModalButtons from "../ui/ModalButtons.vue"
   import { copy, emptyValues, errorsWithout } from "../../lib/fields.js"
+  import { cleanText, textProblem } from "../../lib/validate.js"
 
-  const props = defineProps({ item: String, fields: Array, values: Object, errors: Object, removable: Boolean })
+  const props = defineProps({ item: String, fields: Array, values: Object, others: { type: Array, default: () => [] }, errors: Object, removable: Boolean })
   const emit = defineEmits(["save", "remove", "close"])
 
   const form = ref()
@@ -18,10 +19,18 @@
     problems.value = errorsWithout(problems.value, id)
   }
 
+  function findProblem(field) {
+    const value = draft.value[field.id]
+    if (typeof value !== "string") return
+    const text = cleanText(value, field)
+    if (!text) return field.optional ? undefined : `\`${field.label}\` is a required field`
+    if (field.distinct && props.others.some(item => item[field.id].toLowerCase() === text.toLowerCase())) return `\`${text}\` is already on the list`
+    return field.input === "text" ? textProblem(text, field) : undefined
+  }
+
   function save() {
-    const missing = props.fields.filter(field => !field.optional && typeof draft.value[field.id] === "string" && !draft.value[field.id].trim())
-    problems.value = Object.fromEntries(missing.map(field => [field.id, `\`${field.label}\` is a required field`]))
-    if (!missing.length) emit("save", draft.value)
+    problems.value = Object.fromEntries(props.fields.map(field => [field.id, findProblem(field)]).filter(([, problem]) => problem))
+    if (!Object.keys(problems.value).length) emit("save", draft.value)
   }
 
   onMounted(() => form.value.querySelector("input, textarea")?.focus())

@@ -1,6 +1,7 @@
 <script setup>
   import { ref } from "vue"
   import ItemModal from "./ItemModal.vue"
+  import SortableList from "./SortableList.vue"
   import Icon from "../Icon.js"
   import BotText from "../settings/BotText.vue"
   import Button from "../ui/Button.vue"
@@ -11,13 +12,15 @@
   const items = defineModel({ type: Array })
   const editing = ref()
 
-  const [title, summary] = props.field.fields.filter(field => ["text", "longText"].includes(field.input))
+  const [title, summary] = props.field.fields.filter(field => ["text", "longText"].includes(field.input) && !field.tag)
+
+  const problemsOf = i => errorsWithin(props.errors, `${i}.`)
 
   function tags(item) {
     return props.field.fields.flatMap(field => {
       if (field.input === "toggle") return item[field.id] ? [field.label] : []
       if (field.input === "select") return [field.options.find(option => option.value === item[field.id]).label]
-      return []
+      return field.tag && item[field.id] ? [item[field.id]] : []
     })
   }
 
@@ -30,34 +33,30 @@
     items.value = items.value.toSpliced(index, 1)
     editing.value = null
   }
-
-  function move(index, by) {
-    items.value = items.value.with(index, items.value[index + by]).with(index + by, items.value[index])
-  }
 </script>
 
 <template>
   <div class="items">
-    <div v-for="(item, i) of items" :key="i" class="item" :class="{ invalid: Object.keys(errorsWithin(errors, `${i}.`)).length }">
-      <div class="row">
-        <button type="button" class="open" @click="editing = i">
-          <span class="text">
-            <span class="title">{{ item[title.id] }}</span>
-            <span class="summary">{{ item[summary.id] }}</span>
-          </span>
-          <span v-for="tag of tags(item)" class="tag">{{ tag }}</span>
-        </button>
-        <button type="button" class="move up" :disabled="!i" :title="`Move ${field.item} up`" @click="move(i, -1)"><Icon name="drop" /></button>
-        <button type="button" class="move" :disabled="i === items.length - 1" :title="`Move ${field.item} down`" @click="move(i, 1)"><Icon name="drop" /></button>
-        <button type="button" class="move" :title="`Remove ${field.item}`" @click="remove(i)"><Icon name="close" /></button>
+    <SortableList v-if="items.length" v-slot="{ entry, index }" v-model="items" :item="field.item" :ordered="field.ordered">
+      <div class="item" :class="{ invalid: Object.keys(problemsOf(index)).length }">
+        <div class="line">
+          <button type="button" class="open" @click="editing = index">
+            <span class="text">
+              <span class="title">{{ entry[title.id] }}</span>
+              <span v-if="summary" class="summary">{{ entry[summary.id] }}</span>
+            </span>
+            <span v-for="tag of tags(entry)" class="tag">{{ tag }}</span>
+          </button>
+          <button type="button" class="remove" :title="`Remove ${field.item}`" @click="remove(index)"><Icon name="close" /></button>
+        </div>
+        <BotText v-for="problem of problemsOf(index)" class="error" role="alert" :text="problem" />
       </div>
-      <BotText v-for="problem of errorsWithin(errors, `${i}.`)" class="error" role="alert" :text="problem" />
-    </div>
+    </SortableList>
     <div class="bottom">
       <Button v-if="items.length < field.max" secondary icon="add" @click="editing = items.length">Add {{ field.item }}</Button>
       <div class="count">{{ items.length }} of {{ field.max }}</div>
     </div>
-    <ItemModal v-if="editing != null" :item="field.item" :fields="field.fields" :values="items[editing]" :errors="errorsWithin(errors, `${editing}.`)" :removable="editing < items.length" @save="save" @remove="remove(editing)" @close="editing = null" />
+    <ItemModal v-if="editing != null" :item="field.item" :fields="field.fields" :values="items[editing]" :others="items.toSpliced(editing, 1)" :errors="problemsOf(editing)" :removable="editing < items.length" @save="save" @remove="remove(editing)" @close="editing = null" />
   </div>
 </template>
 
@@ -68,15 +67,15 @@
     gap: 8px
 
   .item
-    border: 2px solid var(--color-grey-lighter)
+    flex: 1
+    min-width: 0
     border-radius: 8px
-    background-color: var(--color-grey)
     overflow: hidden
 
     &.invalid
-      border-color: var(--dc-required)
+      box-shadow: 0 0 0 2px var(--dc-required)
 
-  .row
+  .line
     display: flex
     align-items: stretch
 
@@ -98,7 +97,7 @@
     text-align: left
 
     &:hover
-      background-color: var(--color-grey-light)
+      background-color: var(--color-grey-lighter)
 
   .text
     flex: 1
@@ -127,10 +126,10 @@
     font-size: .8rem
     color: var(--dc-text-soft)
 
-  .move
+  .remove
     display: flex
     align-items: center
-    padding: 0 8px
+    padding: 0 12px
 
     svg
       width: 18px
@@ -139,13 +138,6 @@
 
     &:hover
       background-color: var(--color-grey-lighter)
-
-    &:disabled
-      opacity: .3
-      pointer-events: none
-
-  .up svg
-    transform: rotate(180deg)
 
   .error
     padding: 0 12px 10px
