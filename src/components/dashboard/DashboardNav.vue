@@ -4,7 +4,7 @@
   import Link from "../Link.vue"
   import ServerSwitcher from "./ServerSwitcher.vue"
   import TypeIcon from "../lists/TypeIcon.vue"
-  import { useCategories } from "../../lib/settings.js"
+  import { isListPage, pageField, useCategories } from "../../lib/settings.js"
   import { listDetails } from "../../lib/lists.js"
 
   const props = defineProps({ target: Object, targets: Array, section: String, action: String, name: String })
@@ -12,10 +12,10 @@
   const { categories, load } = useCategories(() => props.target.id)
 
   const root = computed(() => `/dashboard/${props.target.id}`)
-  const lists = computed(() => (categories.value ?? []).flatMap(category => category.systems).flatMap(system => system.fields.filter(field => field.input === "list").map(field => {
-    const details = listDetails(props.target.id, field.page)
-    return { page: field.page, name: system.name, item: field.item, count: field.count, limit: field.limit, details }
-  })))
+  const lists = computed(() => (categories.value ?? []).flatMap(category => category.systems).filter(system => system.page).map(system => {
+    const { page, item, count, limit } = pageField(system)
+    return { page, name: system.name, icon: system.icon ?? "slash", item, count, limit, details: isListPage(system) && listDetails(props.target.id, page) }
+  }))
   const canAdd = ({ details }) => details.actions.includes("add") && details.entries.length < details.limit
 
   watch(() => props.target.id, () => categories.value || load().catch(console.error), { immediate: true })
@@ -27,7 +27,7 @@
     <nav aria-label="Dashboard">
       <Link class="link" :class="{ selected: !section }" :to="root"><Icon name="settings" /><span class="name">Settings</span></Link>
       <template v-for="list of lists" :key="list.page">
-        <Link class="link" :class="{ selected: section === list.page && !action }" :to="`${root}/${list.page}`"><Icon name="slash" /><span class="name">{{ list.name }}</span><span class="count">{{ list.count }}</span></Link>
+        <Link class="link" :class="{ selected: section === list.page && !action }" :to="`${root}/${list.page}`"><Icon :name="list.icon" /><span class="name">{{ list.name }}</span><span class="count">{{ list.count }}</span></Link>
         <div v-if="section === list.page && list.details" class="entries">
           <Link v-for="entry of list.details.entries" :key="entry.name" class="link entry-link" :class="{ selected: action === 'edit' && entry.name === name }" :to="`${root}/${list.page}/edit/${encodeURIComponent(entry.name)}`"><TypeIcon :type="entry.type" /><span class="name">{{ entry.name }}</span></Link>
           <Link v-if="canAdd(list)" class="link entry-link" :class="{ selected: action === 'new' }" :to="`${root}/${list.page}/new`"><Icon name="add" /><span class="name">New {{ list.item }}</span></Link>

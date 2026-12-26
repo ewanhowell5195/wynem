@@ -10,6 +10,15 @@ const saves = new Map()
 
 const listFields = categories => categories.flatMap(category => category.systems).flatMap(system => system.fields)
 
+export const isListPage = system => system.fields.some(field => field.input === "list")
+
+export function pageField(system) {
+  const [field] = system.fields
+  if (isListPage(system)) return field
+  const [count, limit] = field.input === "items" ? [field.value.length, field.max] : [system.fields.filter(field => field.value).length, system.fields.length]
+  return { input: "list", page: system.page, count, limit }
+}
+
 async function send(target, options) {
   const before = saves.get(target)
   const body = await requestData(`/settings/${target}`, options)

@@ -4,11 +4,11 @@
   import Page from "../components/Page.vue"
   import SignIn from "../components/dashboard/SignIn.vue"
   import DashboardLayout from "../components/dashboard/DashboardLayout.vue"
+  import SectionPage from "../components/dashboard/SectionPage.vue"
   import ServerList from "../components/dashboard/ServerList.vue"
   import ServerSettings from "../components/dashboard/ServerSettings.vue"
   import EntryEditor from "../components/lists/EntryEditor.vue"
   import ImportPage from "../components/lists/ImportPage.vue"
-  import ListPage from "../components/lists/ListPage.vue"
   import { notFound } from "../router.js"
   import { site } from "../lib/site.js"
   import { account, user, servers, serversLoaded, loadAccount, loadServers } from "../lib/account.js"
@@ -86,7 +86,7 @@
     <DashboardLayout v-else-if="selected && isPage()" :target="selected" :targets="targets" :section="section" :action="action" :name="name">
       <ImportPage v-if="action === 'import' && !name" :key="`import ${site.view}`" :target="selected" :page="section" />
       <EntryEditor v-else-if="action" :key="`entry ${site.view}`" :target="selected" :page="section" :action="action" :name="name" :command="command" />
-      <ListPage v-else-if="section" :key="`list ${site.view}`" :target="selected" :page="section" />
+      <SectionPage v-else-if="section" :key="`section ${site.view}`" :target="selected" :page="section" />
       <ServerSettings v-else :key="`settings ${site.view}`" :server="selected" />
     </DashboardLayout>
     <div v-else-if="!id" class="container">

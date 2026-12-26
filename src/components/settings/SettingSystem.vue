@@ -1,6 +1,7 @@
 <script setup>
   import { computed } from "vue"
   import SettingField from "./SettingField.vue"
+  import { pageField } from "../../lib/settings.js"
 
   const props = defineProps({ system: Object, values: Object, errors: Object })
   const emit = defineEmits(["change"])
@@ -9,7 +10,10 @@
 </script>
 
 <template>
-  <div class="system">
+  <div v-if="system.page" class="system">
+    <SettingField :field="pageField(system)" :name="system.name" :description="system.description" />
+  </div>
+  <div v-else class="system">
     <div v-if="!single">
       <div class="name">{{ system.name }}</div>
       <div v-if="system.description" class="description">{{ system.description }}</div>

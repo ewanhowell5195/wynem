@@ -4,7 +4,7 @@
 
 <template>
   <section class="section">
-    <h2><slot name="icon" /><span>{{ title }}</span></h2>
+    <h2 v-if="title"><slot name="icon" /><span>{{ title }}</span></h2>
     <slot />
   </section>
 </template>
