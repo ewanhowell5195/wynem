@@ -3,9 +3,8 @@
   import Icon from "../Icon.js"
   import Link from "../Link.vue"
   import ServerSwitcher from "./ServerSwitcher.vue"
-  import TypeIcon from "../lists/TypeIcon.vue"
   import { findListField, useSections } from "../../lib/settings.js"
-  import { listDetails } from "../../lib/lists.js"
+  import { groupEntries, listDetails, newPath } from "../../lib/lists.js"
 
   const props = defineProps({ target: Object, targets: Array, section: String, action: String, name: String })
 
@@ -13,6 +12,7 @@
 
   const root = computed(() => `/dashboard/${props.target.id}`)
   const groups = computed(() => Array.from(Map.groupBy(sections.value?.pages ?? [], page => page.category)).sort(([a], [b]) => a.localeCompare(b)).map(([name, pages]) => ({ name, pages: pages.map(describePage) })))
+  const iconOf = (page, entry) => page.details.types.find(type => type.id === entry.type).icon
   const canAdd = ({ details }) => details.actions.includes("add") && details.entries.length < details.limit
 
   function describePage(page) {
@@ -36,8 +36,11 @@
         <template v-for="page of group.pages" :key="page.id">
           <Link class="link" :class="{ selected: section === page.id && !action }" :to="`${root}/${page.id}`"><Icon :name="page.icon" /><span class="name">{{ page.name }}</span><span v-if="page.count != null" class="count">{{ page.count }}</span></Link>
           <div v-if="section === page.id && page.details" class="entries">
-            <Link v-for="entry of page.details.entries" :key="entry.name" class="link entry-link" :class="{ selected: action === 'edit' && entry.name === name }" :to="`${root}/${page.id}/edit/${encodeURIComponent(entry.name)}`"><TypeIcon :type="entry.type" /><span class="name">{{ entry.name }}</span></Link>
-            <Link v-if="canAdd(page)" class="link entry-link" :class="{ selected: action === 'new' }" :to="`${root}/${page.id}/new`"><Icon name="add" /><span class="name">New {{ page.item }}</span></Link>
+            <template v-for="{ name: title, entries } of groupEntries(page.details.entries)" :key="title">
+              <div v-if="title" class="entry-group">{{ title }}</div>
+              <Link v-for="entry of entries" :key="entry.name" class="link entry-link" :class="{ selected: action === 'edit' && entry.name === name }" :to="`${root}/${page.id}/edit/${encodeURIComponent(entry.name)}`"><Icon :name="iconOf(page, entry)" /><span class="name">{{ entry.title }}</span></Link>
+            </template>
+            <Link v-if="canAdd(page)" class="link entry-link" :class="{ selected: action === 'new' }" :to="newPath(`${root}/${page.id}`, page.details)"><Icon name="add" /><span class="name">New {{ page.item }}</span></Link>
           </div>
         </template>
       </template>
@@ -114,6 +117,16 @@
     margin: 0 0 8px 21px
     padding-left: 11px
     border-left: 2px solid var(--color-grey-lighter)
+
+  .entry-group
+    padding: 6px 10px 2px
+    font-size: .8rem
+    font-weight: 700
+    color: var(--dc-text-faint)
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
+    user-select: none
 
   .entry-link
     gap: 10px

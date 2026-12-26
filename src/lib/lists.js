@@ -8,6 +8,12 @@ const entryPath = name => `/${encodeURIComponent(name)}`
 
 export const listDetails = (target, page) => cache[`/${target}/${page}`]
 
+export const newPath = (path, { types }) => types.length === 1 ? `${path}/new/${types[0].id}` : `${path}/new`
+
+export const matchesSearch = (entry, query) => [entry.title, entry.subtitle, entry.summary, entry.group].some(text => text?.toLowerCase().includes(query))
+
+export const groupEntries = entries => Array.from(Map.groupBy(entries, entry => entry.group), ([name, entries]) => ({ name, entries }))
+
 export function useList(target, page) {
   const list = `/${target}/${page}`
   const path = `/settings${list}`

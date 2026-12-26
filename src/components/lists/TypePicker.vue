@@ -1,5 +1,5 @@
 <script setup>
-  import TypeIcon from "./TypeIcon.vue"
+  import Icon from "../Icon.js"
   import Link from "../Link.vue"
 
   defineProps({ types: Array, path: String })
@@ -8,7 +8,7 @@
 <template>
   <div class="types">
     <Link v-for="type of types" :key="type.id" class="type" :to="`${path}/${type.id}`">
-      <div class="picture"><TypeIcon :type="type.id" /></div>
+      <div class="picture"><Icon :name="type.icon" /></div>
       <div class="about">
         <div class="name">{{ type.name }}</div>
         <div class="description">{{ type.description }}</div>

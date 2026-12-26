@@ -12,7 +12,7 @@
   const { sections, load } = useSections(props.target.id)
 
   const failed = ref(false)
-  const found = computed(() => sections.value?.pages.find(page => page.id === props.page && !findListField(page)))
+  const found = computed(() => sections.value?.pages.find(page => page.id === props.page))
 
   async function open() {
     failed.value = false
@@ -29,8 +29,8 @@
 </script>
 
 <template>
-  <SystemPage v-if="found" :target="target" :page="found" />
-  <ListPage v-else-if="sections" :target="target" :page="page" />
+  <SystemPage v-if="found && !findListField(found)" :target="target" :page="found" />
+  <ListPage v-else-if="sections" :target="target" :page="page" :section="found" />
   <div v-else>
     <PageHeading :back="`/dashboard/${target.id}`" :back-name="target.name" />
     <div v-if="failed" class="failed">

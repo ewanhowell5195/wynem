@@ -1,23 +1,22 @@
 <script setup>
   import Icon from "../Icon.js"
   import Link from "../Link.vue"
-  import TypeIcon from "./TypeIcon.vue"
 
   const props = defineProps({ entries: Array, types: Array, path: String, icon: { type: String, default: "arrow_right" } })
 
-  const typeName = entry => props.types.find(type => type.id === entry.type).name
+  const typeOf = entry => props.types.find(type => type.id === entry.type)
 </script>
 
 <template>
   <div class="entries">
     <div v-for="entry of entries" :key="entry.name" class="entry">
-      <div class="picture"><TypeIcon :type="entry.type" /></div>
+      <div class="picture"><Icon :name="typeOf(entry).icon" /></div>
       <Link class="open" :to="`${path}/${encodeURIComponent(entry.name)}`">
-        <span class="name">{{ entry.name }}</span>
-        <span v-if="entry.values.aliases?.length" class="aliases">{{ entry.values.aliases.join(", ") }}</span>
+        <span class="name">{{ entry.title }}</span>
+        <span v-if="entry.subtitle" class="aliases">{{ entry.subtitle }}</span>
       </Link>
-      <div class="description" :class="{ none: !entry.values.description }">{{ entry.values.description || "No description" }}</div>
-      <div class="type">{{ typeName(entry) }}</div>
+      <div class="description" :class="{ none: !entry.summary }">{{ entry.summary || "No description" }}</div>
+      <div v-if="types.length > 1" class="type">{{ typeOf(entry).name }}</div>
       <div class="actions"><slot :entry="entry"><Icon :name="icon" /></slot></div>
     </div>
   </div>
@@ -113,10 +112,11 @@
 
   @container entries (min-width: 800px)
     .entry
-      grid-template-columns: auto minmax(0, 2fr) minmax(0, 3fr) 140px auto
+      grid-template-columns: auto minmax(0, 2fr) minmax(0, 3fr) auto auto
       grid-template-areas: "picture name description type actions"
 
     .type
       display: block
       grid-area: type
+      width: 140px
 </style>

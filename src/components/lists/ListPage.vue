@@ -2,17 +2,20 @@
   import { ref, computed } from "vue"
   import { useRoute } from "vue-router"
   import EntryList from "./EntryList.vue"
+  import ListActions from "./ListActions.vue"
   import RemoveModal from "./RemoveModal.vue"
   import BotText from "../settings/BotText.vue"
+  import SystemSections from "../settings/SystemSections.vue"
   import PageHeading from "../dashboard/PageHeading.vue"
   import Button from "../ui/Button.vue"
   import Card from "../ui/Card.vue"
   import IconButton from "../ui/IconButton.vue"
   import SearchBar from "../ui/SearchBar.vue"
+  import Section from "../ui/Section.vue"
   import { notFound } from "../../router.js"
-  import { useList } from "../../lib/lists.js"
+  import { groupEntries, matchesSearch, useList } from "../../lib/lists.js"
 
-  const props = defineProps({ target: Object, page: String })
+  const props = defineProps({ target: Object, page: String, section: Object })
 
   const route = useRoute()
   const { details, load, remove } = useList(props.target.id, props.page)
@@ -26,8 +29,11 @@
   const busy = ref(false)
   const removeFailed = ref(false)
 
+  const settings = computed(() => props.section?.systems.filter(system => !system.fields.some(field => field.input === "list")) ?? [])
+
   const query = computed(() => search.value.toLowerCase().trim())
-  const found = computed(() => details.value.entries.filter(entry => [entry.name, entry.values.description].concat(entry.values.aliases).some(text => text?.toLowerCase().includes(query.value))))
+  const found = computed(() => details.value.entries.filter(entry => matchesSearch(entry, query.value)))
+  const about = computed(() => details.value.help ? `${details.value.description}. ${details.value.help}` : details.value.description)
   const can = action => details.value.actions.includes(action)
   const hasRoom = computed(() => details.value.entries.length < details.value.limit)
 
@@ -42,8 +48,8 @@
     }
   }
 
-  function askToRemove(name) {
-    removing.value = name
+  function askToRemove(entry) {
+    removing.value = entry
     removeFailed.value = false
   }
 
@@ -51,7 +57,7 @@
     busy.value = true
     removeFailed.value = false
     try {
-      if (await remove(removing.value)) removing.value = null
+      if (await remove(removing.value.name)) removing.value = null
     } catch (err) {
       console.error(err)
       if (err.status === 404) {
@@ -68,27 +74,34 @@
 
 <template>
   <div class="list">
-    <PageHeading :title="details?.name" :back="parent" :back-name="target.name">
-      <BotText v-if="details" class="about" :text="`${details.description}. ${details.help}`" />
-      <template v-if="details" #actions>
-        <Button v-if="can('import') && hasRoom" secondary icon="download" :to="`${path}/import`">Import</Button>
-        <Button v-if="can('add') && hasRoom" icon="add" :to="`${path}/new`">New {{ details.item }}</Button>
-      </template>
+    <PageHeading :title="settings.length ? section.name : details?.name" :back="parent" :back-name="target.name">
+      <BotText v-if="settings.length || details" class="about" :text="settings.length ? section.description : about" />
+      <template v-if="details && !settings.length" #actions><ListActions :details="details" :path="path" /></template>
     </PageHeading>
+    <div v-if="settings.length" class="settings"><SystemSections :target="target.id" :page="section.name" :systems="settings" /></div>
     <template v-if="details">
+      <div v-if="settings.length" class="list-heading">
+        <div class="names">
+          <h2>{{ details.name }}</h2>
+          <BotText class="about" :text="about" />
+        </div>
+        <div class="actions"><ListActions :details="details" :path="path" /></div>
+      </div>
       <div class="top">
         <SearchBar v-if="details.entries.length > 5" v-model="search" :placeholder="`Search ${details.item}s...`" />
         <div class="count">{{ details.entries.length }} of {{ details.limit }} {{ details.item }}s</div>
       </div>
-      <Card v-if="!details.entries.length" class="empty">There are no {{ details.name.toLowerCase() }} yet</Card>
-      <Card v-else-if="found.length">
-        <EntryList v-slot="{ entry }" :entries="found" :types="details.types" :path="`${path}/edit`">
-          <IconButton v-if="can('add') && hasRoom" icon="copy" :label="`Duplicate ${entry.name}`" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`" />
-          <IconButton v-if="can('remove')" danger icon="bin" :label="`Remove ${entry.name}`" @click="askToRemove(entry.name)" />
-        </EntryList>
-      </Card>
-      <Card v-else class="empty">No {{ details.item }}s matched your search</Card>
-      <RemoveModal v-if="removing" :name="removing" :item="details.item" :busy="busy" :failed="removeFailed" @confirm="removeEntry" @close="removing = null" />
+      <Card v-if="!details.entries.length" class="empty">There are no {{ details.item }}s yet</Card>
+      <Card v-else-if="!found.length" class="empty">No {{ details.item }}s matched your search</Card>
+      <div v-else class="groups">
+        <Section v-for="group of groupEntries(found)" :key="group.name" :title="group.name">
+          <EntryList v-slot="{ entry }" :entries="group.entries" :types="details.types" :path="`${path}/edit`">
+            <IconButton v-if="can('add') && hasRoom" icon="copy" :label="`Duplicate ${entry.title}`" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`" />
+            <IconButton v-if="can('remove')" danger icon="bin" :label="`Remove ${entry.title}`" @click="askToRemove(entry)" />
+          </EntryList>
+        </Section>
+      </div>
+      <RemoveModal v-if="removing" :name="removing.title" :item="details.item" :busy="busy" :failed="removeFailed" @confirm="removeEntry" @close="removing = null" />
     </template>
     <div v-else-if="failed" class="failed">
       <p>This page couldn't be loaded. Please try again later.</p>
@@ -104,6 +117,34 @@
 
     :deep(code)
       background-color: var(--color-grey-light)
+
+  .settings
+    margin-bottom: 32px
+
+  .list-heading
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: 12px 16px
+    margin-bottom: 16px
+
+  .names
+    flex: 1 1 240px
+    min-width: 0
+
+  h2
+    margin: 0
+    font-size: 1.4rem
+
+  .actions
+    display: flex
+    flex-wrap: wrap
+    gap: 12px
+
+  .groups
+    display: flex
+    flex-direction: column
+    gap: 24px
 
   .top
     display: flex

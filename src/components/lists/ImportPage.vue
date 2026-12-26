@@ -9,7 +9,7 @@
   import Dropdown from "../ui/Dropdown.vue"
   import SearchBar from "../ui/SearchBar.vue"
   import { notFound } from "../../router.js"
-  import { useList } from "../../lib/lists.js"
+  import { matchesSearch, useList } from "../../lib/lists.js"
 
   const props = defineProps({ target: Object, page: String })
 
@@ -23,13 +23,13 @@
   const search = ref("")
 
   const query = computed(() => search.value.toLowerCase().trim())
-  const matches = entry => [entry.name, entry.values.description].some(text => text.toLowerCase().includes(query.value))
+
   const own = computed(() => {
     const { name, actions, entries } = details.value
     return { id: props.target.id, name: props.target.id === "personal" ? name : props.target.name, icon: props.target.icon, entries: actions.includes("add") ? entries : [], own: true }
   })
   const groups = computed(() => [own.value].concat(sources.value).filter(source => source.entries.length))
-  const found = computed(() => groups.value.map(source => Object.assign({}, source, { entries: source.name.toLowerCase().includes(query.value) ? source.entries : source.entries.filter(matches) })).filter(source => source.entries.length))
+  const found = computed(() => groups.value.map(source => Object.assign({}, source, { entries: source.name.toLowerCase().includes(query.value) ? source.entries : source.entries.filter(entry => matchesSearch(entry, query.value)) })).filter(source => source.entries.length))
 
   async function open() {
     failed.value = false

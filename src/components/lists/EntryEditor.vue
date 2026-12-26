@@ -3,8 +3,8 @@
   import { useRoute, useRouter } from "vue-router"
   import FieldList from "./FieldList.vue"
   import RemoveModal from "./RemoveModal.vue"
-  import TypeIcon from "./TypeIcon.vue"
   import TypePicker from "./TypePicker.vue"
+  import Icon from "../Icon.js"
   import PageHeading from "../dashboard/PageHeading.vue"
   import ButtonsPreview from "../previews/ButtonsPreview.vue"
   import EmbedPreview from "../previews/EmbedPreview.vue"
@@ -17,7 +17,7 @@
   import { copy, emptyValues, errorsWithin, errorsWithout, groupFields, same } from "../../lib/fields.js"
   import { uploadPicked } from "../../lib/images.js"
   import { useUnsavedGuard } from "../../lib/unsaved.js"
-  import { findProblems, freeName, takenNames } from "../../lib/validate.js"
+  import { findListProblem, findProblems, freeName, takenNames } from "../../lib/validate.js"
 
   const props = defineProps({ target: Object, page: String, action: String, name: String, command: String })
 
@@ -36,6 +36,7 @@
   const ready = ref(false)
   const loadFailed = ref(false)
   const entry = ref()
+  const source = ref()
   const type = ref()
   const initial = ref()
   const state = ref()
@@ -46,20 +47,19 @@
   const leaving = ref(false)
 
   const changed = computed(() => !!state.value && !same(state.value, initial.value))
-  const taken = computed(() => takenNames(details.value.fields, details.value.entries, entry.value?.name))
-  const problems = computed(() => findProblems(details.value.fields, state.value.values, taken.value))
+  const problems = computed(() => findProblems(details.value, state.value.values, entry.value?.name))
   const valueErrors = computed(() => Object.assign({}, problems.value, errorsWithin(errors.value, "values.")))
   const preview = computed(() => previews[type.value?.preview])
   const title = computed(() => {
-    if (entry.value) return entry.value.name
-    if (from) return `${props.action === "import" ? "Import" : "Duplicate"} ${from.name}`
-    return details.value && `New ${type.value?.name.replace(/^[A-Z](?=[a-z])/, letter => letter.toLowerCase()) ?? details.value.item}`
+    if (entry.value) return entry.value.title
+    if (from) return source.value && `${props.action === "import" ? "Import" : "Duplicate"} ${source.value.title}`
+    return details.value && `New ${details.value.item}`
   })
   const back = computed(() => {
     const list = details.value?.name
-    if (props.action === "duplicate") return { to: `${path}/edit/${encodeURIComponent(from.name)}`, name: from.name }
+    if (props.action === "duplicate") return { to: `${path}/edit/${encodeURIComponent(from.name)}`, name: source.value?.title }
     if (props.action === "import") return { to: `${path}/import`, name: "importing" }
-    return choosing || editing ? { to: path, name: list } : { to: `${path}/new`, name: "the types" }
+    return choosing || editing || details.value?.types.length === 1 ? { to: path, name: list } : { to: `${path}/new`, name: "the types" }
   })
   const can = action => details.value.actions.includes(action)
   const hasRoom = computed(() => details.value.entries.length < details.value.limit)
@@ -70,13 +70,13 @@
 
   function duplicateValues(values) {
     const unique = details.value.fields.filter(field => field.unique)
-    return Object.assign({}, values, Object.fromEntries(unique.map(field => [field.id, field.input === "textList" ? [] : freeName(values[field.id], field, taken.value)])))
+    return Object.assign({}, values, Object.fromEntries(unique.map(field => [field.id, field.input === "textList" ? [] : freeName(values[field.id], field, takenNames(field, details.value, values))])))
   }
 
-  function firstState(source) {
+  function firstState() {
     if (entry.value) return editorState(entry.value)
-    if (!source) return { values: emptyValues(details.value.fields), content: emptyValues(type.value.fields) }
-    return editorState(props.action === "duplicate" ? { values: duplicateValues(source.values), content: source.content } : source)
+    if (!source.value) return { values: emptyValues(details.value.fields), content: emptyValues(type.value.fields) }
+    return editorState(props.action === "duplicate" ? { values: duplicateValues(source.value.values), content: source.value.content } : source.value)
   }
 
   async function open() {
@@ -86,9 +86,10 @@
       if (!result) return
       if (!editing && !can(props.action === "import" ? "import" : "add")) return notFound(route)
       if (editing) entry.value = result.entry
+      else source.value = result.entry
       type.value = details.value.types.find(type => type.id === (result.entry?.type ?? props.name))
       if (!type.value && !choosing) return notFound(route)
-      if (type.value) initial.value = firstState(result.entry)
+      if (type.value) initial.value = firstState()
       reset()
       ready.value = true
     } catch (err) {
@@ -114,7 +115,7 @@
     errors.value = errorsWithout(errors.value, `${part}.${id}`)
   }
 
-  provide("checkText", (field, text) => findProblems([field].concat(details.value.fields.filter(other => other.input === "text")), Object.assign({}, state.value.values, { [field.id]: [text] }), taken.value)[`${field.id}.0`])
+  provide("checkText", (field, text) => findListProblem(text, field, details.value, state.value.values, entry.value?.name))
 
   async function showErrors(found) {
     errors.value = found
@@ -178,8 +179,8 @@
 <template>
   <div class="editor-page">
     <PageHeading :title="title" :back="back.to" :back-name="back.name">
-      <div v-if="ready && type" class="type-name"><TypeIcon :type="type.id" />{{ type.name }}</div>
-      <p v-else-if="ready">What type of {{ details.item }} would you like to create?</p>
+      <div v-if="ready && type && details.types.length > 1" class="type-name"><Icon :name="type.icon" />{{ type.name }}</div>
+      <p v-else-if="ready && choosing">What type of {{ details.item }} would you like to create?</p>
       <template v-if="ready && editing" #actions>
         <Button v-if="can('add') && hasRoom" secondary icon="copy" :to="`${path}/duplicate/${encodeURIComponent(entry.name)}`">Duplicate</Button>
         <Button v-if="can('remove')" danger icon="bin" @click="askToRemove">Remove</Button>
@@ -196,7 +197,7 @@
         </form>
         <Section v-if="preview" class="preview" title="Preview"><component :is="preview" :values="state.content" :fields="type.fields" /></Section>
       </div>
-      <RemoveModal v-if="removing" :name="entry.name" :item="details.item" :busy="saving" :failed="saveFailed" @confirm="removeEntry" @close="removing = false" />
+      <RemoveModal v-if="removing" :name="entry.title" :item="details.item" :busy="saving" :failed="saveFailed" @confirm="removeEntry" @close="removing = false" />
       <SaveBar v-if="editing && (changed || saveFailed && !removing)" form="entry-form" :saving="saving" :failed="saveFailed && !removing" :blocked="blocked" @reset="reset" />
       <SaveBar v-else-if="!editing && !choosing" form="entry-form" :text="`This ${details.item} hasn't been created yet`" reset="Cancel" submit="Create" :saving="saving" :failed="saveFailed" :blocked="blocked" @reset="leave" />
     </template>
