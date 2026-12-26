@@ -61,7 +61,5 @@
     flex: 1
     display: flex
     flex-direction: column
-    width: 100%
-    max-width: 1040px
     --color-inset: var(--color-grey-light)
 </style>

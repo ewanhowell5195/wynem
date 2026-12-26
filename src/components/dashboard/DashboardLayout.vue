@@ -32,12 +32,13 @@
 
 <style lang="stylus" scoped>
   .layout
+    --side-width: 288px
     display: flex
     min-height: calc(100vh - var(--header-height) * 2)
 
   aside
     flex-shrink: 0
-    width: 288px
+    width: var(--side-width)
     min-height: calc(100vh - var(--header-height))
     background-color: var(--color-grey-darker)
 
@@ -51,15 +52,13 @@
     flex: 1
     min-width: 0
     display: flex
-    justify-content: center
     box-shadow: -5px 0 10px var(--color-box-shadow)
 
   .content
     display: flex
     flex-direction: column
     width: 100%
-    max-width: 1680px
-    padding: 28px 32px
+    padding: 28px unquote("max(32px, 50% - (var(--content-width) - var(--side-width)) / 2)") 28px unquote("max(32px, 50% - (var(--content-width) + var(--side-width)) / 2)")
     box-sizing: border-box
     container: dashboard / inline-size
 
