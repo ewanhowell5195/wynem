@@ -3,7 +3,7 @@
   import Icon from "../Icon.js"
   import { onClickOutside } from "../../lib/outside.js"
 
-  const props = defineProps({ options: Array, default: String, invalid: Boolean, label: String })
+  const props = defineProps({ options: Array, default: String, invalid: Boolean, label: String, placeholder: String })
 
   const selected = defineModel({ type: String })
   const container = ref()
@@ -22,7 +22,7 @@
     const matches = props.options.map(option => ({ option, index: option.label.toLowerCase().indexOf(text) })).filter(match => match.index !== -1)
     return matches.sort((a, b) => (a.index > 0) - (b.index > 0)).map(match => match.option)
   })
-  const text = computed(() => props.options.find(option => option.value === selected.value)?.label ?? selected.value)
+  const text = computed(() => props.options.find(option => option.value === selected.value)?.label ?? props.placeholder ?? selected.value)
 
   function place() {
     const margin = 60
@@ -97,8 +97,10 @@
       </label>
       <div class="options" ref="list" role="listbox" tabindex="-1" :style="{ maxHeight: `${height}px` }">
         <div v-for="(option, i) of shown" :key="option.value" class="option" :class="{ active: i === active }" role="option" :aria-selected="option.value === selected" @click="choose(option)" @pointermove="active = i">
-          <span>{{ option.label }}</span>
-          <span v-if="option.value === props.default" class="default">Default</span>
+          <span v-if="option.colour" class="dot" :style="{ backgroundColor: option.colour }"></span>
+          <span class="label">{{ option.label }}</span>
+          <span v-if="option.detail" class="detail">{{ option.detail }}</span>
+          <span v-if="option.value === props.default" class="detail">Default</span>
           <Icon v-if="option.value === selected" name="check" />
         </div>
       </div>
@@ -194,7 +196,7 @@
     &.active
       background-color: var(--color-grey-lighter)
 
-    > span:first-child
+    .label
       flex: 1
       min-width: 0
       overflow-wrap: anywhere
@@ -205,7 +207,17 @@
       flex-shrink: 0
       fill: var(--color-blue-light)
 
-  .default
+  .dot
+    flex-shrink: 0
+    width: 12px
+    height: 12px
+    border-radius: 50%
+
+  .detail
+    max-width: 45%
+    white-space: nowrap
+    overflow: hidden
+    text-overflow: ellipsis
     font-size: .85rem
     color: var(--dc-text-faint)
 

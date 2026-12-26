@@ -4,6 +4,7 @@ import ImageAreasInput from "../image/ImageAreasInput.vue"
 import ButtonsInput from "../lists/ButtonsInput.vue"
 import ItemsInput from "../lists/ItemsInput.vue"
 import ListLink from "../lists/ListLink.vue"
+import RolesInput from "../lists/RolesInput.vue"
 import TextListInput from "../lists/TextListInput.vue"
 import CodeInput from "../ui/CodeInput.vue"
 import ColourInput from "../ui/ColourInput.vue"
@@ -14,6 +15,8 @@ import Select from "../ui/Select.vue"
 import SliderInput from "../ui/SliderInput.vue"
 import Toggle from "../ui/Toggle.vue"
 
+const choices = field => (field.optional ? [{ value: "", label: "None" }] : []).concat(field.options, field.current)
+const chooser = { component: Select, props: (field, name) => ({ options: choices(field), label: name }) }
 const nested = (field, name, errors) => ({ field, errors })
 
 export const inputs = {
@@ -25,6 +28,9 @@ export const inputs = {
   number: { component: SliderInput, props: (field, name) => ({ min: field.min, max: field.max, unit: field.unit, "aria-label": name }) },
   minecraftAccount: { component: MinecraftAccountInput, props: (field, name) => ({ placeholder: field.placeholder, clearable: field.optional, "aria-label": name }) },
   select: { component: Select, props: (field, name) => ({ options: field.options, default: field.default, label: name }) },
+  channel: chooser,
+  role: chooser,
+  roles: { component: RolesInput, props: field => ({ field }) },
   toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
   list: { component: ListLink, props: nested, inline: true },
   items: { component: ItemsInput, props: nested },

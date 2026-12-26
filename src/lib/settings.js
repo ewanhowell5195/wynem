@@ -16,7 +16,10 @@ async function send(target, options) {
   if (!body) return
   if (options) saves.set(target, (saves.get(target) ?? 0) + 1)
   else if (saves.get(target) !== before) return body
-  for (const field of listFields(body.categories)) field.value ??= ""
+  for (const field of listFields(body.categories)) {
+    field.value ??= ""
+    if (field.input === "channel") field.options = body.channels
+  }
   cache[target] = body.categories
   return body
 }
