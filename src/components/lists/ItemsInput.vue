@@ -12,7 +12,7 @@
   const items = defineModel({ type: Array })
   const editing = ref()
 
-  const [title, summary] = props.field.fields.filter(field => ["text", "longText"].includes(field.input) && !field.tag)
+  const [title, summary] = props.field.fields.filter(field => ["text", "longText", "command"].includes(field.input) && !field.tag)
 
   const problemsOf = i => errorsWithin(props.errors, `${i}.`)
 

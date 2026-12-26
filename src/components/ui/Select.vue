@@ -1,9 +1,9 @@
 <script setup>
-  import { ref, computed, nextTick } from "vue"
+  import { ref, computed, watch, nextTick } from "vue"
   import Icon from "../Icon.js"
   import { onClickOutside } from "../../lib/outside.js"
 
-  const props = defineProps({ options: Array, default: String, invalid: Boolean, label: String, placeholder: String })
+  const props = defineProps({ options: Array, default: String, invalid: Boolean, label: String, placeholder: String, empty: { type: String, default: "Nothing matched your search" } })
 
   const selected = defineModel({ type: String })
   const container = ref()
@@ -19,10 +19,10 @@
   const searchable = computed(() => props.options.length > 10)
   const shown = computed(() => {
     const text = query.value.toLowerCase().trim()
-    const matches = props.options.map(option => ({ option, index: option.label.toLowerCase().indexOf(text) })).filter(match => match.index !== -1)
+    const matches = props.options.filter(option => text || !option.searchOnly || option.value === selected.value).map(option => ({ option, index: option.label.toLowerCase().indexOf(text) })).filter(match => match.index !== -1)
     return matches.sort((a, b) => (a.index > 0) - (b.index > 0)).map(match => match.option)
   })
-  const text = computed(() => props.options.find(option => option.value === selected.value)?.label ?? props.placeholder ?? selected.value)
+  const text = computed(() => props.options.find(option => option.value === selected.value)?.label ?? (selected.value || props.placeholder))
 
   function place() {
     const margin = 60
@@ -36,7 +36,7 @@
   async function show() {
     place()
     query.value = ""
-    active.value = Math.max(0, props.options.findIndex(option => option.value === selected.value))
+    active.value = Math.max(0, shown.value.findIndex(option => option.value === selected.value))
     open.value = true
     await nextTick()
     const target = searchable.value ? search.value : list.value
@@ -81,6 +81,8 @@
     actions[e.key]()
   }
 
+  watch(searchable, () => open.value && show())
+
   onClickOutside(container, () => open.value = false)
 </script>
 
@@ -104,7 +106,7 @@
           <Icon v-if="option.value === selected" name="check" />
         </div>
       </div>
-      <div v-if="!shown.length" class="empty">Nothing matched your search</div>
+      <div v-if="!shown.length" class="empty">{{ empty }}</div>
     </div>
   </div>
 </template>

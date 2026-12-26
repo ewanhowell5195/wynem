@@ -1,3 +1,4 @@
+import CommandInput from "./CommandInput.vue"
 import ImageInput from "./ImageInput.vue"
 import MinecraftAccountInput from "./MinecraftAccountInput.vue"
 import WynemAvatarInput from "./WynemAvatarInput.vue"
@@ -29,6 +30,7 @@ export const inputs = {
   number: { component: SliderInput, props: (field, name) => ({ min: field.min, max: field.max, unit: field.unit, "aria-label": name }) },
   minecraftAccount: { component: MinecraftAccountInput, props: (field, name) => ({ placeholder: field.placeholder, clearable: field.optional, "aria-label": name }) },
   select: { component: Select, props: (field, name) => ({ options: field.options, default: field.default, label: name }) },
+  command: { component: CommandInput, props: (field, name) => ({ placeholder: field.placeholder, label: name }) },
   channel: chooser,
   role: chooser,
   roles: { component: RolesInput, props: field => ({ field }) },

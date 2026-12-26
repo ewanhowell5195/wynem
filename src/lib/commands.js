@@ -1,3 +1,4 @@
+import { requestData } from "./account.js"
 import { fetchJSON } from "./utils.js"
 
 export let commands
@@ -5,6 +6,16 @@ export let commands
 export async function loadCommands() {
   commands = await fetchJSON("commands")
   return commands
+}
+
+let options
+
+export function loadCommandOptions() {
+  options ??= requestData("/settings/commands").then(body => body?.commands).catch(err => {
+    options = null
+    throw err
+  })
+  return options
 }
 
 export function findCommand(tree, name, path = []) {
