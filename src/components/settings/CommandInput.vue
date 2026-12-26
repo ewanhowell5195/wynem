@@ -1,27 +1,13 @@
 <script setup>
-  import { ref } from "vue"
   import Select from "../ui/Select.vue"
-  import { loadCommandOptions } from "../../lib/commands.js"
+  import { useChoices } from "../../lib/choices.js"
 
   defineProps({ placeholder: String, label: String, invalid: Boolean })
 
   const command = defineModel({ type: String })
-  const options = ref([])
-  const empty = ref("Loading commands…")
-
-  async function load() {
-    try {
-      options.value = await loadCommandOptions() ?? []
-      empty.value = undefined
-    } catch (err) {
-      console.error(err)
-      empty.value = "The commands couldn't be loaded. Please try again later."
-    }
-  }
-
-  load()
+  const { choices, empty } = useChoices("commands")
 </script>
 
 <template>
-  <Select v-model="command" :options="options" :label="label" :placeholder="placeholder" :invalid="invalid" :empty="empty" />
+  <Select v-model="command" :options="choices" :label="label" :placeholder="placeholder" :invalid="invalid" :empty="empty" />
 </template>

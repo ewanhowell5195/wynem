@@ -2,13 +2,13 @@
   import { ref, watch } from "vue"
 
   defineOptions({ inheritAttrs: false })
-  const props = defineProps({ label: String, unit: String, min: Number, max: Number })
+  const props = defineProps({ label: String, unit: String, min: Number, max: Number, integer: Boolean })
 
   const number = defineModel({ type: Number })
   const text = ref(String(number.value))
 
   function onInput() {
-    if (/^-?\d+(\.\d+)?$/.test(text.value) && !(Number(text.value) < props.min || Number(text.value) > props.max)) number.value = Number(text.value)
+    if ((props.integer ? /^-?\d+$/ : /^-?\d+(\.\d+)?$/).test(text.value) && !(Number(text.value) < props.min || Number(text.value) > props.max)) number.value = Number(text.value)
   }
 
   function restore() {

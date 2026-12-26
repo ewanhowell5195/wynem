@@ -1,7 +1,7 @@
 <script setup>
   import { ref, computed, inject } from "vue"
-  import Icon from "../Icon.js"
   import BotText from "../settings/BotText.vue"
+  import Chip from "../ui/Chip.vue"
   import { cleanText, textProblem } from "../../lib/validate.js"
 
   defineOptions({ inheritAttrs: false })
@@ -15,7 +15,7 @@
   const draft = ref("")
   const problem = ref()
 
-  const commas = computed(() => new RegExp(props.field.invalidChars ?? ",").test(","))
+  const separators = computed(() => [",", " "].filter(character => new RegExp(props.field.invalidChars ?? "[, ]").test(character)))
 
   function setDraft(text, reason) {
     draft.value = text
@@ -39,10 +39,10 @@
       } else added.push(part)
     }
     if (added.length > items.value.length) items.value = added
-    setDraft(refused.join(commas.value ? ", " : " "), reason)
+    setDraft(refused.join(separators.value.join("")), reason)
   }
 
-  const separate = text => text.split(commas.value ? /[\s,]+/ : /\s+/)
+  const separate = text => text.split(new RegExp(`[${separators.value.join("")}]+`))
 
   function onInput() {
     const parts = separate(draft.value)
@@ -70,10 +70,7 @@
 
 <template>
   <div class="box" :class="{ invalid: invalid || problem || Object.keys(errors).length }" @click.self="input?.focus()">
-    <span v-for="(item, i) of items" :key="item" class="chip" :class="{ wrong: errors[i] }">
-      <span class="text">{{ item }}</span>
-      <button type="button" :title="`Remove ${item}`" @click="remove(i)"><Icon name="close" /></button>
-    </span>
+    <Chip v-for="(item, i) of items" :key="item" :name="item" :invalid="!!errors[i]" @remove="remove(i)" />
     <input v-if="items.length < field.max || draft" ref="input" v-model="draft" v-bind="$attrs" :placeholder="field.placeholder" spellcheck="false" autocomplete="off" autocapitalize="off" @input="onInput" @keydown.enter="onEnter" @keydown.backspace="onBackspace" @blur="draft && add(separate(draft))">
     <span class="count">{{ items.length }} of {{ field.max }}</span>
   </div>
@@ -105,40 +102,7 @@
     &.invalid
       border-color: var(--dc-required)
 
-  .chip
-    display: flex
-    align-items: center
-    max-width: 100%
-    height: 30px
-    border-radius: 6px
-    background-color: var(--color-grey-lighter)
-    cursor: default
 
-    &.wrong
-      box-shadow: 0 0 0 2px var(--dc-required)
-
-  .text
-    min-width: 0
-    padding-left: 10px
-    white-space: nowrap
-    overflow: hidden
-    text-overflow: ellipsis
-
-  button
-    display: flex
-    padding: 6px
-    border: none
-    background: none
-    cursor: pointer
-    user-select: none
-
-    svg
-      width: 16px
-      height: 16px
-      fill: var(--dc-text-soft)
-
-    &:hover svg
-      fill: var(--color-text-white)
 
   input
     flex: 1

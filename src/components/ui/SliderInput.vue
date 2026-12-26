@@ -2,7 +2,7 @@
   import NumberInput from "./NumberInput.vue"
 
   defineOptions({ inheritAttrs: false })
-  defineProps({ min: Number, max: Number, unit: String, invalid: Boolean })
+  defineProps({ min: Number, max: Number, unit: String, integer: Boolean, invalid: Boolean })
 
   const number = defineModel({ type: Number })
 </script>
@@ -11,7 +11,7 @@
   <div class="slider">
     <input v-model.number="number" type="range" v-bind="$attrs" :min="min" :max="max" :style="{ '--filled': `${(number - min) / (max - min) * 100}%` }">
     <div class="number" :class="{ invalid }">
-      <NumberInput v-model="number" v-bind="$attrs" :min="min" :max="max" :unit="unit" />
+      <NumberInput v-model="number" v-bind="$attrs" :min="min" :max="max" :unit="unit" :integer="integer" />
     </div>
   </div>
 </template>

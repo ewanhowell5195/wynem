@@ -5,6 +5,8 @@
   import Icon from "../Icon.js"
   import BotText from "../settings/BotText.vue"
   import Button from "../ui/Button.vue"
+  import Emoji from "../ui/Emoji.vue"
+  import { findOption } from "../../lib/choices.js"
   import { errorsWithin } from "../../lib/fields.js"
 
   const props = defineProps({ field: Object, errors: Object, invalid: Boolean })
@@ -12,17 +14,13 @@
   const items = defineModel({ type: Array })
   const editing = ref()
 
-  const [title, summary] = props.field.fields.filter(field => ["text", "longText", "command"].includes(field.input) && !field.tag)
+  const [title, summary] = props.field.fields.filter(field => ["text", "longText", "command", "channel", "emoji"].includes(field.input) && !field.tag)
 
   const problemsOf = i => errorsWithin(props.errors, `${i}.`)
 
-  function tags(item) {
-    return props.field.fields.flatMap(field => {
-      if (field.input === "toggle") return item[field.id] ? [field.label] : []
-      if (field.input === "select") return [field.options.find(option => option.value === item[field.id]).label]
-      return field.tag && item[field.id] ? [item[field.id]] : []
-    })
-  }
+  const textOf = (field, value) => ["channel", "select"].includes(field.input) ? findOption(field, value).label : value
+
+  const tagsOf = item => props.field.fields.filter(field => (field.tag || ["toggle", "select"].includes(field.input)) && item[field.id])
 
   function save(item) {
     items.value = editing.value === items.value.length ? items.value.concat(item) : items.value.with(editing.value, item)
@@ -42,10 +40,10 @@
         <div class="line">
           <button type="button" class="open" @click="editing = index">
             <span class="text">
-              <span class="title">{{ entry[title.id] }}</span>
-              <span v-if="summary" class="summary">{{ entry[summary.id] }}</span>
+              <span class="title"><Emoji v-if="title.input === 'emoji'" :emoji="entry[title.id]" /><template v-else>{{ textOf(title, entry[title.id]) }}</template></span>
+              <span v-if="summary" class="summary">{{ textOf(summary, entry[summary.id]) }}</span>
             </span>
-            <span v-for="tag of tags(entry)" class="tag">{{ tag }}</span>
+            <span v-for="tag of tagsOf(entry)" :key="tag.id" class="tag"><Emoji v-if="tag.input === 'emoji'" :emoji="entry[tag.id]" /><template v-else>{{ tag.input === "toggle" ? tag.label : textOf(tag, entry[tag.id]) }}</template></span>
           </button>
           <button type="button" class="remove" :title="`Remove ${field.item}`" @click="remove(index)"><Icon name="close" /></button>
         </div>

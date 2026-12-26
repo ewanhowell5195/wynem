@@ -1,7 +1,7 @@
 <script setup>
   import { ref, computed, watch, nextTick } from "vue"
   import Icon from "../Icon.js"
-  import { onClickOutside } from "../../lib/outside.js"
+  import { usePopout } from "../../lib/popout.js"
 
   const props = defineProps({ options: Array, default: String, invalid: Boolean, label: String, placeholder: String, empty: { type: String, default: "Nothing matched your search" } })
 
@@ -10,13 +10,13 @@
   const button = ref()
   const search = ref()
   const list = ref()
-  const open = ref(false)
   const query = ref("")
   const active = ref(0)
-  const upwards = ref(false)
-  const height = ref(0)
+
+  const { open, upwards, space, show: openPopout, close } = usePopout(container, button)
 
   const searchable = computed(() => props.options.length > 10)
+  const height = computed(() => Math.max(114, Math.min(264, space.value - (searchable.value ? 50 : 8))))
   const shown = computed(() => {
     const text = query.value.toLowerCase().trim()
     const matches = props.options.filter(option => text || !option.searchOnly || option.value === selected.value).map(option => ({ option, index: option.label.toLowerCase().indexOf(text) })).filter(match => match.index !== -1)
@@ -24,30 +24,17 @@
   })
   const text = computed(() => props.options.find(option => option.value === selected.value)?.label ?? (selected.value || props.placeholder))
 
-  function place() {
-    const margin = 60
-    const { top, bottom } = button.value.getBoundingClientRect()
-    const above = top - margin
-    const below = innerHeight - bottom - margin
-    upwards.value = below < 330 && above > below
-    height.value = Math.max(114, Math.min(264, (upwards.value ? above : below) - (searchable.value ? 50 : 8)))
-  }
-
   async function show() {
-    place()
     query.value = ""
     active.value = Math.max(0, shown.value.findIndex(option => option.value === selected.value))
-    open.value = true
+    openPopout()
     await nextTick()
     const target = searchable.value ? search.value : list.value
     target.focus({ preventScroll: true })
     scrollToActive("center")
   }
 
-  function close() {
-    open.value = false
-    button.value.focus({ preventScroll: true })
-  }
+
 
   function choose(option) {
     if (!option) return
@@ -82,8 +69,6 @@
   }
 
   watch(searchable, () => open.value && show())
-
-  onClickOutside(container, () => open.value = false)
 </script>
 
 <template>
@@ -100,7 +85,7 @@
       <div class="options" ref="list" role="listbox" tabindex="-1" :style="{ maxHeight: `${height}px` }">
         <div v-for="(option, i) of shown" :key="option.value" class="option" :class="{ active: i === active }" role="option" :aria-selected="option.value === selected" @click="choose(option)" @pointermove="active = i">
           <span v-if="option.colour" class="dot" :style="{ backgroundColor: option.colour }"></span>
-          <span class="label">{{ option.label }}</span>
+          <span class="label">{{ option.label }}<span v-if="option.description" class="description">{{ option.description }}</span></span>
           <span v-if="option.detail" class="detail">{{ option.detail }}</span>
           <span v-if="option.value === props.default" class="detail">Default</span>
           <Icon v-if="option.value === selected" name="check" />
@@ -214,6 +199,12 @@
     width: 12px
     height: 12px
     border-radius: 50%
+
+  .description
+    display: block
+    margin-top: 2px
+    font-size: .85rem
+    color: var(--dc-text-muted)
 
   .detail
     max-width: 45%

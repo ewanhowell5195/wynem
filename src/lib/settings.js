@@ -20,7 +20,7 @@ async function send(target, options) {
   else if (saves.get(target) !== before) return body
   for (const field of listSystems(body).flatMap(system => system.fields)) {
     field.value ??= ""
-    if (field.input === "channel") field.options = body.channels
+    if (field.input === "channel") field.options ??= body.channels
   }
   cache[target] = { categories: body.categories, pages: body.pages }
   return body

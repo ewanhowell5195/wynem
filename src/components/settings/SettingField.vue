@@ -1,14 +1,14 @@
 <script setup>
   import { computed } from "vue"
   import BotText from "./BotText.vue"
-  import { inputs } from "./inputs.js"
+  import { findInput } from "./inputs.js"
 
   const props = defineProps({ field: Object, name: String, description: String, error: Object, errors: Object, stacked: Boolean, hideName: Boolean })
 
   const value = defineModel()
 
   const problem = computed(() => props.error?.description ?? props.error?.title)
-  const input = computed(() => Object.hasOwn(inputs, props.field.input) ? inputs[props.field.input] : null)
+  const input = computed(() => findInput(props.field))
 </script>
 
 <template>
