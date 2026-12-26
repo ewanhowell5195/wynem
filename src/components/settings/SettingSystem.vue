@@ -1,6 +1,7 @@
 <script setup>
   import { computed } from "vue"
   import SettingField from "./SettingField.vue"
+  import UsedBy from "./UsedBy.vue"
 
   const props = defineProps({ system: Object, values: Object, errors: Object })
   const emit = defineEmits(["change"])
@@ -13,6 +14,7 @@
     <div v-if="!single">
       <div class="name">{{ system.name }}</div>
       <div v-if="system.description" class="description">{{ system.description }}</div>
+      <UsedBy v-if="system.commands" :commands="system.commands" />
     </div>
     <SettingField
       v-for="field of system.fields"
@@ -20,6 +22,7 @@
       :field="field"
       :name="single ? system.name : field.label"
       :description="single ? system.description : field.description"
+      :commands="single ? system.commands : undefined"
       :error="errors[`${system.id}.${field.id}`]"
       :errors="errors[`${system.id}.${field.id}`]?.items"
       :model-value="values[`${system.id}.${field.id}`]"

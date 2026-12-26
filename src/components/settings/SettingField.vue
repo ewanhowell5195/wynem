@@ -1,9 +1,10 @@
 <script setup>
   import { computed } from "vue"
   import BotText from "./BotText.vue"
+  import UsedBy from "./UsedBy.vue"
   import { findInput } from "./inputs.js"
 
-  const props = defineProps({ field: Object, name: String, description: String, error: Object, errors: Object, stacked: Boolean, hideName: Boolean })
+  const props = defineProps({ field: Object, name: String, description: String, commands: Array, error: Object, errors: Object, stacked: Boolean, hideName: Boolean })
 
   const value = defineModel()
 
@@ -16,6 +17,7 @@
     <div v-if="!hideName || description" class="about">
       <div v-if="!hideName" class="name">{{ name }}</div>
       <BotText v-if="description" class="description" :text="description" />
+      <UsedBy v-if="commands" :commands="commands" />
       <a v-if="field.link" :href="field.link.url" target="_blank">{{ field.link.text }}</a>
     </div>
     <div class="control">

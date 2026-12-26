@@ -6,6 +6,7 @@
   import RemoveModal from "./RemoveModal.vue"
   import BotText from "../settings/BotText.vue"
   import SystemSections from "../settings/SystemSections.vue"
+  import UsedBy from "../settings/UsedBy.vue"
   import PageHeading from "../dashboard/PageHeading.vue"
   import Button from "../ui/Button.vue"
   import Card from "../ui/Card.vue"
@@ -76,6 +77,7 @@
   <div class="list">
     <PageHeading :title="settings.length ? section.name : details?.name" :back="parent" :back-name="target.name">
       <BotText v-if="settings.length || details" class="about" :text="settings.length ? section.description : about" />
+      <UsedBy v-if="details?.commands && !settings.length" :commands="details.commands" />
       <template v-if="details && !settings.length" #actions><ListActions :details="details" :path="path" /></template>
     </PageHeading>
     <div v-if="settings.length" class="settings"><SystemSections :target="target.id" :page="section.name" :systems="settings" /></div>
@@ -84,6 +86,7 @@
         <div class="names">
           <h2>{{ details.name }}</h2>
           <BotText class="about" :text="about" />
+          <UsedBy v-if="details.commands" :commands="details.commands" />
         </div>
         <div class="actions"><ListActions :details="details" :path="path" /></div>
       </div>
