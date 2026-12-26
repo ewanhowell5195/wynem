@@ -21,8 +21,8 @@ const chooser = { component: Select, props: (field, name) => ({ options: choices
 const nested = (field, name, errors) => ({ field, errors })
 
 export const inputs = {
-  text: { component: TextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, clearable: field.optional, inserts: field.placeholders, "aria-label": name }) },
-  longText: { component: LongTextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, inserts: field.placeholders, "aria-label": name }) },
+  text: { component: TextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, clearable: field.optional, inserts: field.placeholders, "aria-label": name }), wide: field => !!field.placeholders || field.placeholder?.length > 25 },
+  longText: { component: LongTextInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, inserts: field.placeholders, "aria-label": name }), wide: () => true },
   code: { component: CodeInput, props: (field, name) => ({ placeholder: field.placeholder, maxlength: field.maxLength, "aria-label": name }) },
   date: { component: DateInput, props: (field, name) => ({ "aria-label": name }) },
   colour: { component: ColourInput, props: field => ({ default: field.default }) },
@@ -34,7 +34,7 @@ export const inputs = {
   roles: { component: RolesInput, props: field => ({ field }) },
   toggle: { component: Toggle, props: (field, name) => ({ "aria-label": name }), inline: true },
   list: { component: ListLink, props: nested, inline: true },
-  items: { component: ItemsInput, props: nested },
+  items: { component: ItemsInput, props: nested, wide: () => true },
   textList: { component: TextListInput, props: (field, name, errors) => ({ field, errors, "aria-label": name }) },
   buttons: { component: ButtonsInput, props: nested },
   image: { component: ImageInput, props: (field, name) => ({ field, name }) },
