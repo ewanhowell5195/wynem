@@ -38,6 +38,7 @@
   aside
     flex-shrink: 0
     width: 288px
+    min-height: calc(100vh - var(--header-height))
     background-color: var(--color-grey-darker)
 
   .side
