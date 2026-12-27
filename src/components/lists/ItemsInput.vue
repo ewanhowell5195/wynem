@@ -143,6 +143,7 @@
 
   .bottom
     display: flex
+    flex-direction: var(--control-direction)
     align-items: center
     gap: 16px
 

@@ -35,6 +35,7 @@
   .image-input
     display: flex
     align-items: center
+    justify-content: var(--control-justify)
     gap: 16px
 
   .preview

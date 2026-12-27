@@ -30,7 +30,7 @@
 
 <template>
   <Panel>
-    <SettingRow class="row" name="Export data" :description="`Download the data Wynem has stored about ${personal ? 'you' : 'this server'}`">
+    <SettingRow class="row" inline name="Export data" :description="`Download the data Wynem has stored about ${personal ? 'you' : 'this server'}`">
       <Button icon="download" :disabled="exporting" @click="exportData">Export</Button>
       <div v-if="message" class="message" role="status">{{ message }}</div>
     </SettingRow>

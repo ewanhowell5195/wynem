@@ -23,9 +23,13 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr)
     align-items: start
     gap: 12px 48px
+    --control-justify: flex-end
+    --control-direction: row-reverse
 
   .stacked
     grid-template-columns: minmax(0, 1fr)
+    --control-justify: flex-start
+    --control-direction: row
 
   .stacked.inline
     grid-template-columns: minmax(0, 1fr) auto
@@ -46,6 +50,12 @@
   .control
     min-width: 0
 
+  .inline .control
+    display: flex
+    flex-direction: column
+    align-items: flex-end
+    text-align: right
+
   a
     display: inline-block
     margin-top: 4px
@@ -54,6 +64,8 @@
   @container dashboard (max-width: 700px)
     .field:not(.inline)
       grid-template-columns: minmax(0, 1fr)
+      --control-justify: flex-start
+      --control-direction: row
 
       .name
         padding-top: 0
