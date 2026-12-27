@@ -26,7 +26,7 @@
       <Button v-if="image && field.optional" secondary @click="image = ''">Remove</Button>
     </div>
     <Modal v-if="choosing" title="Choose an image" @close="choosing = false">
-      <BackgroundPicker title="Choose an image" label="Image URL" :check="picked => shapeProblem(picked, field)" @pick="onPick" />
+      <BackgroundPicker title="Choose an image" label="Image URL" :check="picked => field.maxSize && shapeProblem(picked, field)" @pick="onPick" />
     </Modal>
   </div>
 </template>

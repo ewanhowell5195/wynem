@@ -3,12 +3,16 @@
   import ExportData from "./ExportData.vue"
   import PageHeading from "./PageHeading.vue"
   import PageLinks from "./PageLinks.vue"
+  import AppearancePreview from "../previews/AppearancePreview.vue"
   import BotText from "../settings/BotText.vue"
   import SettingList from "../settings/SettingList.vue"
   import { findOnlySystem, makeGroups } from "../../lib/groups.js"
 
   const props = defineProps({ target: Object, category: Object })
 
+  const previews = { appearance: AppearancePreview }
+
+  const preview = computed(() => props.category.preview && previews[props.category.id])
   const only = computed(() => findOnlySystem(props.category))
   const groups = computed(() => makeGroups(props.category))
 </script>
@@ -19,7 +23,9 @@
       <BotText v-if="only" class="about" :text="only.description" />
     </PageHeading>
     <PageLinks v-if="category.pages.length" :pages="category.pages" :path="`/dashboard/${target.id}`" />
-    <SettingList v-if="groups.length" :target="target.id" :groups="groups" />
+    <SettingList v-if="groups.length" :target="target.id" :groups="groups">
+      <template v-if="preview" #preview="{ values }"><component :is="preview" :values="values" :current="category.preview" /></template>
+    </SettingList>
     <ExportData v-if="category.canExport" :target="target.id" />
   </div>
 </template>

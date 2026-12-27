@@ -47,7 +47,7 @@ const inputs = {
   buttons: { component: ButtonsInput, props: nested },
   image: { component: ImageInput, props: (field, name) => ({ field, name }) },
   imageAreas: { component: ImageAreasInput, props: nested },
-  wynemAvatar: { component: WynemAvatarInput, props: field => ({ default: field.default }) }
+  wynemAvatar: { component: WynemAvatarInput, props: field => ({ default: field.default }), stacked: true }
 }
 
 export const findInput = field => field.suggestions ? inputs.suggested : inputs[field.input]

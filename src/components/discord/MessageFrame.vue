@@ -17,7 +17,7 @@
     </div>
     <div>
       <div class="pfp-container">
-        <img :class="{ outline }" :src="data.avatar ?? '/assets/images/logo/logo.webp'">
+        <slot name="avatar"><img :class="{ outline }" :src="data.avatar ?? '/assets/images/logo/logo.webp'"></slot>
       </div>
       <div class="embed-content">
         <div class="name-row">

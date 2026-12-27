@@ -13,7 +13,7 @@
 </script>
 
 <template>
-  <SettingRow :name="hideName ? undefined : name" :description="description" :commands="commands" :link="field.link" :stacked="stacked" :inline="input?.inline">
+  <SettingRow :name="hideName ? undefined : name" :description="description" :commands="commands" :link="field.link" :stacked="stacked || input?.stacked" :inline="input?.inline">
     <component :is="input.component" v-if="input" v-model="value" v-bind="input.props(field, name, errors)" :invalid="input.inline ? null : !!error" />
     <div v-else class="unknown">This setting can't be changed here yet</div>
     <BotText v-if="problem" class="error" role="alert" :text="problem" />
