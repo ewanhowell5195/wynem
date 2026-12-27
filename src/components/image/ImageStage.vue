@@ -119,7 +119,7 @@
     <template v-if="width">
       <div class="board" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }"></div>
       <SampleImage v-for="shape of behind" :key="shape.index" :index="shape.index" :corners="shape.corners" :width="width" :height="view.height" />
-      <img :src="url" alt="" draggable="false" referrerpolicy="no-referrer" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }">
+      <img :src="url" alt="" draggable="false" referrerpolicy="no-referrer" :class="{ enlarged: view.scale > 1 }" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }">
       <SampleImage v-for="shape of infront" :key="shape.index" :index="shape.index" :corners="shape.corners" :width="width" :height="view.height" />
       <div class="outside" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }"></div>
       <svg>
@@ -152,6 +152,9 @@
   img
     max-width: none
     pointer-events: none
+
+  .enlarged
+    image-rendering: pixelated
 
   .outside
     box-shadow: 0 0 0 9999px rgba(15, 15, 16, .6)
