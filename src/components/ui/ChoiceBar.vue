@@ -39,4 +39,5 @@
   @media only screen and (max-width: 480px)
     button
       padding: 8px 10px
+      font-size: 14px
 </style>
