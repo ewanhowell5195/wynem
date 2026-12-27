@@ -27,13 +27,20 @@ function castShadow(ctx, shape, shadow) {
   ctx.drawImage(shape, 0, 0)
 }
 
+function drawPicture(ctx, image) {
+  const scale = PICTURE.size / Math.max(image.width, image.height)
+  const width = image.width * scale
+  const height = image.height * scale
+  ctx.drawImage(image, PICTURE.start + (PICTURE.size - width) / 2, PICTURE.start + (PICTURE.size - height) / 2, width, height)
+}
+
 // Has to match functions/images/makeWynemLogo.js in the bot
 export function drawWynemLogo(canvas, [bars, crossbars, background, shadow], image) {
   canvas.width = canvas.height = SIZE
   const ctx = canvas.getContext("2d")
   ctx.fillStyle = background
   ctx.fillRect(0, 0, SIZE, SIZE)
-  if (image) ctx.drawImage(image, PICTURE.start, PICTURE.start, PICTURE.size, PICTURE.size)
+  if (image) drawPicture(ctx, image)
   castShadow(ctx, drawShape(bars, crossbars), shadow)
 }
 
