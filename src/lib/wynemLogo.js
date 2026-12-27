@@ -45,10 +45,16 @@ const EMPTY_PICTURE = { accent: [108, 128, 246], background: [50, 51, 57] }
 // Has to match functions/images/makeWynemLogo.js in the bot
 function tintBackground(accent) {
   const [hue, , lightness] = toHsl(accent)
-  return fromHsl(hue, 12, 6 + lightness * .28)
+  const saturation = 12 * Math.min(1, chroma(accent) / .15)
+  const darkness = 6 + lightness * .28
+  const dark = fromHsl(hue, saturation, darkness)
+  return distance(accent, dark) < 150 ? fromHsl(hue, saturation, 94 - darkness) : dark
 }
 
-const fillIn = (accent, background) => [accent, mix(accent, WHITE, .8), background, BLACK].map(toHex)
+function fillIn(accent, background) {
+  const pale = mix(accent, WHITE, .8)
+  return [accent, distance(pale, background) < 120 ? mix(accent, background, .5) : pale, background, BLACK].map(toHex)
+}
 
 const distance = (a, b) => a.reduce((sum, channel, i) => sum + Math.abs(channel - b[i]), 0)
 
