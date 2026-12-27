@@ -265,10 +265,10 @@
 
     .columns:not(.previewed) .details, .preview
       position: sticky
-      top: calc(var(--header-height) + 20px)
+      top: calc(var(--header-height) + var(--menu-height) + 20px)
 
     .preview
-      max-height: calc(100vh - var(--header-height) - 40px)
+      max-height: calc(100vh - var(--header-height) - var(--menu-height) - 40px)
       overflow: hidden auto
 
   @container dashboard (min-width: 1240px)
@@ -288,5 +288,5 @@
 
     .columns.previewed .details
       position: sticky
-      top: calc(var(--header-height) + 20px)
+      top: calc(var(--header-height) + var(--menu-height) + 20px)
 </style>

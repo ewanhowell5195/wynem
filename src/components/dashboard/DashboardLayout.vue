@@ -33,6 +33,7 @@
 <style lang="stylus" scoped>
   .layout
     --side-width: 288px
+    --menu-height: 0px
     display: flex
     min-height: calc(100vh - var(--header-height) * 2)
 
@@ -67,6 +68,7 @@
 
   @media only screen and (max-width: 1000px)
     .layout
+      --menu-height: 48px
       flex-direction: column
 
     aside
@@ -80,6 +82,7 @@
       align-items: center
       gap: 12px
       width: 100%
+      height: var(--menu-height)
       padding: 8px 20px
       border: none
       background-color: var(--color-grey-darker)
