@@ -3420,7 +3420,7 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Manage Guild"
+                    "Moderate Members"
                   ],
                   "slashCommand": "moderation/blockedemojis/view"
                 },
@@ -3451,7 +3451,7 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Manage Guild"
+                    "Moderate Members"
                   ],
                   "botPermissions": [
                     "Manage Messages"
@@ -3467,7 +3467,7 @@
                   "description": "Unblock an emoji so that it can be used in reactions again.",
                   "permissions": [
                     "Guild Only",
-                    "Manage Guild"
+                    "Moderate Members"
                   ],
                   "slashCommand": "moderation/blockedemojis/unblock"
                 }
@@ -10379,7 +10379,7 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Manage Guild"
+                    "Moderate Members"
                   ],
                   "botPermissions": [
                     "Manage Messages"
@@ -10397,7 +10397,7 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Manage Guild"
+                    "Moderate Members"
                   ],
                   "prefixCommand": "moderation/blockedemojis/unblockemoji"
                 },
@@ -10409,7 +10409,7 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Manage Guild"
+                    "Moderate Members"
                   ],
                   "prefixCommand": "moderation/blockedemojis/blockedemojis"
                 }
