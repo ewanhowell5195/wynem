@@ -189,7 +189,7 @@
         ]
       }
     },
-    "Next you will have the option to add up to 25 fields to your custom embed.\nFields are small sections in the middle of the embed.\nSkipping a single field will skip all remaining fields.",
+    "Next you will have the option to add up to 25 fields to your custom embed.\nFields are small sections in the middle of the embed.\nA field needs a name or a value, and can have both.\nSkipping a single field will skip all remaining fields.",
     {
       "type": "tablelist",
       "rows": [
@@ -203,8 +203,8 @@
       "data": {
         "title": "Embed Builder",
         "rows": [
-          ["Field name", "The name of the field", true],
-          ["Field value", "The value of the field", true, 1024],
+          ["Field name", "The name of the field"],
+          ["Field value", "The value of the field", false, 1024],
           {
             "label": "Inline",
             "description": "Inline fields will be on the same row",
