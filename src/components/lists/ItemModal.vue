@@ -24,7 +24,7 @@
     if (typeof value !== "string") return
     const text = cleanText(value, field)
     if (!text) return field.optional ? undefined : `\`${field.label}\` is a required field`
-    if (field.distinct && props.others.some(item => item[field.id].toLowerCase() === text.toLowerCase())) return `${["channel", "emoji"].includes(field.input) ? `This ${field.input}` : `\`${text}\``} is already on the list`
+    if (field.distinct && props.others.some(item => item[field.id].toLowerCase() === text.toLowerCase())) return `${["channel", "role", "emoji"].includes(field.input) ? `This ${field.input}` : `\`${text}\``} is already on the list`
     return field.input === "text" ? textProblem(text, field) : undefined
   }
 

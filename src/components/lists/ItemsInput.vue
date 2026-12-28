@@ -14,11 +14,11 @@
   const items = defineModel({ type: Array })
   const editing = ref()
 
-  const [title, summary] = props.field.fields.filter(field => ["text", "longText", "command", "channel", "emoji"].includes(field.input) && !field.tag)
+  const [title, summary] = props.field.fields.filter(field => ["text", "longText", "command", "channel", "role", "emoji"].includes(field.input) && !field.tag)
 
   const problemsOf = i => errorsWithin(props.errors, `${i}.`)
 
-  const textOf = (field, value) => ["channel", "select"].includes(field.input) ? findOption(field, value).label : value
+  const textOf = (field, value) => ["channel", "role", "select"].includes(field.input) ? findOption(field, value).label : value
 
   const tagsOf = item => props.field.fields.filter(field => (field.tag || ["toggle", "select"].includes(field.input)) && item[field.id])
 
@@ -41,7 +41,7 @@
           <button type="button" class="open" @click="editing = index">
             <span class="text">
               <span class="title"><Emoji v-if="title.input === 'emoji'" :emoji="entry[title.id]" /><template v-else>{{ textOf(title, entry[title.id]) }}</template></span>
-              <span v-if="summary" class="summary">{{ textOf(summary, entry[summary.id]) }}</span>
+              <span v-if="summary && entry[summary.id]" class="summary">{{ textOf(summary, entry[summary.id]) }}</span>
             </span>
             <span v-for="tag of tagsOf(entry)" :key="tag.id" class="tag"><Emoji v-if="tag.input === 'emoji'" :emoji="entry[tag.id]" /><template v-else>{{ tag.input === "toggle" ? tag.label : textOf(tag, entry[tag.id]) }}</template></span>
           </button>

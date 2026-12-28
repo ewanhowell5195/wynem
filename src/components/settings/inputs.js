@@ -37,7 +37,7 @@ const inputs = {
   command: { component: CommandInput, props: (field, name) => ({ placeholder: field.placeholder, label: name }) },
   channel: chooser,
   channels: picker,
-  emoji: { component: EmojiInput, props: (field, name) => ({ options: field.options, label: name }) },
+  emoji: { component: EmojiInput, props: (field, name) => ({ options: field.options, label: name, clearable: field.optional }) },
   emojis: picker,
   role: chooser,
   roles: { component: RolesInput, props: field => ({ field }) },

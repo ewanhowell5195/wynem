@@ -7,10 +7,11 @@
     text: String,
     untrusted: Boolean,
     placeholders: Array,
+    roles: Object,
     tag: { type: String, default: "div" }
   })
 
-  const html = computed(() => props.untrusted ? parseMessage(props.text, props.placeholders) : parseString(props.text))
+  const html = computed(() => props.untrusted ? parseMessage(props.text, props.placeholders, props.roles) : parseString(props.text))
 </script>
 
 <template>

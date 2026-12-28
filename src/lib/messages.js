@@ -17,7 +17,6 @@ const rules = [
   [/<(https?:\/\/[^\s<>]+)>/g, ([, url]) => link(url, escape(url))],
   [/https?:\/\/[^\s<>]*[^\s<>.,:;"')\]*_~|]/g, ([url]) => link(url, escape(url))],
   [/<a?:(\w+):(\d+)>/g, ([, name, id]) => `<img class="emoji" src="https://cdn.discordapp.com/emojis/${id}.webp?size=48" alt=":${name}:">`],
-  [/<@&\d+>/g, () => '<span class="ping role">@role</span>'],
   [/<@!?\d+>/g, () => '<span class="ping">@user</span>'],
   [/<#\d+>/g, () => '<span class="ping">#channel</span>'],
   [/<t:(\d{1,11})(?::\w)?>/g, ([, seconds]) => `<span class="timestamp">${new Date(seconds * 1000).toLocaleString()}</span>`],
@@ -30,9 +29,9 @@ const rules = [
   [/(?<!\w)_(?=[^\s_])([^_]+?)_(?!\w)/g, wrap("em")]
 ]
 
-export function parseMessage(text, placeholders = []) {
+export function parseMessage(text, placeholders = [], roles = {}) {
   const mentions = new Map(placeholders.map(placeholder => [placeholder.name, placeholder.mention ?? ""]))
-  const all = [[/{{\s*(\w+)\s*}}/g, ([source, name]) => mentions.has(name) ? `<span class="ping">${mentions.get(name)}${name}</span>` : source]].concat(rules)
+  const all = [[/{{\s*(\w+)\s*}}/g, ([source, name]) => mentions.has(name) ? `<span class="ping">${mentions.get(name)}${name}</span>` : source], [/<@&(\d+)>/g, ([, id]) => `<span class="ping role">@${escape(roles[id] ?? "role")}</span>`]].concat(rules)
 
   function format(text) {
     let html = ""

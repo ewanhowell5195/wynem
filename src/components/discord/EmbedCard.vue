@@ -2,13 +2,13 @@
   import { computed } from "vue"
   import Markdown from "./Markdown.vue"
 
-  const props = defineProps({ data: Object, untrusted: Boolean, placeholders: Array })
+  const props = defineProps({ data: Object, untrusted: Boolean, placeholders: Array, roles: Object })
 
   const author = computed(() => props.data.author ?? (props.data.warning ? ["Warning!", "/assets/images/emojis/warn.webp"] : null))
 
   const isEmpty = computed(() => !(author.value || ["title", "description", "fields", "image", "footer", "timestamp", "thumbnail"].some(key => props.data[key])))
 
-  const markdown = computed(() => ({ untrusted: props.untrusted, placeholders: props.placeholders }))
+  const markdown = computed(() => ({ untrusted: props.untrusted, placeholders: props.placeholders, roles: props.roles }))
 
   const fieldRows = computed(() => {
     if (props.data.fieldRows) return props.data.fieldRows

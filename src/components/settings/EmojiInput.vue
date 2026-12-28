@@ -5,7 +5,7 @@
   import { customEmoji, emojiKey, useChoices } from "../../lib/choices.js"
   import { usePopout } from "../../lib/popout.js"
 
-  const props = defineProps({ options: Array, taken: { type: Array, default: () => [] }, invalid: Boolean, label: String, placeholder: { type: String, default: "Choose an emoji" } })
+  const props = defineProps({ options: Array, taken: { type: Array, default: () => [] }, invalid: Boolean, clearable: Boolean, label: String, placeholder: { type: String, default: "Choose an emoji" } })
 
   const selected = defineModel({ type: String })
 
@@ -98,6 +98,7 @@
         <Icon name="search" />
         <input ref="search" v-model="query" placeholder="Search..." spellcheck="false" autocomplete="off" @input="active = 0">
       </label>
+      <button v-if="clearable && selected" type="button" class="none" @click="choose({ value: '' })">No emoji</button>
       <div ref="list" class="options" role="listbox" :style="{ height: `${height}px` }">
         <template v-for="group of groups" :key="group.name">
           <div v-if="options.length" class="group">{{ group.name }}</div>
@@ -228,4 +229,20 @@
     padding: 16px 12px
     text-align: center
     color: var(--dc-text-faint)
+
+  .none
+    width: 100%
+    padding: 8px 12px
+    border: none
+    border-bottom: 2px solid var(--color-grey-lighter)
+    background: none
+    color: var(--dc-text-muted)
+    font: inherit
+    text-align: left
+    cursor: pointer
+    user-select: none
+
+    &:hover
+      background-color: var(--color-grey-lighter)
+      color: var(--color-text-white)
 </style>
