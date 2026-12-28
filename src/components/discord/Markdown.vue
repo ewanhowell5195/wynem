@@ -103,7 +103,7 @@
     display: block
     color: var(--color-text-white)
 
-    &:first-child
+    &:first-child:not(.spaced)
       margin-top: 0
 
   :deep(.heading2)
@@ -114,7 +114,7 @@
     display: block
     color: var(--color-text-white)
 
-    &:first-child
+    &:first-child:not(.spaced)
       margin-top: 0
 
   :deep(.heading3)
@@ -125,7 +125,7 @@
     display: block
     color: var(--color-text-white)
 
-    &:first-child
+    &:first-child:not(.spaced)
       margin-top: 0
 
   :deep(.small)

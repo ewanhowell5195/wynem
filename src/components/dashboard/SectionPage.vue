@@ -4,15 +4,16 @@
   import CategoryPage from "./CategoryPage.vue"
   import PageHeading from "./PageHeading.vue"
   import SystemPage from "./SystemPage.vue"
-  import EmbedSender from "../embed/EmbedSender.vue"
   import ListPage from "../lists/ListPage.vue"
+  import EmbedSender from "../tools/EmbedSender.vue"
+  import RulesEmbedSender from "../tools/RulesEmbedSender.vue"
   import Button from "../ui/Button.vue"
   import { loadServers } from "../../lib/account.js"
   import { findCategory, findListField, useSections } from "../../lib/settings.js"
 
   const props = defineProps({ target: Object, page: String })
 
-  const tools = { embed: EmbedSender }
+  const tools = { embed: EmbedSender, rulesEmbed: RulesEmbedSender }
 
   const router = useRouter()
   const { sections, load } = useSections(props.target.id)

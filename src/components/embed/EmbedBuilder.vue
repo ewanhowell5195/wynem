@@ -13,20 +13,20 @@
   import { MAX_CHARACTERS, countCharacters } from "../../lib/embed.js"
   import { errorsWithin } from "../../lib/fields.js"
 
-  const props = defineProps({ fields: Array, values: Object, errors: { type: Object, default: () => ({}) }, hint: String })
+  const props = defineProps({ fields: Array, values: Object, errors: { type: Object, default: () => ({}) }, hint: String, count: Number })
   const emit = defineEmits(["change"])
 
   const colourInput = ref()
 
   const byId = computed(() => Object.fromEntries(props.fields.map(field => [field.id, field])))
-  const parts = computed(() => Object.fromEntries(byId.value.fields.fields.map(field => [field.id, field])))
-  const characters = computed(() => countCharacters(props.values))
+  const parts = computed(() => Object.fromEntries((byId.value.fields?.fields ?? []).map(field => [field.id, field])))
+  const characters = computed(() => props.count ?? countCharacters(props.values))
   const timestamp = computed(() => props.values.timestamp && new Date(props.values.timestamp).toLocaleString([], { dateStyle: "short", timeStyle: "short" }))
   const problems = computed(() => Object.entries(props.errors).filter(([path]) => !path.startsWith("buttons.")).map(([path, text]) => ({ path, text: `${describe(path)}: ${text}` })))
 
   const rows = computed(() => {
     const rows = []
-    for (const [index, field] of props.values.fields.entries()) {
+    for (const [index, field] of (props.values.fields ?? []).entries()) {
       if (!field.inline || !props.values.fields[index - 1]?.inline || rows.at(-1).length === 3) rows.push([])
       rows.at(-1).push({ field, index })
     }
@@ -74,8 +74,9 @@
         </div>
         <div class="embed-description">
           <EmbedText label="Description" :field="byId.description" :hint="hint" :invalid="!!errors.description" :model-value="values.description" @update:model-value="change('description', $event)" />
+          <slot name="description-end" />
         </div>
-        <div class="embed-fields">
+        <div v-if="byId.fields" class="embed-fields">
           <div v-for="(row, y) of rows" :key="y" class="embed-field-row">
             <div v-for="{ field, index } of row" :key="index" class="field">
               <div class="embed-field-name">
@@ -101,8 +102,8 @@
         <div class="embed-footer">
           <EmbedUrlSlot v-if="values.footer || values.footerImage" shape="footer" :field="byId.footerImage" :invalid="!!errors.footerImage" :model-value="values.footerImage" @update:model-value="change('footerImage', $event)" />
           <EmbedText plain label="Footer" :field="byId.footer" :hint="hint" :invalid="!!errors.footer" :model-value="values.footer" @update:model-value="change('footer', $event)" />
-          <span class="embed-footer-separator">•</span>
-          <EmbedPopover class="timestamp">
+          <span v-if="byId.timestamp" class="embed-footer-separator">•</span>
+          <EmbedPopover v-if="byId.timestamp" class="timestamp">
             <template #trigger="{ toggle, open }"><button type="button" class="timestamp-button" :class="{ open, set: !!timestamp, invalid: !!errors.timestamp }" :aria-expanded="open" @click="toggle">{{ timestamp || "Add timestamp" }}</button></template>
             <template #default="{ close }">
               <div class="panel-name">{{ byId.timestamp.label }}</div>
@@ -116,7 +117,7 @@
         </div>
         <EmbedUrlSlot class="embed-thumbnail" shape="thumbnail" label="Thumbnail" :field="byId.thumbnail" :invalid="!!errors.thumbnail" :model-value="values.thumbnail" @update:model-value="change('thumbnail', $event)" />
       </article>
-      <ButtonsInput class="buttons" :field="byId.buttons" :errors="errorsWithin(errors, 'buttons.')" :model-value="values.buttons" @update:model-value="change('buttons', $event)" />
+      <ButtonsInput v-if="byId.buttons" class="buttons" :field="byId.buttons" :errors="errorsWithin(errors, 'buttons.')" :model-value="values.buttons" @update:model-value="change('buttons', $event)" />
     </MessageFrame>
     <div class="status">
       <div class="problems">

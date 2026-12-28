@@ -10,7 +10,7 @@ const rules = [
   [/```(?:[\w+#-]*\n)?([^]+?)```\n?/g, ([, code]) => `<div class="codeblock">${escape(code.trim())}</div>`],
   [/(`+)(.+?)\1(?!`)/gs, ([, , code]) => `<code class="inline-code">${escape(code)}</code>`],
   [/\\([^\w\s])/g, ([, char]) => escape(char)],
-  [/^(#{1,3}|-#) +(.+)\n?/gm, ([, marker, text], format) => `<span class="${headings[marker]}">${format(text)}</span>`],
+  [/^(#{1,3}|-#) +(.+)\n?/gm, (match, format) => `<span class="${headings[match[1]]}${match.index ? " spaced" : ""}">${format(match[2])}</span>`],
   [/^> (.*)/gm, ([, text], format) => `<span class="listbar"></span>${format(text)}`],
   [/^( *)[-*] (?=\S)/gm, ([, indent]) => `${indent}• `],
   [/\[([^[\]\n]+)\]\(<?(https?:\/\/[^\s<>)]+)>?\)/g, ([, text, url], format) => link(url, format(text))],
