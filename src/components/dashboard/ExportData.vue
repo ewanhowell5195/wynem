@@ -2,7 +2,6 @@
   import { ref } from "vue"
   import { saveAs } from "file-saver"
   import Button from "../ui/Button.vue"
-  import Panel from "../ui/Panel.vue"
   import SettingRow from "../settings/SettingRow.vue"
   import { request } from "../../lib/account.js"
 
@@ -29,12 +28,10 @@
 </script>
 
 <template>
-  <Panel>
-    <SettingRow class="row" inline name="Export data" :description="`Download the data Wynem has stored about ${personal ? 'you' : 'this server'}`">
-      <Button icon="download" :disabled="exporting" @click="exportData">Export</Button>
-      <div v-if="message" class="message" role="status">{{ message }}</div>
-    </SettingRow>
-  </Panel>
+  <SettingRow class="row" inline name="Export data" :description="`Download the data Wynem has stored about ${personal ? 'you' : 'this server'}`">
+    <Button icon="download" :disabled="exporting" @click="exportData">Export</Button>
+    <div v-if="message" class="message" role="status">{{ message }}</div>
+  </SettingRow>
 </template>
 
 <style lang="stylus" scoped>

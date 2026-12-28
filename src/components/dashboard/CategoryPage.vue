@@ -3,9 +3,11 @@
   import ExportData from "./ExportData.vue"
   import PageHeading from "./PageHeading.vue"
   import PageLinks from "./PageLinks.vue"
+  import ResetData from "./ResetData.vue"
   import AppearancePreview from "../previews/AppearancePreview.vue"
   import BotText from "../settings/BotText.vue"
   import SettingList from "../settings/SettingList.vue"
+  import Panel from "../ui/Panel.vue"
   import { findOnlySystem, makeGroups } from "../../lib/groups.js"
 
   const props = defineProps({ target: Object, category: Object })
@@ -26,7 +28,10 @@
     <SettingList v-if="groups.length" :target="target.id" :groups="groups">
       <template v-if="preview" #preview="{ values }"><component :is="preview" :values="values" :current="category.preview" /></template>
     </SettingList>
-    <ExportData v-if="category.canExport" :target="target.id" />
+    <Panel v-if="category.canExport || category.canReset" class="data">
+      <ExportData v-if="category.canExport" :target="target.id" />
+      <ResetData v-if="category.canReset" :target="target" />
+    </Panel>
   </div>
 </template>
 
@@ -37,4 +42,7 @@
   .about
     margin-top: 4px
     color: var(--dc-text-muted)
+
+  .data > :deep(.row + .row)
+    border-top: 1px solid var(--color-grey-lighter)
 </style>
