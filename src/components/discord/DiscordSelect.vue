@@ -1,5 +1,5 @@
 <script setup>
-  import { ref, computed } from "vue"
+  import { ref, shallowRef, computed } from "vue"
   import Icon from "../Icon.js"
   import { onClickOutside } from "../../lib/outside.js"
 
@@ -7,7 +7,7 @@
 
   const container = ref()
   const open = ref(false)
-  const selected = ref()
+  const selected = shallowRef()
 
   const options = computed(() => (props.data.options ?? []).map(option => {
     if (typeof option === "string") return { label: option }
