@@ -6,18 +6,32 @@
   const props = defineProps({ entry: Object })
 
   const expanded = ref(!!props.entry.expanded)
+  const settled = ref(expanded.value)
+
+  function toggle() {
+    settled.value = false
+    expanded.value = !expanded.value
+  }
+
+  function onTransitionEnd(event) {
+    if (event.propertyName === "grid-template-rows") settled.value = expanded.value
+  }
 </script>
 
 <template>
-  <div class="cv2-collapsible-item" :class="{ expanded }">
-    <div class="cv2-collapsible-header" @click="expanded = !expanded">
+  <div class="cv2-collapsible-item" :class="{ expanded, settled }">
+    <div class="cv2-collapsible-header" @click="toggle">
       <div>
         <div class="cv2-collapsible-label">{{ entry.label }}</div>
         <div v-if="entry.description" class="cv2-collapsible-description">{{ entry.description }}</div>
       </div>
       <Icon name="chevron" />
     </div>
-    <div class="cv2-collapsible-content"><ComponentItems :items="entry.components" /></div>
+    <div class="cv2-collapsible-panel" @transitionend.self="onTransitionEnd">
+      <div class="cv2-collapsible-clip">
+        <div class="cv2-collapsible-content"><ComponentItems :items="entry.components" /></div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -63,16 +77,35 @@
     font-size: 12px
     line-height: 16px
 
+  .cv2-collapsible-panel
+    display: grid
+    grid-template-rows: 0fr
+    transition: grid-template-rows .2s ease-in-out
+
+  .cv2-collapsible-clip
+    min-width: 0
+    min-height: 0
+    overflow: hidden
+    visibility: hidden
+    transition: visibility 0s .2s
+
   .cv2-collapsible-content
-    display: none
+    display: flex
     flex-direction: column
     gap: 8px
     padding-top: 8px
 
   .cv2-collapsible-item.expanded
-    .cv2-collapsible-content
-      display: flex
+    .cv2-collapsible-panel
+      grid-template-rows: 1fr
+
+    .cv2-collapsible-clip
+      visibility: visible
+      transition-delay: 0s
 
     .cv2-collapsible-header svg
       transform: none
+
+  .cv2-collapsible-item.settled .cv2-collapsible-clip
+    overflow: visible
 </style>

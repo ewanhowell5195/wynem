@@ -1,5 +1,5 @@
 <script setup>
-  import { ref } from "vue"
+  import { ref, nextTick } from "vue"
   import Icon from "../Icon.js"
   import DiscordButton from "./DiscordButton.vue"
   import { onClickOutside } from "../../lib/outside.js"
@@ -7,15 +7,27 @@
   defineProps({ items: Array })
 
   const container = ref()
+  const menu = ref()
   const open = ref(false)
+  const above = ref(false)
+
+  async function toggle() {
+    open.value = !open.value
+    if (!open.value) return
+    above.value = false
+    await nextTick()
+    const button = container.value.getBoundingClientRect()
+    const height = menu.value.offsetHeight + 8
+    above.value = button.bottom + height > window.innerHeight && button.top - height > 0
+  }
 
   onClickOutside(container, () => open.value = false)
 </script>
 
 <template>
   <div class="overflow-container" ref="container">
-    <DiscordButton :data="{}" :class="{ active: open }" @click="open = !open"><Icon name="dots" /></DiscordButton>
-    <div v-show="open" class="overflow-menu" @click="open = false">
+    <DiscordButton :data="{}" @click="toggle"><Icon name="dots" /></DiscordButton>
+    <div v-show="open" ref="menu" class="overflow-menu" :class="{ above }" @click="open = false">
       <component v-for="item of items" :is="item.url ? 'a' : 'div'" :class="{ 'overflow-red': item.style === 'red' }" :href="item.url" :target="item.url && '_blank'">
         <img v-if="item.emoji" :src="`/assets/images/emojis/${item.emoji}.webp`">
         <div class="overflow-label">
@@ -37,9 +49,6 @@
       width: 32px
       padding: 0
 
-      &.active
-        background-color: var(--dc-secondary-hover)
-
       > svg
         width: 16px
         height: 16px
@@ -51,13 +60,20 @@
     top: calc(100% + 8px)
     left: 0
     z-index: 2
+    min-width: 144px
+    max-width: 320px
     padding: 8px
     box-sizing: border-box
-    background-color: var(--dc-popout)
+    background-color: var(--dc-menu)
     border: 1px solid var(--dc-border)
     border-radius: 8px
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24)
     user-select: none
+    animation: overflow-fade .08s ease-out
+
+    &.above
+      top: auto
+      bottom: calc(100% + 8px)
 
     > *
       display: flex
@@ -89,8 +105,20 @@
     .overflow-red
       color: var(--dc-required)
 
+      &:hover
+        background-color: rgba(210, 45, 57, .08)
+
   .overflow-label
     flex: 1
+    min-width: 0
+
+    > div
+      overflow: hidden
+      text-overflow: ellipsis
+
+  @keyframes overflow-fade
+    from
+      opacity: 0
 
   .overflow-description
     margin-top: 2px
