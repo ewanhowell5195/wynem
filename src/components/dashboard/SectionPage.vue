@@ -7,6 +7,7 @@
   import ListPage from "../lists/ListPage.vue"
   import ButtonRolesSender from "../tools/ButtonRolesSender.vue"
   import EmbedSender from "../tools/EmbedSender.vue"
+  import ModerationRecords from "../tools/ModerationRecords.vue"
   import RulesEmbedSender from "../tools/RulesEmbedSender.vue"
   import Button from "../ui/Button.vue"
   import { loadServers } from "../../lib/account.js"
@@ -14,7 +15,7 @@
 
   const props = defineProps({ target: Object, page: String })
 
-  const tools = { embed: EmbedSender, rulesEmbed: RulesEmbedSender, buttonRoles: ButtonRolesSender }
+  const tools = { embed: EmbedSender, rulesEmbed: RulesEmbedSender, buttonRoles: ButtonRolesSender, records: ModerationRecords }
 
   const router = useRouter()
   const { sections, load } = useSections(props.target.id)
