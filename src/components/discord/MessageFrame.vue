@@ -23,7 +23,7 @@
         <div class="name-row">
           <div class="name" :style="{ color: data.colour }">{{ data.username ?? "Wynem" }}</div>
           <div v-if="data.tag !== false" class="tag">
-            <Icon v-if="!data.tag" name="check" />
+            <Icon v-if="!data.tag" name="check-bold" />
             <div>{{ data.tag ?? "APP" }}</div>
           </div>
           <div class="msg-timestamp">{{ data.time ?? "12:34" }}</div>
@@ -47,8 +47,8 @@
       gap: 16px
 
   .embed-container :deep(code:not(.codeblock code))
-    padding: 1px 3px
-    margin: -2px 0
+    padding: 0 .2em
+    margin: -.2em 0
     font-family: var(--font-code)
     font-size: .85em
     border-radius: 4px
@@ -117,7 +117,7 @@
 
   .name-row
     display: flex
-    gap: 6px
+    gap: 4px
     align-items: center
     line-height: 22px
 
@@ -132,27 +132,27 @@
   .tag
     background-color: var(--dc-blurple)
     display: inline-flex
-    font-size: 10px
     fill: var(--color-text-white)
     align-items: center
-    gap: 1px
-    padding: 0 4px
+    padding: 0 4.4px
     border-radius: 4px
     height: 15px
     user-select: none
 
     > svg
-      width: 12px
-      height: 12px
-      margin-left: -2px
+      width: 16px
+      height: 16px
+      margin: -.32px 0 0 -3.2px
 
     > div
       color: var(--color-text-white)
-      font-size: 10px
+      font-size: 12.8px
+      line-height: 15px
       font-weight: 600
-      letter-spacing: .2px
+      text-transform: uppercase
 
   .msg-timestamp
+    margin-left: 4px
     font-size: 12px
     font-weight: 500
     color: var(--dc-text-faint)

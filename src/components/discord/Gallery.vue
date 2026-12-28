@@ -47,16 +47,19 @@
   .cv2-gallery-row
     display: grid
     gap: 4px
+    width: 600px
+    max-width: 100%
 
     img
       width: 100%
       height: 100%
       object-fit: cover
-      border-radius: 3px
+      border-radius: 2px
       cursor: pointer
       display: block
 
   .cv2-gallery-single
+    width: auto
     max-height: 350px
 
     img
@@ -67,18 +70,19 @@
 
   .cv2-spoiler
     position: relative
+    overflow: hidden
     background-color: var(--dc-spoiler)
-    border-radius: 3px
+    border-radius: 2px
     cursor: pointer
 
     img
-      visibility: hidden
+      filter: blur(44px)
 
     &.revealed
       background-color: transparent
 
       img
-        visibility: visible
+        filter: none
 
       .cv2-spoiler-pill
         display: none
@@ -95,5 +99,7 @@
     font-size: 15px
     font-weight: 600
     line-height: 15px
+    letter-spacing: .5px
+    text-transform: uppercase
     user-select: none
 </style>

@@ -55,11 +55,12 @@
     background-color: var(--dc-surface)
     margin-top: 2px
     border-radius: 4px
+    border: 1px solid var(--dc-border)
     border-left: 4px solid var(--color-blue)
     font-size: 14px
     line-height: 18px
     color: var(--dc-text)
-    max-width: 432px
+    max-width: 521px
     padding: 2px 16px 16px 12px
     box-sizing: border-box
     display: grid
@@ -100,6 +101,7 @@
     span, a
       color: var(--color-text-white)
       font-size: 14px
+      line-height: 22px
       font-weight: 600
 
   .embed-title
@@ -131,7 +133,7 @@
     gap: 8px
 
     > div
-      flex: 1
+      flex: 1 1 auto
       min-width: 0
 
   .embed-field-name
@@ -151,7 +153,7 @@
 
   .embed-thumbnail
     grid-column: 2
-    grid-row: 1 / 100
+    grid-row: 1 / 8
     margin-top: 8px
 
     img
@@ -162,8 +164,10 @@
       cursor: pointer
 
   .embed-footer
+    grid-column: 1 / -1
     margin-top: 8px
     font-size: 12px
+    line-height: 16px
     font-weight: 500
     display: flex
     align-items: center

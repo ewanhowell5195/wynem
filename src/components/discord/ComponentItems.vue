@@ -4,6 +4,7 @@
   import DiscordButton from "./DiscordButton.vue"
   import DiscordSelect from "./DiscordSelect.vue"
   import Collapsible from "./Collapsible.vue"
+  import ComponentSection from "./ComponentSection.vue"
   import Gallery from "./Gallery.vue"
 
   defineProps({ items: Array })
@@ -16,13 +17,7 @@
       <ComponentItems :items="item.components" />
     </div>
     <div v-else-if="item.type === 'separator'" class="cv2-separator" :class="{ large: item.large, invisible: item.line === false }"></div>
-    <div v-else-if="item.type === 'section'" class="cv2-section">
-      <div class="cv2-section-text" :class="{ centered: item.button }">
-        <Markdown v-for="text of [item.text].flat()" class="cv2-text" :text="text" />
-      </div>
-      <div v-if="item.button"><DiscordButton :data="item.button" /></div>
-      <img v-else-if="item.thumbnail" class="cv2-section-thumbnail" :src="item.thumbnail" data-popupable>
-    </div>
+    <ComponentSection v-else-if="item.type === 'section'" :item="item" />
     <div v-else-if="item.type === 'row'" class="cv2-buttons">
       <DiscordButton v-for="button of item.buttons" :data="button" />
     </div>
@@ -47,53 +42,34 @@
     display: flex
     flex-direction: column
     gap: 8px
+    width: 600px
+    max-width: 100%
+    box-sizing: border-box
     padding: 16px
     border-radius: 8px
     border: 1px solid var(--dc-border)
     background-color: var(--dc-surface)
     position: relative
     font-size: 14px
-    line-height: 19px
+    line-height: 19.25px
 
     &.cv2-accent::before
       content: ""
       position: absolute
-      left: 0
-      top: 0
-      bottom: 0
-      width: 4px
-      border-radius: 8px 0 0 8px
-      background-color: var(--cv2-accent, var(--color-blue))
+      inset: 0
+      border-radius: 7px
+      background: linear-gradient(var(--cv2-accent, var(--color-blue)), var(--cv2-accent, var(--color-blue))) left / 4px 100% no-repeat
+      pointer-events: none
 
-    :deep(.small)
-      font-size: 12px
-      line-height: 16.5px
+    --cv2-small-size: 12px
+    --cv2-small-line: 16.5px
+
+    :deep(.inline-code)
+      line-height: 18px
 
   .cv2-text
     white-space: pre-wrap
     overflow-wrap: anywhere
-
-  .cv2-section
-    display: flex
-    justify-content: space-between
-    gap: 12px
-
-  .cv2-section-text
-    display: flex
-    flex-direction: column
-    gap: 4px
-    min-width: 0
-
-    &.centered
-      justify-content: center
-
-  .cv2-section-thumbnail
-    width: 85px
-    height: 85px
-    border-radius: 8px
-    object-fit: cover
-    flex-shrink: 0
-    cursor: pointer
 
   .cv2-separator
     border-top: 1px solid var(--dc-border-strong)
@@ -102,7 +78,7 @@
       margin: 8px 0
 
     &.invisible
-      border-top-color: transparent
+      border-top: none
 
   .cv2-buttons
     display: flex

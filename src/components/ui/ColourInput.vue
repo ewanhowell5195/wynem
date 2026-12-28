@@ -13,16 +13,17 @@
 </script>
 
 <template>
-  <ColourPicker v-model="colour" :default="$props.default?.slice(1)" class="colour" :class="{ invalid }" />
+  <ColourPicker v-model="colour" :default="$props.default?.slice(1)" icon="drop" class="colour" :class="{ invalid }" />
 </template>
 
 <style lang="stylus" scoped>
   .colour
-    max-width: none
+    width: 100%
     margin: 0
 
     :deep(.colour-field)
       height: 44px
+      padding: 8px 12px
       border: 2px solid var(--color-grey-lighter)
       background-color: var(--color-grey)
       font-size: 1rem
@@ -33,6 +34,16 @@
 
       &.active
         border-color: var(--color-blue)
+
+    :deep(.colour-field > svg)
+      width: 18px
+      height: 18px
+
+    :deep(.colour-swatch:not(.empty))
+      box-shadow: inset 0 0 0 1px var(--dc-text-muted)
+
+    :deep(.colour-clear)
+      margin-right: 0
 
     &.invalid :deep(.colour-field)
       border-color: var(--dc-required)

@@ -97,7 +97,7 @@
 
   :deep(.heading1)
     font-size: 24px
-    font-weight: 700
+    font-weight: 600
     line-height: 33px
     margin: 16px 0 8px
     display: block
@@ -108,7 +108,7 @@
 
   :deep(.heading2)
     font-size: 20px
-    font-weight: 700
+    font-weight: 600
     line-height: 27.5px
     margin: 16px 0 8px
     display: block
@@ -119,7 +119,7 @@
 
   :deep(.heading3)
     font-size: 16px
-    font-weight: 700
+    font-weight: 600
     line-height: 22px
     margin: 16px 0 8px
     display: block

@@ -10,9 +10,9 @@
 <template>
   <label class="modal-option">
     <div v-if="radio" class="modal-radio" :class="{ checked: option.checked }"></div>
-    <div v-else class="modal-checkbox" :class="{ checked: option.checked }"><Icon name="check" /></div>
+    <div v-else class="modal-checkbox" :class="{ checked: option.checked }"><Icon name="check-bold" /></div>
     <div>
-      <div>{{ option.label }}</div>
+      <div :class="{ 'modal-radio-label': radio }">{{ option.label }}</div>
       <div v-if="option.description">{{ option.description }}</div>
     </div>
   </label>
@@ -35,6 +35,9 @@
         font-size: 16px
         line-height: 20px
         color: var(--color-text-white)
+
+        &.modal-radio-label
+          color: var(--dc-text)
 
       > div:nth-child(2)
         font-size: 14px
@@ -81,7 +84,7 @@
 
     &.checked
       background-color: var(--dc-blurple)
-      border-color: var(--dc-blurple)
+      border-color: var(--dc-border)
 
       &::after
         content: ""

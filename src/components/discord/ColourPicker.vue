@@ -3,7 +3,7 @@
   import Icon from "../Icon.js"
   import { onClickOutside } from "../../lib/outside.js"
 
-  const props = defineProps({ default: { type: String, default: null } })
+  const props = defineProps({ default: { type: String, default: null }, icon: { type: String, default: "chevron" } })
 
   const container = ref()
   const input = ref()
@@ -79,10 +79,10 @@
 <template>
   <div class="embed-select-container" ref="container">
     <div class="embed-select colour-field" :class="{ active: open }" @click="toggle">
-      <div class="colour-swatch" :style="{ background: colour && `#${colour}` }"></div>
+      <div class="colour-swatch" :class="{ empty: !colour }" :style="{ background: colour && `#${colour}` }"></div>
       <div class="colour-text" :class="{ placeholder: !colour }">{{ colour ? `#${colour}` : "Choose a colour" }}</div>
       <div v-if="colour && colour !== props.default" class="colour-clear" @click.stop="reset"><Icon name="close" /></div>
-      <Icon name="drop" />
+      <Icon :name="icon" />
     </div>
     <div v-show="open" class="colour-popout">
       <div class="colour-area" :style="{ backgroundColor: `hsl(${hue}, 100%, 50%)` }" @pointerdown="drag($event, moveArea)" @pointermove="drag($event, moveArea)">
@@ -104,10 +104,13 @@
 
   .colour-field
     display: flex
-    padding: 8px 12px
+    padding: 0 10px 0 12px
 
     > svg
+      width: 20px
+      height: 20px
       flex-shrink: 0
+      fill: var(--color-text-white)
 
     &.active > svg
       transform: rotate(180deg)
@@ -116,13 +119,17 @@
     width: 20px
     height: 20px
     flex-shrink: 0
-    box-sizing: border-box
-    border: 1px solid var(--dc-text-muted)
     border-radius: 4px
-    background: linear-gradient(to bottom right, transparent 50%, var(--dc-text-muted) 50%)
+    box-shadow: inset 0 0 0 1px var(--dc-border)
+
+    &.empty
+      background: linear-gradient(135deg, transparent calc(50% - 1px), var(--dc-text-muted) calc(50% - 1px), var(--dc-text-muted) calc(50% + 1px), transparent calc(50% + 1px))
+      box-shadow: inset 0 0 0 1.5px var(--dc-text-muted)
 
   .colour-text
     flex: 1
+    font-weight: 400
+    line-height: 20px
 
     &.placeholder
       color: var(--dc-text-soft)
@@ -130,6 +137,7 @@
   .colour-clear
     width: 16px
     height: 16px
+    margin-right: 2px
     flex-shrink: 0
     border-radius: 50%
     background-color: var(--dc-text-soft)

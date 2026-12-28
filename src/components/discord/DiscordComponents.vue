@@ -27,13 +27,18 @@
     display: flex
     flex-direction: column
     gap: 8px
+    width: fit-content
     max-width: @css { min(600px, 100%) }
     margin-top: 2px
     font-size: 16px
     line-height: 22px
     color: var(--dc-text)
-    align-self: stretch
-    width: 100%
+    --cv2-small-size: 14px
+    --cv2-small-line: 19.25px
+
+    :deep(.small)
+      font-size: var(--cv2-small-size)
+      line-height: var(--cv2-small-line)
 
     :deep(.embed-select-container)
       margin-top: 0

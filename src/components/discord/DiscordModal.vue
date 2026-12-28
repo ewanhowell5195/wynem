@@ -31,6 +31,10 @@
     if (row.radio) for (const other of row.options) other.checked = other === option
     else option.checked = !option.checked
   }
+
+  function clear(row) {
+    for (const option of row.options) option.checked = false
+  }
 </script>
 
 <template>
@@ -38,14 +42,18 @@
     <div class="modal-top">
       <img src="/assets/images/logo/logo.webp">
       <div>{{ data.title }}</div>
-      <div class="modal-close"><Icon name="close" /></div>
+      <div class="modal-close"><Icon name="close-large" /></div>
     </div>
     <div class="modal">
+      <div class="modal-warning">
+        <Icon name="warning" />
+        <div>This form will be submitted to <b>Wynem</b>. Do not share passwords or other sensitive information.</div>
+      </div>
       <template v-for="row of rows">
         <Markdown v-if="row.type === 'text'" class="modal-text" :text="row.text" />
         <ModalOption v-else-if="row.type === 'checkbox'" :option="row.option" @click="toggle(row, row.option)" />
         <div v-else class="modal-row">
-          <div class="modal-row-title">{{ row.label }} <span v-if="row.required">*</span></div>
+          <div class="modal-row-title">{{ row.label }}<span v-if="row.required">*</span></div>
           <div v-if="row.description" class="modal-row-description">{{ row.description }}</div>
           <DiscordSelect v-if="row.type === 'select'" :data="row.select" />
           <ColourPicker v-else-if="row.type === 'colour'" />
@@ -54,9 +62,12 @@
             <div>Drop files here or <span>browse</span></div>
             <div>Upload {{ row.count > 1 ? `up to ${row.count} files` : "a file" }} under 500 MB.</div>
           </div>
-          <div v-else-if="row.type === 'options'" class="modal-option-group">
-            <ModalOption v-for="option of row.options" :option="option" :radio="row.radio" @click="toggle(row, option)" />
-          </div>
+          <template v-else-if="row.type === 'options'">
+            <div class="modal-option-group">
+              <ModalOption v-for="option of row.options" :option="option" :radio="row.radio" @click="toggle(row, option)" />
+            </div>
+            <div v-if="row.radio && !row.required && row.options.some(option => option.checked)" class="modal-clear" @click="clear(row)">Clear selection</div>
+          </template>
           <div v-else class="modal-row-input-container">
             <textarea v-if="row.long" class="modal-row-input long" :placeholder="row.placeholder" rows="3" :maxlength="row.maxLength ?? 128"></textarea>
             <input v-else class="modal-row-input" :placeholder="row.placeholder" :maxlength="row.maxLength ?? 128">
@@ -77,6 +88,7 @@
     border: 1px solid var(--dc-border)
     background-color: var(--dc-surface)
     max-width: 480px
+    box-sizing: border-box
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24)
     margin-bottom: 24px
     padding: 8px 0 16px
@@ -87,7 +99,7 @@
     padding: 16px 24px 8px
     display: flex
     position: relative
-    gap: 8px
+    gap: 12px
     align-items: center
 
     > img
@@ -95,18 +107,19 @@
       height: 24px
       border-radius: 50%
 
-    > div
+    > div:first-of-type
       font-size: 24px
       font-weight: 600
+      line-height: 32px
       color: var(--color-text-white)
-      margin-right: 44px
+      margin-right: 32px
 
   .modal-close
     position: absolute
     width: 40px
     height: 40px
-    top: 12px
-    right: 16px
+    top: -1px
+    right: 7px
     border-radius: 8px
     display: flex
     align-items: center
@@ -129,9 +142,31 @@
     flex-direction: column
     gap: 24px
 
+  .modal-warning
+    display: flex
+    gap: 8px
+    margin-bottom: -8px
+    padding: 12px
+    border: 1px solid rgba(249, 162, 0, .32)
+    border-radius: 8px
+    background-color: var(--dc-warn-bg)
+    font-size: 14px
+    line-height: 18px
+
+    svg
+      width: 16px
+      height: 16px
+      margin-top: 1px
+      flex-shrink: 0
+      fill: var(--dc-warn)
+
+    b
+      font-weight: 600
+
   .modal-row-title
     font-size: 16px
     font-weight: 500
+    line-height: 20px
     letter-spacing: .32px
     color: var(--color-text-white)
     margin-bottom: 8px
@@ -146,7 +181,7 @@
     margin-bottom: 8px
 
   .modal-row :deep(.embed-select-container)
-    max-width: none
+    width: 100%
 
   .modal-text
     font-size: 16px
@@ -191,6 +226,28 @@
     display: flex
     flex-direction: column
     gap: 16px
+
+  .modal-clear
+    display: flex
+    align-items: center
+    width: fit-content
+    height: 32px
+    margin: 4px 0 0 auto
+    padding: 0 11px
+    box-sizing: border-box
+    border: 1px solid var(--dc-border-subtle)
+    border-radius: 8px
+    background-color: var(--dc-secondary)
+    color: var(--color-text-white)
+    font-size: 14px
+    font-weight: 500
+    line-height: 18px
+    cursor: pointer
+    user-select: none
+    transition: background-color .17s
+
+    &:hover
+      background-color: var(--dc-secondary-hover)
 
   .modal-row-input-container
     position: relative
@@ -239,7 +296,7 @@
         background-color: var(--color-grey-light)
 
   .modal-bottom
-    padding: 16px 24px 0
+    padding: 24px 24px 8px
     display: flex
     gap: 8px
 

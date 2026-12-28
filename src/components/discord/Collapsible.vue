@@ -15,23 +15,29 @@
         <div class="cv2-collapsible-label">{{ entry.label }}</div>
         <div v-if="entry.description" class="cv2-collapsible-description">{{ entry.description }}</div>
       </div>
-      <Icon name="drop" />
+      <Icon name="chevron" />
     </div>
     <div class="cv2-collapsible-content"><ComponentItems :items="entry.components" /></div>
   </div>
 </template>
 
 <style lang="stylus" scoped>
-  .cv2-collapsible-item + .cv2-collapsible-item
-    border-top: 1px solid var(--dc-border-strong)
-    margin-top: 8px
-    padding-top: 8px
+  .cv2-collapsible-item
+    padding: 8px 0
+    border-bottom: 1px solid var(--dc-border)
+
+    &:first-child
+      padding-top: 0
+
+    &:last-child
+      padding-bottom: 0
+      border-bottom: none
 
   .cv2-collapsible-header
     display: flex
     align-items: center
     justify-content: space-between
-    gap: 12px
+    gap: 8px
     cursor: pointer
     user-select: none
 
@@ -39,23 +45,23 @@
       min-width: 0
 
     svg
-      width: 22px
-      height: 22px
+      width: 18px
+      height: 18px
       flex-shrink: 0
-      fill: var(--dc-text)
+      fill: var(--color-text-white)
       transform: rotate(-90deg)
-      transition: transform .15s
+      transition: transform .2s ease-out
 
   .cv2-collapsible-label
-    font-weight: 600
+    font-size: 14px
+    font-weight: 500
+    line-height: 18px
+    color: var(--dc-text)
 
   .cv2-collapsible-description
     color: var(--dc-text-muted)
     font-size: 12px
     line-height: 16px
-    white-space: nowrap
-    overflow: hidden
-    text-overflow: ellipsis
 
   .cv2-collapsible-content
     display: none

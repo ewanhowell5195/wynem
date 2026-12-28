@@ -43,8 +43,8 @@
       background-color: var(--dc-secondary-hover)
 
     > img
-      width: 19px
-      height: 19px
+      width: 19.25px
+      height: 19.25px
 
     > svg
       width: 16px

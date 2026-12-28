@@ -18,10 +18,11 @@
     <div v-show="open" class="overflow-menu" @click="open = false">
       <component v-for="item of items" :is="item.url ? 'a' : 'div'" :class="{ 'overflow-red': item.style === 'red' }" :href="item.url" :target="item.url && '_blank'">
         <img v-if="item.emoji" :src="`/assets/images/emojis/${item.emoji}.webp`">
-        <div>
+        <div class="overflow-label">
           <div>{{ item.label }}</div>
           <div v-if="item.description" class="overflow-description">{{ item.description }}</div>
         </div>
+        <Icon v-if="item.url" name="arrow_up_right" />
       </component>
     </div>
   </div>
@@ -33,13 +34,15 @@
 
     > .embed-button
       min-width: 0
+      width: 32px
+      padding: 0
 
       &.active
         background-color: var(--dc-secondary-hover)
 
       > svg
-        width: 20px
-        height: 20px
+        width: 16px
+        height: 16px
         margin: 0
         fill: var(--color-text-white)
 
@@ -48,7 +51,6 @@
     top: calc(100% + 8px)
     left: 0
     z-index: 2
-    min-width: 180px
     padding: 8px
     box-sizing: border-box
     background-color: var(--dc-popout)
@@ -60,13 +62,12 @@
     > *
       display: flex
       align-items: center
-      gap: 8px
       padding: 8px
-      border-radius: 4px
+      border-radius: 2px
       font-size: 14px
       font-weight: 500
       line-height: 18px
-      color: var(--dc-text)
+      color: var(--color-text-white)
       text-decoration: none
       white-space: nowrap
       cursor: pointer
@@ -75,14 +76,26 @@
         background-color: var(--dc-secondary)
 
     img
-      width: 18px
-      height: 18px
+      width: 20px
+      height: 20px
+      margin-right: 8px
+
+    svg
+      width: 20px
+      height: 20px
+      margin-left: 8px
+      fill: var(--dc-text-soft)
 
     .overflow-red
       color: var(--dc-required)
 
+  .overflow-label
+    flex: 1
+
   .overflow-description
+    margin-top: 2px
     font-size: 12px
+    font-weight: 400
     line-height: 16px
-    color: var(--dc-text-soft)
+    color: var(--dc-text-muted)
 </style>
