@@ -48,6 +48,10 @@
       min-width: 0
       width: 32px
       padding: 0
+      transition: background-color .05s ease-in
+
+      &:hover
+        transition: background-color .15s ease-out
 
       > svg
         width: 16px
@@ -83,13 +87,18 @@
       font-size: 14px
       font-weight: 500
       line-height: 18px
-      color: var(--color-text-white)
+      color: var(--dc-text-soft)
       text-decoration: none
       white-space: nowrap
       cursor: pointer
 
       &:hover
+        border-radius: 4px
         background-color: var(--dc-secondary)
+        color: var(--color-text-white)
+
+        .overflow-description
+          color: var(--dc-text-soft)
 
     img
       width: 20px
@@ -100,17 +109,22 @@
       width: 20px
       height: 20px
       margin-left: 8px
-      fill: var(--dc-text-soft)
+      fill: currentColor
 
     .overflow-red
       color: var(--dc-required)
 
       &:hover
         background-color: rgba(210, 45, 57, .08)
+        color: var(--dc-required)
+
+      .overflow-label
+        color: inherit
 
   .overflow-label
     flex: 1
     min-width: 0
+    color: var(--color-text-white)
 
     > div
       overflow: hidden

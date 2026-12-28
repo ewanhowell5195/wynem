@@ -42,6 +42,9 @@
     &:hover
       background-color: var(--dc-secondary-hover)
 
+    &:active
+      background-color: var(--dc-secondary-active)
+
     > img
       width: 19.25px
       height: 19.25px
@@ -63,6 +66,9 @@
     &:hover
       background-color: var(--dc-blurple-hover)
 
+    &:active
+      background-color: var(--dc-blurple-active)
+
   .embed-button-green
     background-color: var(--dc-green)
     border-color: var(--dc-border-light)
@@ -70,10 +76,16 @@
     &:hover
       background-color: var(--dc-green-hover)
 
+    &:active
+      background-color: var(--dc-green-active)
+
   .embed-button-red
     background-color: var(--dc-red)
     border-color: var(--dc-border-light)
 
     &:hover
       background-color: var(--dc-red-hover)
+
+    &:active
+      background-color: var(--dc-red-active)
 </style>
