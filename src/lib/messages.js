@@ -31,8 +31,8 @@ const rules = [
 ]
 
 export function parseMessage(text, placeholders = []) {
-  const names = placeholders.map(placeholder => placeholder.name)
-  const all = [[/{{\s*(\w+)\s*}}/g, ([source, name]) => names.includes(name) ? `<span class="ping">${name}</span>` : source]].concat(rules)
+  const mentions = new Map(placeholders.map(placeholder => [placeholder.name, placeholder.mention ?? ""]))
+  const all = [[/{{\s*(\w+)\s*}}/g, ([source, name]) => mentions.has(name) ? `<span class="ping">${mentions.get(name)}${name}</span>` : source]].concat(rules)
 
   function format(text) {
     let html = ""
