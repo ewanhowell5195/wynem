@@ -3420,9 +3420,9 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Moderate Members"
+                    "Manage Guild"
                   ],
-                  "slashCommand": "moderation/blockedemojis/view"
+                  "slashCommand": "serverconfig/blockedemojis/view"
                 },
                 "blockemoji": {
                   "aliases": [
@@ -3451,12 +3451,12 @@
                   ],
                   "permissions": [
                     "Guild Only",
-                    "Moderate Members"
+                    "Manage Guild"
                   ],
                   "botPermissions": [
                     "Manage Messages"
                   ],
-                  "slashCommand": "moderation/blockedemojis/block"
+                  "slashCommand": "serverconfig/blockedemojis/block"
                 },
                 "unblockemoji": {
                   "aliases": [
@@ -3467,9 +3467,9 @@
                   "description": "Unblock an emoji so that it can be used in reactions again.",
                   "permissions": [
                     "Guild Only",
-                    "Moderate Members"
+                    "Manage Guild"
                   ],
-                  "slashCommand": "moderation/blockedemojis/unblock"
+                  "slashCommand": "serverconfig/blockedemojis/unblock"
                 }
               }
             },
@@ -10350,72 +10350,6 @@
           }
         },
         "moderation": {
-          "categories": {
-            "blockedemojis": {
-              "commands": {
-                "block": {
-                  "description": [
-                    "Block an emoji from being used in reactions.",
-                    "When someone reacts with a blocked emoji, the reaction is removed and the action is taken against the member. Provide an already blocked emoji to change its action.",
-                    "A preset can be provided instead of an emoji to block all of the preset's emojis at once.",
-                    "If a member uses another blocked emoji within 5 minutes of one being removed, the log action escalates to a timeout.",
-                    "Members with moderation permissions are exempt from the punishments.",
-                    "Custom emojis are not supported, as endless alternatives exist. If you do not want custom emojis, disable the `Use External Emojis` permission for the server or for specific roles."
-                  ],
-                  "arguments": [
-                    {
-                      "name": "emoji",
-                      "description": "The emoji or preset to block",
-                      "required": true
-                    },
-                    {
-                      "name": "action",
-                      "description": "The action taken when the emoji is used"
-                    },
-                    {
-                      "name": "timeout-length",
-                      "description": "How long the timeout action times the member out for"
-                    }
-                  ],
-                  "permissions": [
-                    "Guild Only",
-                    "Moderate Members"
-                  ],
-                  "botPermissions": [
-                    "Manage Messages"
-                  ],
-                  "prefixCommand": "moderation/blockedemojis/blockemoji"
-                },
-                "unblock": {
-                  "description": "Unblock an emoji so that it can be used in reactions again.",
-                  "arguments": [
-                    {
-                      "name": "emoji",
-                      "description": "The emoji to unblock",
-                      "required": true
-                    }
-                  ],
-                  "permissions": [
-                    "Guild Only",
-                    "Moderate Members"
-                  ],
-                  "prefixCommand": "moderation/blockedemojis/unblockemoji"
-                },
-                "view": {
-                  "description": [
-                    "View the blocked emojis for the server, and the action taken when someone reacts with one.",
-                    "Blocked reactions are removed and logged with the `moderation-blocked-reaction` log type, and the member can additionally be timed out or kicked.",
-                    "Members with moderation permissions are exempt from the punishments."
-                  ],
-                  "permissions": [
-                    "Guild Only",
-                    "Moderate Members"
-                  ],
-                  "prefixCommand": "moderation/blockedemojis/blockedemojis"
-                }
-              }
-            }
-          },
           "commands": {
             "addnote": {
               "description": [
@@ -10892,6 +10826,70 @@
                     "Manage Guild"
                   ],
                   "prefixCommand": "voice/setautotts"
+                }
+              }
+            },
+            "blockedemojis": {
+              "commands": {
+                "block": {
+                  "description": [
+                    "Block an emoji from being used in reactions.",
+                    "When someone reacts with a blocked emoji, the reaction is removed and the action is taken against the member. Provide an already blocked emoji to change its action.",
+                    "A preset can be provided instead of an emoji to block all of the preset's emojis at once.",
+                    "If a member uses another blocked emoji within 5 minutes of one being removed, the log action escalates to a timeout.",
+                    "Members with moderation permissions are exempt from the punishments.",
+                    "Custom emojis are not supported, as endless alternatives exist. If you do not want custom emojis, disable the `Use External Emojis` permission for the server or for specific roles."
+                  ],
+                  "arguments": [
+                    {
+                      "name": "emoji",
+                      "description": "The emoji or preset to block",
+                      "required": true
+                    },
+                    {
+                      "name": "action",
+                      "description": "The action taken when the emoji is used"
+                    },
+                    {
+                      "name": "timeout-length",
+                      "description": "How long the timeout action times the member out for"
+                    }
+                  ],
+                  "permissions": [
+                    "Guild Only",
+                    "Manage Guild"
+                  ],
+                  "botPermissions": [
+                    "Manage Messages"
+                  ],
+                  "prefixCommand": "moderation/blockedemojis/blockemoji"
+                },
+                "unblock": {
+                  "description": "Unblock an emoji so that it can be used in reactions again.",
+                  "arguments": [
+                    {
+                      "name": "emoji",
+                      "description": "The emoji to unblock",
+                      "required": true
+                    }
+                  ],
+                  "permissions": [
+                    "Guild Only",
+                    "Manage Guild"
+                  ],
+                  "prefixCommand": "moderation/blockedemojis/unblockemoji"
+                },
+                "view": {
+                  "description": [
+                    "View the blocked emojis for the server, and the action taken when someone reacts with one.",
+                    "Blocked reactions are removed and logged with the `moderation-blocked-reaction` log type, and the member can additionally be timed out or kicked.",
+                    "Members with moderation permissions are exempt from the punishments."
+                  ],
+                  "permissions": [
+                    "Guild Only",
+                    "Manage Guild"
+                  ],
+                  "prefixCommand": "moderation/blockedemojis/blockedemojis"
                 }
               }
             },

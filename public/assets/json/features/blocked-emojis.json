@@ -70,8 +70,8 @@
         {
           "name": "Blocking Emojis",
           "content": [
-            "To block an emoji, use the <command:blockemoji [emoji] [action] [timeoutLength]|moderation blockedemojis block emoji:[emoji] action:[action] timeout-length:[timeoutLength]> command. The action defaults to `log`, and the timeout length defaults to `20m`.",
-            "For example: <command:blockemoji 🤡 timeout 1h|moderation blockedemojis block emoji:🤡 action:timeout timeout-length:1h>",
+            "To block an emoji, use the <command:blockemoji [emoji] [action] [timeoutLength]|serverconfig blockedemojis block emoji:[emoji] action:[action] timeout-length:[timeoutLength]> command. The action defaults to `log`, and the timeout length defaults to `20m`.",
+            "For example: <command:blockemoji 🤡 timeout 1h|serverconfig blockedemojis block emoji:🤡 action:timeout timeout-length:1h>",
             {
               "type": "embed",
               "data": {
@@ -84,7 +84,7 @@
               }
             },
             "Providing an already blocked emoji changes its action instead.",
-            "You can also provide a preset instead of an emoji, blocking a whole group of commonly abused emojis at once. The available presets are listed in the help of the <command:blockemoji|moderation blockedemojis block> command.",
+            "You can also provide a preset instead of an emoji, blocking a whole group of commonly abused emojis at once. The available presets are listed in the help of the <command:blockemoji|serverconfig blockedemojis block> command.",
             {
               "type": "embed",
               "data": {
@@ -102,7 +102,7 @@
         {
           "name": "Viewing Blocked Emojis",
           "content": [
-            "To view the blocked emojis for the server, use the <command:blockedemojis|moderation blockedemojis view> command. The emojis are grouped by their action.",
+            "To view the blocked emojis for the server, use the <command:blockedemojis|serverconfig blockedemojis view> command. The emojis are grouped by their action.",
             {
               "type": "embed",
               "data": {
@@ -120,8 +120,8 @@
         {
           "name": "Unblocking Emojis",
           "content": [
-            "To unblock an emoji, use the <command:unblockemoji [emoji]|moderation blockedemojis unblock emoji:[emoji]> command.",
-            "For example: <command:unblockemoji 🤡|moderation blockedemojis unblock emoji:🤡>",
+            "To unblock an emoji, use the <command:unblockemoji [emoji]|serverconfig blockedemojis unblock emoji:[emoji]> command.",
+            "For example: <command:unblockemoji 🤡|serverconfig blockedemojis unblock emoji:🤡>",
             {
               "type": "embed",
               "data": {
