@@ -10,10 +10,8 @@
   import Button from "../ui/Button.vue"
   import ColourInput from "../ui/ColourInput.vue"
   import DateInput from "../ui/DateInput.vue"
+  import { MAX_CHARACTERS, countCharacters } from "../../lib/embed.js"
   import { errorsWithin } from "../../lib/fields.js"
-
-  // must match EMBED_CHARACTERS in the bot's functions/messages/embedFields.js
-  const MAX_CHARACTERS = 6000
 
   const props = defineProps({ fields: Array, values: Object, errors: { type: Object, default: () => ({}) }, hint: String })
   const emit = defineEmits(["change"])
@@ -22,7 +20,7 @@
 
   const byId = computed(() => Object.fromEntries(props.fields.map(field => [field.id, field])))
   const parts = computed(() => Object.fromEntries(byId.value.fields.fields.map(field => [field.id, field])))
-  const characters = computed(() => [props.values.title, props.values.description, props.values.author, props.values.footer].concat(props.values.fields.flatMap(({ name, value }) => [name, value])).reduce((total, text) => total + text.length, 0))
+  const characters = computed(() => countCharacters(props.values))
   const timestamp = computed(() => props.values.timestamp && new Date(props.values.timestamp).toLocaleString([], { dateStyle: "short", timeStyle: "short" }))
   const problems = computed(() => Object.entries(props.errors).filter(([path]) => !path.startsWith("buttons.")).map(([path, text]) => ({ path, text: `${describe(path)}: ${text}` })))
 
@@ -66,13 +64,13 @@
           <ColourInput ref="colourInput" :model-value="values.colour" @update:model-value="change('colour', $event)" />
         </EmbedPopover>
         <div class="embed-author">
-          <EmbedUrlSlot shape="author" :field="byId.authorImage" :invalid="!!errors.authorImage" :model-value="values.authorImage" @update:model-value="change('authorImage', $event)" />
+          <EmbedUrlSlot v-if="values.author || values.authorImage" shape="author" :field="byId.authorImage" :invalid="!!errors.authorImage" :model-value="values.authorImage" @update:model-value="change('authorImage', $event)" />
           <EmbedText plain label="Author" :field="byId.author" :hint="hint" :invalid="!!errors.author" :model-value="values.author" @update:model-value="change('author', $event)" />
-          <EmbedUrlSlot shape="link" :field="byId.authorUrl" :invalid="!!errors.authorUrl" :model-value="values.authorUrl" @update:model-value="change('authorUrl', $event)" />
+          <EmbedUrlSlot v-if="values.author || values.authorUrl" shape="link" :field="byId.authorUrl" :invalid="!!errors.authorUrl" :model-value="values.authorUrl" @update:model-value="change('authorUrl', $event)" />
         </div>
         <div class="embed-title" :class="{ linked: values.url }">
           <EmbedText label="Title" :field="byId.title" :hint="hint" :invalid="!!errors.title" :model-value="values.title" @update:model-value="change('title', $event)" />
-          <EmbedUrlSlot shape="link" :field="byId.url" :invalid="!!errors.url" :model-value="values.url" @update:model-value="change('url', $event)" />
+          <EmbedUrlSlot v-if="values.title || values.url" shape="link" :field="byId.url" :invalid="!!errors.url" :model-value="values.url" @update:model-value="change('url', $event)" />
         </div>
         <div class="embed-description">
           <EmbedText label="Description" :field="byId.description" :hint="hint" :invalid="!!errors.description" :model-value="values.description" @update:model-value="change('description', $event)" />
@@ -81,16 +79,19 @@
           <div v-for="(row, y) of rows" :key="y" class="embed-field-row">
             <div v-for="{ field, index } of row" :key="index" class="field">
               <div class="embed-field-name">
-                <EmbedText label="Field name" :field="parts.name" :hint="hint" :invalid="!!errors[`fields.${index}.name`]" :model-value="field.name" @update:model-value="setField(index, 'name', $event)" />
+                <EmbedText label="Field name" placeholder="Name" :field="parts.name" :hint="hint" :invalid="!!errors[`fields.${index}.name`]" :model-value="field.name" @update:model-value="setField(index, 'name', $event)" />
+                <EmbedPopover class="field-menu">
+                  <template #trigger="{ toggle, open }"><button type="button" class="field-menu-button" :class="{ open }" title="Field options" aria-label="Field options" aria-haspopup="menu" :aria-expanded="open" @click="toggle"><Icon name="dots" /></button></template>
+                  <template #default="{ close }">
+                    <button type="button" class="menu-item" role="menuitemcheckbox" :aria-checked="!!field.inline" :title="parts.inline.description" @click="setField(index, 'inline', !field.inline)">Inline<Icon v-if="field.inline" name="check" /></button>
+                    <button type="button" class="menu-item" role="menuitem" :disabled="!index" @click="close(), moveField(index, -1)">Move earlier</button>
+                    <button type="button" class="menu-item" role="menuitem" :disabled="index === values.fields.length - 1" @click="close(), moveField(index, 1)">Move later</button>
+                    <button type="button" class="menu-item danger" role="menuitem" @click="close(), removeField(index)">Remove</button>
+                  </template>
+                </EmbedPopover>
               </div>
               <div class="embed-field-value">
-                <EmbedText label="Field value" :field="parts.value" :hint="hint" :invalid="!!errors[`fields.${index}.value`]" :model-value="field.value" @update:model-value="setField(index, 'value', $event)" />
-              </div>
-              <div class="field-tools">
-                <button type="button" :class="{ active: field.inline }" :aria-pressed="!!field.inline" :title="parts.inline.description" @click="setField(index, 'inline', !field.inline)">Inline</button>
-                <button type="button" title="Move field earlier" :disabled="!index" @click="moveField(index, -1)"><Icon name="arrow_left" /></button>
-                <button type="button" title="Move field later" :disabled="index === values.fields.length - 1" @click="moveField(index, 1)"><Icon name="arrow_right" /></button>
-                <button type="button" title="Remove field" @click="removeField(index)"><Icon name="close" /></button>
+                <EmbedText label="Field value" placeholder="Value" :field="parts.value" :hint="hint" :invalid="!!errors[`fields.${index}.value`]" :model-value="field.value" @update:model-value="setField(index, 'value', $event)" />
               </div>
             </div>
           </div>
@@ -98,7 +99,7 @@
         </div>
         <EmbedUrlSlot class="embed-image" shape="image" label="Add image" :field="byId.image" :invalid="!!errors.image" :model-value="values.image" @update:model-value="change('image', $event)" />
         <div class="embed-footer">
-          <EmbedUrlSlot shape="footer" :field="byId.footerImage" :invalid="!!errors.footerImage" :model-value="values.footerImage" @update:model-value="change('footerImage', $event)" />
+          <EmbedUrlSlot v-if="values.footer || values.footerImage" shape="footer" :field="byId.footerImage" :invalid="!!errors.footerImage" :model-value="values.footerImage" @update:model-value="change('footerImage', $event)" />
           <EmbedText plain label="Footer" :field="byId.footer" :hint="hint" :invalid="!!errors.footer" :model-value="values.footer" @update:model-value="change('footer', $event)" />
           <span class="embed-footer-separator">•</span>
           <EmbedPopover class="timestamp">
@@ -128,6 +129,7 @@
 
 <style lang="stylus" scoped>
   @import "../../styles/embed.styl"
+  @import "../../styles/dashed.styl"
 
   .embed-builder
     display: flex
@@ -181,73 +183,83 @@
     &.linked
       color: var(--dc-link)
 
-  .field
-    position: relative
-    flex: 1 1 0
+  .embed-field-row
+    flex-wrap: wrap
 
-  .field-tools
-    position: absolute
-    right: -4px
-    bottom: calc(100% + 2px)
-    z-index: 2
-    display: none
-    align-items: center
-    gap: 2px
-    padding: 2px
-    border: 1px solid var(--color-grey-lighter)
-    border-radius: 6px
-    background-color: var(--color-grey)
-    box-shadow: 0 4px 8px var(--color-shadow)
+  .embed-field-row > .field
+    flex: 1 1 96px
+    min-width: 96px
 
-    &::after
-      content: ""
-      position: absolute
-      top: 100%
-      left: 0
+  .embed-field-name
+    display: flex
+    align-items: flex-start
+    gap: 8px
+
+  .field-menu
+    flex-shrink: 0
+    margin-left: auto
+
+    :deep(.panel)
+      left: auto
       right: 0
-      height: 6px
+      gap: 2px
+      width: max-content
+      min-width: 160px
+      padding: 6px
 
-    button
-      display: flex
-      align-items: center
-      justify-content: center
-      min-width: 22px
-      height: 22px
-      padding: 0 6px
-      border: none
-      border-radius: 4px
-      background: none
+  .field-menu-button
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 22px
+    height: 22px
+    padding: 0
+    border: none
+    border-radius: 4px
+    background: none
+    color: var(--dc-text-faint)
+    cursor: pointer
+    user-select: none
+    transition: color .1s, background-color .1s
+
+    &:hover, &.open
+      background-color: var(--dc-secondary-hover)
       color: var(--dc-text-soft)
-      font: inherit
-      font-size: 12px
-      font-weight: 600
-      line-height: 1
-      white-space: nowrap
-      cursor: pointer
-      user-select: none
-
-      &:hover:not(:disabled)
-        background-color: var(--color-grey-lighter)
-        color: var(--color-text-white)
-
-      &:disabled
-        opacity: .35
-        cursor: default
-
-      &.active
-        background-color: var(--dc-blurple)
-        color: var(--color-text-white)
 
     svg
-      width: 14px
-      height: 14px
+      width: 16px
+      height: 16px
       fill: currentColor
 
-  .field:hover .field-tools, .field:focus-within .field-tools
+  .menu-item
     display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 16px
+    padding: 6px 8px
+    border: none
+    border-radius: 4px
+    background: none
+    color: var(--color-text-white)
+    font: inherit
+    text-align: left
+    cursor: pointer
+    user-select: none
 
-  .embed-fields:has(.field:hover) .field:not(:hover) .field-tools
-    display: none
+    &:hover:not(:disabled)
+      background-color: var(--color-grey-lighter)
+
+    &:disabled
+      opacity: .35
+      cursor: default
+
+    &.danger
+      color: var(--dc-required)
+
+    svg
+      width: 16px
+      height: 16px
+      fill: currentColor
 
   .add-field
     align-self: flex-start
@@ -256,17 +268,16 @@
     gap: 6px
     height: 28px
     padding: 0 10px
-    border: 1px dashed var(--dc-border-checkbox)
+    dashed-outline()
     border-radius: 4px
     background: none
     color: var(--dc-text-faint)
     font: inherit
     cursor: pointer
     user-select: none
-    transition: border-color .1s, color .1s
+    transition: color .1s
 
     &:hover
-      border-color: var(--dc-text-soft)
       color: var(--dc-text-soft)
 
     svg
@@ -285,29 +296,28 @@
 
   .timestamp-button
     padding: 0 6px
-    border: 1px dashed var(--dc-border-checkbox)
+    dashed-outline()
     border-radius: 4px
     background: none
     color: var(--dc-text-faint)
     font: inherit
     cursor: pointer
     user-select: none
-    transition: border-color .1s, color .1s
+    transition: color .1s
 
     &:hover, &.open
-      border-color: var(--dc-text-soft)
       color: var(--dc-text-soft)
 
     &.set
-      border-style: solid
-      border-color: transparent
       color: inherit
 
+      &::before
+        display: none
+
       &:hover, &.open
-        border-color: var(--dc-blurple)
+        box-shadow: inset 0 0 0 1px var(--dc-blurple)
 
     &.invalid
-      border-color: var(--dc-required)
       color: var(--dc-required)
 
   .panel-name
@@ -339,12 +349,12 @@
         background-color: var(--dc-secondary-hover)
 
     :deep(.row .add), > :deep(.add)
-      border: 1px dashed var(--dc-border-checkbox)
+      dashed-outline()
+      border-radius: 4px
       background: none
       color: var(--dc-text-faint)
 
       &:hover
-        border-color: var(--dc-text-soft)
         background: none
         color: var(--dc-text-soft)
 

@@ -16,9 +16,9 @@
     upwards.value = false
     shift.value = 0
     await nextTick()
-    const { right, bottom, height } = panel.value.getBoundingClientRect()
+    const { left, right, bottom, height } = panel.value.getBoundingClientRect()
     upwards.value = bottom > innerHeight - 8 && container.value.getBoundingClientRect().top - height - 8 > 0
-    shift.value = Math.min(0, document.documentElement.clientWidth - 12 - right)
+    shift.value = left < 12 ? 12 - left : Math.min(0, document.documentElement.clientWidth - 12 - right)
     panel.value.querySelector("input")?.focus({ preventScroll: true })
     emit("open")
   }

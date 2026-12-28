@@ -4,7 +4,7 @@
   import PlaceholderMenu from "../ui/PlaceholderMenu.vue"
   import { insertText } from "../../lib/insert.js"
 
-  const props = defineProps({ field: Object, label: String, plain: Boolean, invalid: Boolean, hint: String })
+  const props = defineProps({ field: Object, label: String, placeholder: String, plain: Boolean, invalid: Boolean, hint: String })
 
   const text = defineModel({ type: String })
   const container = ref()
@@ -49,8 +49,9 @@
 </script>
 
 <template>
-  <div class="embed-text" :class="{ editing, invalid, filled: !!text }" ref="container" @focusout="onFocusOut">
-    <textarea v-if="editing || !text" ref="area" rows="1" :value="text" :placeholder="label" :maxlength="field.maxLength" :aria-label="label" @focus="editing = true" @input="onInput" @keydown.enter="onEnter"></textarea>
+  <div class="embed-text" :class="{ editing, invalid, filled: !!text, empty: !text && !editing }" ref="container" @focusout="onFocusOut">
+    <textarea v-if="editing" ref="area" rows="1" :value="text" :placeholder="placeholder ?? label" :maxlength="field.maxLength" :aria-label="label" @input="onInput" @keydown.enter="onEnter"></textarea>
+    <div v-else-if="!text" class="blank" tabindex="0" role="textbox" :aria-label="label" @focus="edit">{{ placeholder ?? label }}</div>
     <div v-else class="shown" tabindex="0" role="textbox" :aria-label="label" @focus="edit">
       <template v-if="plain">{{ text }}</template>
       <Markdown v-else untrusted :text="text" :placeholders="field.placeholders" />
@@ -63,6 +64,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../../styles/dashed.styl"
+
   .embed-text
     position: relative
     flex: 1
@@ -85,6 +88,27 @@
     &.filled:not(.editing)
       flex: 0 1 auto
 
+    &.empty
+      flex: 0 1 auto
+      box-sizing: border-box
+      width: fit-content
+      min-width: 40px
+      max-width: 100%
+      margin: 1px 0
+      padding: 1px 7px
+      color: var(--dc-text-faint)
+      font-weight: 400
+      cursor: pointer
+      user-select: none
+      transition: color .1s
+
+      &:hover
+        color: var(--dc-text-soft)
+
+    &.empty:not(.invalid)
+      dashed-outline()
+      box-shadow: none
+
   textarea
     display: block
     width: 100%
@@ -101,6 +125,12 @@
     &::placeholder
       color: var(--dc-text-faint)
       font-weight: 400
+
+  .embed-text .blank
+    overflow: hidden
+    outline: none
+    white-space: nowrap
+    text-overflow: ellipsis
 
   .shown
     outline: none

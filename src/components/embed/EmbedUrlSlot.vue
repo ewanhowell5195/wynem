@@ -39,6 +39,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../../styles/dashed.styl"
+
   .url-slot
     flex-shrink: 0
 
@@ -49,7 +51,7 @@
     gap: 8px
     box-sizing: border-box
     padding: 0
-    border: 1px dashed var(--dc-border-checkbox)
+    dashed-outline()
     background: none
     color: var(--dc-text-faint)
     font: inherit
@@ -58,25 +60,22 @@
     line-height: 18px
     cursor: pointer
     user-select: none
-    transition: border-color .1s, color .1s, background-color .1s
+    transition: color .1s, background-color .1s
 
     &:hover, &.open
-      border-color: var(--dc-text-soft)
       color: var(--dc-text-soft)
 
     &.open
-      border-style: solid
-      border-color: var(--dc-blurple)
+      box-shadow: inset 0 0 0 1px var(--dc-blurple)
 
     &.invalid
-      border-color: var(--dc-required)
       color: var(--dc-required)
 
-    &.filled
-      border: none
+    &.filled:hover, &.filled.open
+      box-shadow: 0 0 0 2px var(--dc-blurple)
 
-      &:hover, &.open
-        box-shadow: 0 0 0 2px var(--dc-blurple)
+    &.open::before, &.filled::before
+      display: none
 
     svg
       width: 16px
@@ -93,6 +92,9 @@
   .author .slot, .footer .slot
     overflow: hidden
     border-radius: 50%
+
+    &::before
+      mask-image: dash-round
 
   .author .slot
     width: 24px
@@ -150,8 +152,11 @@
   .link .slot
     width: 22px
     height: 22px
-    border: none
     border-radius: 4px
+    box-shadow: none
+
+    &::before
+      display: none
 
     &:hover, &.open
       background-color: var(--dc-secondary-hover)
