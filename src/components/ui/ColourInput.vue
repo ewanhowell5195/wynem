@@ -1,19 +1,22 @@
 <script setup>
-  import { computed } from "vue"
+  import { ref, computed } from "vue"
   import ColourPicker from "../discord/ColourPicker.vue"
 
   defineProps({ default: String, invalid: Boolean })
 
   const value = defineModel({ type: String })
+  const picker = ref()
 
   const colour = computed({
     get: () => value.value ? value.value.slice(1) : null,
     set: hex => value.value = hex ? `#${hex}` : ""
   })
+
+  defineExpose({ open: () => picker.value.toggle() })
 </script>
 
 <template>
-  <ColourPicker v-model="colour" :default="$props.default?.slice(1)" icon="drop" class="colour" :class="{ invalid }" />
+  <ColourPicker v-model="colour" ref="picker" :default="$props.default?.slice(1)" icon="drop" class="colour" :class="{ invalid }" />
 </template>
 
 <style lang="stylus" scoped>

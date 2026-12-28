@@ -1,15 +1,17 @@
 <script setup>
-  import { ref, onMounted, onBeforeUnmount } from "vue"
+  import { ref, nextTick, onMounted, onBeforeUnmount } from "vue"
 
-  defineProps({ items: Array })
+  defineProps({ items: Array, hint: { type: String, default: "Placeholders change each time the command runs" } })
   const emit = defineEmits(["insert"])
 
   const container = ref()
+  const popout = ref()
   const open = ref(false)
   const upwards = ref(false)
   const height = ref(0)
+  const shift = ref(0)
 
-  function toggle() {
+  async function toggle() {
     const margin = 110
     const { top, bottom } = container.value.getBoundingClientRect()
     const above = top - margin
@@ -17,6 +19,10 @@
     upwards.value = below < 280 && above > below
     height.value = Math.max(140, Math.min(280, upwards.value ? above : below))
     open.value = !open.value
+    shift.value = 0
+    if (!open.value) return
+    await nextTick()
+    shift.value = Math.max(0, 12 - popout.value.getBoundingClientRect().left)
   }
 
   function insert(item) {
@@ -42,8 +48,8 @@
 <template>
   <div class="placeholders" ref="container" @keydown="onKey">
     <button type="button" class="open" :class="{ active: open }" title="Insert a placeholder" aria-label="Insert a placeholder" :aria-expanded="open" @click="toggle">{ }</button>
-    <div v-if="open" class="popout" :class="{ upwards }" :style="{ maxHeight: `${height}px` }">
-      <div class="hint">Placeholders change each time the command runs</div>
+    <div v-if="open" class="popout" :class="{ upwards }" :style="{ maxHeight: `${height}px`, translate: `${shift}px` }" ref="popout">
+      <div class="hint">{{ hint }}</div>
       <button v-for="item of items" :key="item.name" type="button" class="item" @click="insert(item)">
         <span class="name">{{ item.name }}</span>
         <span class="description">{{ item.description }}</span>

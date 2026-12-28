@@ -80,6 +80,8 @@
   }, { immediate: true })
 
   onClickOutside(container, () => open.value = false)
+
+  defineExpose({ toggle })
 </script>
 
 <template>

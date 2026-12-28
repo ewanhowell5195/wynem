@@ -6,8 +6,8 @@
   import TypePicker from "./TypePicker.vue"
   import Icon from "../Icon.js"
   import PageHeading from "../dashboard/PageHeading.vue"
+  import EmbedBuilder from "../embed/EmbedBuilder.vue"
   import ButtonsPreview from "../previews/ButtonsPreview.vue"
-  import EmbedPreview from "../previews/EmbedPreview.vue"
   import MessagePreview from "../previews/MessagePreview.vue"
   import SaveBar from "../settings/SaveBar.vue"
   import Button from "../ui/Button.vue"
@@ -21,7 +21,8 @@
 
   const props = defineProps({ target: Object, page: String, action: String, name: String, command: String })
 
-  const previews = { message: MessagePreview, embed: EmbedPreview, buttons: ButtonsPreview }
+  const previews = { message: MessagePreview, buttons: ButtonsPreview }
+  const builders = { embed: EmbedBuilder }
 
   const route = useRoute()
   const router = useRouter()
@@ -50,6 +51,7 @@
   const problems = computed(() => findProblems(details.value, state.value.values, entry.value?.name))
   const valueErrors = computed(() => Object.assign({}, problems.value, errorsWithin(errors.value, "values.")))
   const preview = computed(() => previews[type.value?.preview])
+  const builder = computed(() => builders[type.value?.preview])
   const listed = computed(() => props.action !== "import" && details.value?.entries.find(entry => entry.name === props.name))
   const shown = computed(() => entry.value ?? source.value ?? listed.value)
   const shownType = computed(() => type.value ?? details.value?.types.find(type => type.id === shown.value?.type))
@@ -195,7 +197,10 @@
         <form id="entry-form" ref="form" :inert="editing && !can('edit')" @submit.prevent="save">
           <Section class="details" title="Details"><FieldList :fields="details.fields" :values="state.values" :errors="valueErrors" @change="(id, value) => change('values', id, value)" /></Section>
           <div class="contents">
-            <Section v-for="group of groupFields(type.fields)" :key="group.name" :title="group.name ?? type.name"><FieldList :fields="group.fields" :values="state.content" :errors="errorsWithin(errors, 'content.')" :hide-label="group.name ?? (group.fields.length === 1 ? type.name : null)" @change="(id, value) => change('content', id, value)" /></Section>
+            <Section v-if="builder" :title="type.name"><component :is="builder" class="builder" :fields="type.fields" :values="state.content" :errors="errorsWithin(errors, 'content.')" @change="(id, value) => change('content', id, value)" /></Section>
+            <template v-else>
+              <Section v-for="group of groupFields(type.fields)" :key="group.name" :title="group.name ?? type.name"><FieldList :fields="group.fields" :values="state.content" :errors="errorsWithin(errors, 'content.')" :hide-label="group.name ?? (group.fields.length === 1 ? type.name : null)" @change="(id, value) => change('content', id, value)" /></Section>
+            </template>
           </div>
         </form>
         <Section v-if="preview" class="preview" title="Preview"><component :is="preview" :values="state.content" :fields="type.fields" /></Section>
@@ -245,7 +250,7 @@
   form
     display: contents
 
-  .columns :deep(.fields), .preview > :deep(:not(h2))
+  .columns :deep(.fields), .preview > :deep(:not(h2)), .builder
     padding: 20px
 
   @container dashboard (min-width: 860px)
