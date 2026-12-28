@@ -6,8 +6,10 @@
   const props = defineProps({ default: { type: String, default: null }, icon: { type: String, default: "chevron" } })
 
   const container = ref()
+  const popout = ref()
   const input = ref()
   const open = ref(false)
+  const above = ref(false)
   const hue = ref(0)
   const saturation = ref(0)
   const value = ref(0)
@@ -61,7 +63,11 @@
   async function toggle() {
     open.value = !open.value
     if (!open.value) return
+    above.value = false
     await nextTick()
+    const field = container.value.getBoundingClientRect()
+    const height = popout.value.offsetHeight + 8
+    above.value = field.bottom + height > window.innerHeight && field.top - height > 0
     input.value.focus({ preventScroll: true })
   }
 
@@ -84,7 +90,7 @@
       <div v-if="colour && colour !== props.default" class="colour-clear" @click.stop="reset"><Icon name="close" /></div>
       <Icon :name="icon" />
     </div>
-    <div v-show="open" class="colour-popout">
+    <div v-show="open" class="colour-popout" :class="{ above }" ref="popout">
       <div class="colour-area" :style="{ backgroundColor: `hsl(${hue}, 100%, 50%)` }" @pointerdown="drag($event, moveArea)" @pointermove="drag($event, moveArea)">
         <div :style="{ left: `${saturation * 100}%`, top: `${100 - value * 100}%` }"></div>
       </div>
@@ -111,9 +117,14 @@
       height: 20px
       flex-shrink: 0
       fill: var(--color-text-white)
+      transition: transform .2s ease-out
 
-    &.active > svg
-      transform: rotate(180deg)
+    &.active
+      outline: 2px solid var(--dc-blurple)
+      outline-offset: -2px
+
+      > svg
+        transform: rotate(180deg)
 
   .colour-swatch
     width: 20px
@@ -141,6 +152,10 @@
     flex-shrink: 0
     border-radius: 50%
     background-color: var(--dc-text-soft)
+    transition: background-color .2s ease-out
+
+    &:hover
+      background-color: var(--color-text-white)
 
     .embed-select & svg
       display: block
@@ -152,7 +167,7 @@
 
   .colour-popout
     position: absolute
-    bottom: calc(100% + 8px)
+    top: calc(100% + 8px)
     left: 0
     z-index: 2
     width: 254px
@@ -162,7 +177,11 @@
     background-color: var(--dc-popout)
     border: 1px solid var(--dc-border)
     border-radius: 4px
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24)
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 12px 24px rgba(0, 0, 0, 0.24)
+
+    &.above
+      top: auto
+      bottom: calc(100% + 8px)
 
     > label
       display: flex
@@ -170,7 +189,7 @@
       gap: 4px
       height: 40px
       margin-top: 24px
-      padding: 0 12px
+      padding: 0 12px 0 8px
       box-sizing: border-box
       border: 1px solid var(--dc-border-strong)
       border-radius: 8px
@@ -179,6 +198,8 @@
 
       &:focus-within
         border-color: var(--dc-blurple)
+        outline: 2px solid var(--dc-blurple)
+        outline-offset: -2px
 
     input
       flex: 1
@@ -192,37 +213,38 @@
 
   .colour-area, .colour-hue
     position: relative
-    cursor: pointer
+    cursor: crosshair
     user-select: none
     touch-action: none
 
   .colour-area
     height: 150px
     overflow: hidden
-    border-radius: 2px
+    border-radius: 3px
     background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #FFF, transparent)
 
     > div
       position: absolute
-      width: 8px
-      height: 8px
-      box-sizing: border-box
-      border: 1px solid #FFF
+      width: 4px
+      height: 4px
       border-radius: 50%
-      transform: translate(-50%, -50%)
+      box-shadow: 0 0 0 1.5px #FFF, inset 0 0 1px 1px rgba(0, 0, 0, 0.3), 0 0 1px 2px rgba(0, 0, 0, 0.4)
+      transform: translate(-2px, -2px)
 
   .colour-hue
     height: 8px
     margin-top: 8px
-    background: linear-gradient(to right, #F00, #FF0, #0F0, #0FF, #00F, #F0F, #F00)
+    border-radius: 3px
+    background: linear-gradient(to right, #F00 0%, #FF0 17%, #0F0 33%, #0FF 50%, #00F 67%, #F0F 83%, #F00 100%)
 
     > div
       position: absolute
-      top: -4px
+      top: -3px
       width: 8px
       height: 16px
       border-radius: 3px
       background-color: #FFF
       box-shadow: 0 0 2px rgba(0, 0, 0, 0.6)
-      transform: translateX(-50%)
+      transform: translateX(-2px)
+      cursor: ew-resize
 </style>

@@ -34,6 +34,7 @@
 
       &.active
         border-color: var(--color-blue)
+        outline: none
 
     :deep(.colour-field > svg)
       width: 18px
@@ -47,10 +48,6 @@
 
     &.invalid :deep(.colour-field)
       border-color: var(--dc-required)
-
-    :deep(.colour-popout)
-      top: calc(100% + 8px)
-      bottom: auto
 
     :deep(.placeholder)
       color: var(--dc-text-faint)

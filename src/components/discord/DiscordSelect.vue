@@ -17,6 +17,8 @@
 
   const isEntity = option => !!(option.user || option.role || option.channel)
 
+  const searchable = computed(() => options.value.some(isEntity))
+
   const text = computed(() => {
     const option = selected.value
     if (!option) return props.data.placeholder
@@ -33,7 +35,7 @@
 
 <template>
   <div class="embed-select-container" ref="container">
-    <div class="embed-select" :class="{ active: open }" @click="open = !open">
+    <div class="embed-select" :class="{ active: open, searchable }" @click="open = !open">
       <div :class="{ placeholder: !selected }">{{ text }}</div>
       <Icon name="drop" />
     </div>
@@ -56,7 +58,7 @@
             <div>{{ option.label }}</div>
             <div v-if="option.description">{{ option.description }}</div>
           </div>
-          <Icon name="check" />
+          <Icon name="select-check" />
         </template>
       </div>
     </div>
@@ -65,6 +67,15 @@
 
 <style lang="stylus" scoped>
   @import "../../styles/select.styl"
+
+  .embed-select.active
+    > svg
+      transform: rotate(180deg)
+
+    &.searchable
+      border-color: var(--dc-blurple)
+      outline: 2px solid var(--dc-blurple)
+      outline-offset: -2px
 
   .embed-select-options
     position: absolute
@@ -96,18 +107,16 @@
 
       > svg
         display: none
-        fill: var(--color-text-white)
+        color: var(--dc-blurple)
         position: absolute
         right: 8px
         top: 50%
         transform: translateY(-50%)
-        background-color: var(--dc-blurple)
-        border-radius: 50%
-        width: 18px
-        height: 18px
+        width: 20px
+        height: 20px
 
       &.active
-        background-color: var(--dc-secondary)
+        background-color: var(--dc-secondary-active)
 
         > svg
           display: initial
@@ -173,6 +182,8 @@
     > div:first-child
       font-size: 14px
       font-weight: 600
+      line-height: 18px
+      margin-bottom: 4px
       color: var(--color-text-white)
       white-space: nowrap
       text-overflow: ellipsis
@@ -182,5 +193,4 @@
       font-size: 14px
       line-height: 18px
       color: var(--dc-text-soft)
-      margin-top: 2px
 </style>

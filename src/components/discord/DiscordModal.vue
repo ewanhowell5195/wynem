@@ -131,9 +131,18 @@
       width: 20px
       height: 20px
       fill: var(--dc-text-soft)
+      transition: fill .05s ease-in
 
     &:hover
-      background-color: var(--dc-secondary)
+      background-color: var(--dc-secondary-hover)
+      transition: background-color .15s ease-out
+
+      svg
+        fill: var(--color-text-white)
+        transition: fill .15s ease-out
+
+    &:active
+      background-color: var(--dc-secondary-active)
 
   .modal
     padding: 0 24px
@@ -244,10 +253,14 @@
     line-height: 18px
     cursor: pointer
     user-select: none
-    transition: background-color .17s
+    transition: background-color .05s ease-in
 
     &:hover
       background-color: var(--dc-secondary-hover)
+      transition: background-color .15s ease-out
+
+    &:active
+      background-color: var(--dc-secondary-active)
 
   .modal-row-input-container
     position: relative
@@ -270,6 +283,8 @@
 
     &:focus
       border-color: var(--dc-blurple)
+      outline: 2px solid var(--dc-blurple)
+      outline-offset: -2px
 
     &.long
       resize: none
@@ -314,6 +329,9 @@
       user-select: none
       transition: background-color .05s ease-in
 
+      &:hover
+        transition: background-color .15s ease-out
+
   .modal-cancel
     background-color: var(--dc-secondary)
     border: 1px solid var(--dc-border-subtle)
@@ -321,10 +339,16 @@
     &:hover
       background-color: var(--dc-secondary-hover)
 
+    &:active
+      background-color: var(--dc-secondary-active)
+
   .modal-submit
     background-color: var(--dc-blurple)
     border: 1px solid var(--dc-border-light)
 
     &:hover
       background-color: var(--dc-blurple-hover)
+
+    &:active
+      background-color: var(--dc-blurple-active)
 </style>

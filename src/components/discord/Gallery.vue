@@ -77,6 +77,14 @@
 
     img
       filter: blur(44px)
+      transition: filter .1s
+
+    &:hover
+      background-color: var(--dc-spoiler-hover)
+
+      .cv2-spoiler-pill
+        background-color: rgba(0, 0, 0, 0.88)
+        color: #FFF
 
     &.revealed
       background-color: transparent
