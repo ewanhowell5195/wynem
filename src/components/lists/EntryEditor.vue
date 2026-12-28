@@ -8,6 +8,7 @@
   import PageHeading from "../dashboard/PageHeading.vue"
   import EmbedBuilder from "../embed/EmbedBuilder.vue"
   import ButtonsPreview from "../previews/ButtonsPreview.vue"
+  import EmbedPreview from "../previews/EmbedPreview.vue"
   import MessagePreview from "../previews/MessagePreview.vue"
   import SaveBar from "../settings/SaveBar.vue"
   import Button from "../ui/Button.vue"
@@ -21,7 +22,7 @@
 
   const props = defineProps({ target: Object, page: String, action: String, name: String, command: String })
 
-  const previews = { message: MessagePreview, buttons: ButtonsPreview }
+  const previews = { message: MessagePreview, embed: EmbedPreview, buttons: ButtonsPreview }
   const builders = { embed: EmbedBuilder }
 
   const route = useRoute()
