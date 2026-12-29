@@ -82,9 +82,6 @@
     <a class="page-button" href="https://discord.wynem.com/" target="_blank"><span>Discord Server</span></a>
     <div class="line"></div>
     <a class="page-button" href="https://ewanhowell.com/" target="_blank"><span>Developer's Website</span></a>
-    <div class="line"></div>
-    <Link class="page-button" :class="{ selected: site.selected === '/cem' }" to="/cem"><span>Custom Entity Models</span></Link>
-    <Link class="page-button" :class="{ selected: site.selected === '/cemanimation' }" to="/cemanimation"><span>CEM Animation Doc</span></Link>
     <div class="spacer"></div>
     <div class="line"></div>
     <div class="sidebar-link-icons">

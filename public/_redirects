@@ -1,0 +1,9 @@
+/cem https://ewanhowell.com/cem/ 301
+/cem/ https://ewanhowell.com/cem/ 301
+/cemanimation https://ewanhowell.com/cem/animation/ 301
+/cemanimation/ https://ewanhowell.com/cem/animation/ 301
+/assets/json/cem_template_models.json https://ewanhowell.com/assets/json/cem_template_models.json 301
+/assets/json/cem_animation_doc.json https://ewanhowell.com/assets/json/cem_animation_doc.json 301
+/assets/images/minecraft/renders/* https://ewanhowell.com/assets/images/minecraft/renders/:splat 301
+/assets/images/minecraft/entities/* https://ewanhowell.com/assets/images/minecraft/entities/:splat 301
+/assets/images/minecraft/cem_animation_doc/* https://ewanhowell.com/assets/images/minecraft/cem_animation_doc/:splat 301

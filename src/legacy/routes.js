@@ -33,22 +33,6 @@ export default [
     }
   },
   {
-    path: "/cem",
-    page: "cem",
-    meta: {
-      title: "Custom Entity Models - Wynem",
-      description: "View the Custom Entity Models for OptiFine"
-    }
-  },
-  {
-    path: "/cemanimation",
-    page: "cemanimation",
-    meta: {
-      title: "CEM Animation Documentation - Wynem",
-      description: "View the CEM Animation documentation for OptiFine"
-    }
-  },
-  {
     path: "/features",
     page: "features",
     meta: {

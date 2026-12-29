@@ -1,9 +1,19 @@
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
 
+// keep in sync with public/_redirects
+const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https://ewanhowell.com/cem/animation/"]].map(([path, url]) => ({
+  path,
+  component: { render: () => null },
+  beforeEnter(to) {
+    location.replace(url + to.fullPath.slice(to.path.length))
+    return false
+  }
+}))
+
 export const router = createRouter({
   history: createWebHistory(),
-  routes: legacy.routes.concat({ path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
+  routes: legacy.routes.concat(moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
   scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : to.path === from.path ? false : { top: 0 }
 })
 
