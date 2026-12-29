@@ -1,7 +1,7 @@
 import path from "node:path"
 import fs from "node:fs"
-import routes from "../src/routes.js"
-import { toTitleCase } from "../src/lib/titles.js"
+import routes from "../src/legacy/routes.js"
+import { toTitleCase } from "../src/legacy/lib/titles.js"
 
 const template = fs.readFileSync("dist/index.html", "utf-8")
 
