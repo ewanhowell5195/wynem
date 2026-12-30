@@ -1,6 +1,5 @@
 import { ref } from "vue"
-
-const API = `${import.meta.env.DEV ? "http://localhost:8125" : "https://api.wynem.com"}/account`
+import { API } from "./api.js"
 
 export const account = ref()
 export const user = ref(readUser())
@@ -22,7 +21,7 @@ function setAccount(value) {
 }
 
 export async function request(path = "", options) {
-  const r = await fetch(API + path, Object.assign({ credentials: "include" }, options))
+  const r = await fetch(`${API}/account${path}`, Object.assign({ credentials: "include" }, options))
   if (!r.ok) throw Object.assign(new Error(`/account${path} answered ${r.status}`), { status: r.status })
   return r
 }
@@ -83,5 +82,5 @@ export async function signOut() {
 }
 
 export function signInUrl(path) {
-  return `${API}/login?return=${encodeURIComponent(path)}`
+  return `${API}/account/login?return=${encodeURIComponent(path)}`
 }
