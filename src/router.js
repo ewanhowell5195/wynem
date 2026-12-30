@@ -39,6 +39,16 @@ const pages = [
     path: "/colours",
     component: () => import("./pages/colours.vue"),
     meta: { title: "Colours - Wynem", frame: true, flush: true }
+  },
+  {
+    path: "/privacy",
+    component: () => import("./pages/privacy.vue"),
+    meta: { title: "Privacy Policy - Wynem", frame: true, flush: true }
+  },
+  {
+    path: "/terms",
+    component: () => import("./pages/terms.vue"),
+    meta: { title: "Terms of Service - Wynem", frame: true, flush: true }
   }
 ]
 
@@ -57,6 +67,12 @@ const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https
   }
 }))
 
+function scrollTarget(to, from) {
+  const element = to.hash && document.getElementById(to.hash.slice(1))
+  if (element) return { el: element, top: parseFloat(getComputedStyle(element).scrollMarginTop) }
+  return to.path === from.path && to.hash === from.hash ? false : { top: 0 }
+}
+
 let silent = 0
 
 export const view = ref(0)
@@ -64,7 +80,7 @@ export const view = ref(0)
 export const router = createRouter({
   history: createWebHistory(),
   routes: pages.concat(kit, legacy.routes, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
-  scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : silent || to.path === from.path ? false : { top: 0 }
+  scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : !silent && scrollTarget(to, from)
 })
 
 function parentRoute(route) {
@@ -98,7 +114,7 @@ router.beforeEach(async to => {
 })
 
 router.afterEach((to, from, failure) => {
-  if (failure || silent) return
+  if (failure || silent || (to.path === from.path && to.hash !== from.hash)) return
   view.value++
   if (to.meta.frame && !to.path.startsWith("/kit")) nextTick(analytics)
 })

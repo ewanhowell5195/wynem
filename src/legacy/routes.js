@@ -1,21 +1,5 @@
 export default [
   {
-    path: "/privacy",
-    page: "privacy",
-    meta: {
-      title: "Privacy Policy - Wynem",
-      description: "View the Privacy Policy for Wynem"
-    }
-  },
-  {
-    path: "/terms",
-    page: "terms",
-    meta: {
-      title: "Terms of Service - Wynem",
-      description: "View the Terms of Service for Wynem"
-    }
-  },
-  {
     path: "/features",
     page: "features",
     meta: {

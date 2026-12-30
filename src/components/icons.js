@@ -14,6 +14,7 @@ import contentCopy from "~icons/material-symbols/content-copy"
 import dashboard from "~icons/material-symbols/dashboard"
 import dataObject from "~icons/material-symbols/data-object"
 import deployedCode from "~icons/material-symbols/deployed-code"
+import description from "~icons/material-symbols/description"
 import download from "~icons/material-symbols/download"
 import edit from "~icons/material-symbols/edit"
 import favorite from "~icons/material-symbols/favorite"
@@ -82,6 +83,7 @@ export default {
   placeholder: dataObject,
   search,
   settings: tune,
+  document: description,
   shield,
   slash: terminal,
   tag,
