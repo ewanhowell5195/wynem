@@ -1,24 +1,19 @@
 import { fetchJSON } from "./utils.js"
 
-export let commands
+export const loadCommands = () => fetchJSON("commands")
 
-export async function loadCommands() {
-  commands = await fetchJSON("commands")
-  return commands
+const matches = {
+  prefix: (command, id, entry) => id === entry,
+  slash: (command, id, entry) => command.slash === entry.join(" "),
+  context: (command, id, entry) => command.context?.name.toLowerCase().replaceAll(" ", "-") === entry[1]
 }
 
-export function findCommand(tree, name, path = []) {
-  if (tree.commands?.[name]) return path.concat(name)
-  for (const [key, category] of Object.entries(tree.categories ?? {})) {
-    const found = findCommand(category, name, path.concat(key))
-    if (found) return found
-  }
-}
+export const findCommand = (data, type, entry) => Object.keys(data.commands).find(id => matches[type](data.commands[id], id, entry))
 
-export function findCategory(tree, name, path = []) {
-  for (const [key, category] of Object.entries(tree.categories ?? {})) {
+export function findCategory(categories, name, path = []) {
+  for (const [key, category] of Object.entries(categories ?? {})) {
     if (key === name) return path.concat(key)
-    const found = findCategory(category, name, path.concat(key))
+    const found = findCategory(category.categories, name, path.concat(key))
     if (found) return found
   }
 }

@@ -35,25 +35,12 @@
     localStorage.setItem("commandType", type)
   }
 
-  function findPath(tree, entry) {
-    if (Array.isArray(entry)) return entry
-    if (typeof entry === "string") return findCommand(tree, entry)
-    return entry.path ?? (entry.type === "category" ? findCategory(tree, entry.name) : findCommand(tree, entry.name))
-  }
-
-  function parseCommand(type, tree, entry) {
-    const path = findPath(tree, entry)
-    if (!path) return
-    const to = `/commands/${type}/${path.join("/")}`
-    if (entry.type === "category") return { to, text: entry.text }
-    const id = path[path.length - 1]
-    const command = path.slice(0, -1).reduce((category, name) => category.categories[name], tree).commands[id]
-    const names = {
-      prefix: `e!${id}`,
-      slash: `/${path.join(" ")}`,
-      context: command.name ?? toTitleCase(id.replace(/-/g, " "))
-    }
-    return { to, text: "More info...", name: names[type], description: entry.description ?? [command.description].flat()[0] }
+  function parseCommand(type, data, entry) {
+    if (entry.type === "category") return { to: `/commands/${findCategory(data.categories, entry.name).join("/")}`, text: entry.text }
+    const id = findCommand(data, type, entry.name ?? entry)
+    const command = data.commands[id]
+    const names = { prefix: `e!${command.prefix}`, slash: `/${command.slash}`, context: command.context?.name }
+    return { to: `/commands/${id}`, text: "More info...", name: names[type], description: entry.description ?? [command.description].flat()[0] }
   }
 
   async function load() {
@@ -63,7 +50,7 @@
     title.value = info.name ?? toTitleCase(props.name.replace(/-/g, " "))
     subtitle.value = info.description
     document.title = `${title.value} - Wynem`
-    commandLists.value = Object.entries(data.commands ?? {}).map(([type, entries]) => ({ type, commands: entries.map(entry => parseCommand(type, commands.categories[type], entry)).filter(e => e) }))
+    commandLists.value = Object.entries(data.commands ?? {}).map(([type, entries]) => ({ type, commands: entries.map(entry => parseCommand(type, commands, entry)) }))
     feature.value = data
     loading.value = false
   }

@@ -28,6 +28,12 @@ const pages = [
     component: () => import("./pages/dashboard.vue"),
     props: true,
     meta: { title: "Dashboard - Wynem", frame: true, flush: true }
+  },
+  {
+    path: "/commands/:path(.*)?",
+    component: () => import("./pages/commands.vue"),
+    props: true,
+    meta: { title: "Commands - Wynem", frame: true, flush: true, find: to => import("./commands/route.js").then(({ findRoute }) => findRoute(to)) }
   }
 ]
 
@@ -77,9 +83,13 @@ const first = router.resolve(location.pathname)
 
 export const start = first.name === "missing" ? router.resolve(parentRoute(first)) : first
 
-router.beforeEach(to => {
+router.beforeEach(async to => {
   if (to.name === "missing") return parentRoute(to)
-  if (!to.meta.legacy) document.title = to.meta.title
+  if (to.meta.legacy) return
+  const page = await to.meta.find?.(to)
+  if (page?.missing) return parentRoute(to)
+  if (page?.redirect) return { path: page.redirect, query: to.query, replace: true }
+  document.title = page?.title ?? to.meta.title
 })
 
 router.afterEach((to, from, failure) => {

@@ -3,14 +3,14 @@ export const categories = [
     id: "moderation",
     name: "Moderation",
     icon: "shield",
-    to: "/commands/prefix/moderation",
+    to: "/commands/moderation",
     text: "Warn, time out, kick, and ban members, and keep records of your moderation actions."
   },
   {
     id: "images",
     name: "Image editing",
     icon: "image",
-    to: "/commands/prefix/images",
+    to: "/commands/images",
     text: "Resize images, add text, merge multiple images, and much more!"
   },
   {
@@ -24,21 +24,21 @@ export const categories = [
     id: "utility",
     name: "Utilities",
     icon: "build",
-    to: "/commands/prefix/utility",
+    to: "/commands/utility",
     text: "A translator, a colour previewer, an embed builder, and other useful utilities."
   },
   {
     id: "fun",
     name: "Fun and games",
     icon: "game",
-    to: "/commands/prefix/fun",
+    to: "/commands/fun",
     text: "Play Connect 4, hangman, and other games with your friends."
   },
   {
     id: "minecraft",
     name: "Minecraft",
     icon: "cube",
-    to: "/commands/prefix/minecraft",
+    to: "/commands/minecraft",
     text: "View player skins and capes, get any texture from the game, render models in 3D, and more!"
   }
 ]

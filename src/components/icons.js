@@ -1,5 +1,7 @@
+import accountBox from "~icons/material-symbols/account-box"
 import add from "~icons/material-symbols/add"
 import arrowOutward from "~icons/material-symbols/arrow-outward"
+import attachFile from "~icons/material-symbols/attach-file"
 import bolt from "~icons/material-symbols/bolt"
 import build from "~icons/material-symbols/build"
 import calendarMonth from "~icons/material-symbols/calendar-month"
@@ -22,7 +24,9 @@ import image from "~icons/material-symbols/image"
 import keyboardArrowDown from "~icons/material-symbols/keyboard-arrow-down"
 import label from "~icons/material-symbols/label"
 import link from "~icons/material-symbols/link"
+import looksOne from "~icons/material-symbols/looks-one"
 import moreVert from "~icons/material-symbols/more-vert"
+import percent from "~icons/material-symbols/percent"
 import personAdd from "~icons/material-symbols/person-add"
 import schedule from "~icons/material-symbols/schedule"
 import search from "~icons/material-symbols/search"
@@ -31,6 +35,9 @@ import sportsEsports from "~icons/material-symbols/sports-esports"
 import tag from "~icons/material-symbols/tag"
 import terminal from "~icons/material-symbols/terminal"
 import textFields from "~icons/material-symbols/text-fields"
+import timer from "~icons/material-symbols/timer"
+import toggleOn from "~icons/material-symbols/toggle-on"
+import translate from "~icons/material-symbols/translate"
 import tune from "~icons/material-symbols/tune"
 import upload from "~icons/material-symbols/upload"
 import bluesky from "~icons/fa7-brands/bluesky"
@@ -38,8 +45,10 @@ import discord from "~icons/fa7-brands/discord"
 import twitter from "~icons/fa7-brands/twitter"
 
 export default {
+  account: accountBox,
   add,
   arrow_up_right: arrowOutward,
+  attachment: attachFile,
   bluesky,
   bolt,
   build,
@@ -66,6 +75,8 @@ export default {
   link,
   list: formatListBulleted,
   more: moreVert,
+  number: looksOne,
+  percent,
   placeholder: dataObject,
   search,
   settings: tune,
@@ -74,6 +85,9 @@ export default {
   tag,
   text: textFields,
   ticket: confirmationNumber,
+  timer,
+  toggle: toggleOn,
+  translate,
   twitter,
   upload
 }

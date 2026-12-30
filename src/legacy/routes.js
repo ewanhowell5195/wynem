@@ -1,13 +1,5 @@
 export default [
   {
-    path: "/commands/:path(.*)?",
-    page: "commands",
-    meta: {
-      title: "Commands - Wynem",
-      description: "View all of Wynem's commands"
-    }
-  },
-  {
     path: "/colours",
     page: "colours",
     meta: {

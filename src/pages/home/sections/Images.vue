@@ -57,7 +57,7 @@
     <div class="frame-column">
       <div class="intro">
         <SectionHead label="Image editing" title="Try some image commands" text="They work on attachments, avatars, emojis, and stickers. If you do not give an image, Wynem uses the last one in the channel." />
-        <Button to="/commands/slash">View commands</Button>
+        <Button to="/commands/images">View commands</Button>
       </div>
       <div class="demo ui-level-2" @pointerenter="preload" @focusin="preload">
         <div class="stage">
@@ -69,7 +69,7 @@
         <div class="command">
           <CopyCommand v-if="effect.path" plain :command="`/${effect.path.replaceAll('/', ' ')}${effect.options ? ` ${effect.options}` : ''}`" />
           <span v-else class="hint">Pick an effect to see its command</span>
-          <Link v-if="effect.path" class="more" :to="`/commands/slash/${effect.path}`">View command<Icon name="arrow_right" /></Link>
+          <Link v-if="effect.path" class="more" :to="`/commands/${effect.id}`">View command<Icon name="arrow_right" /></Link>
         </div>
         <div class="effects" role="group" aria-label="Effect">
           <button v-for="item in effects" :key="item.id" type="button" class="effect" :class="{ active: item === effect }" :aria-pressed="item === effect" @click="effect = item">{{ item.label }}</button>

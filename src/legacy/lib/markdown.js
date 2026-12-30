@@ -1,12 +1,6 @@
-import { commands, findCommand } from "./commands.js"
-
 export function parseString(str) {
   return str.replace(/<command:(.+?)\|(.+?)>/g, '<code class="command prefix">e!$1</code><code class="command slash">/$2</code>')
-            .replace(/<commandlink:(.+?)\|(.+?)\|(.+?)>/g, (m, prefixName, slashPath, label) => {
-              const path = commands && findCommand(commands.categories.prefix, prefixName)
-              const prefixHref = path ? `/commands/prefix/${path.join("/")}` : "/commands/prefix"
-              return `<a class="command prefix" href="${prefixHref}">${label}</a><a class="command slash" href="/commands/slash/${slashPath.replace(/\s/g, "/")}">${label}</a>`
-            })
+            .replace(/<commandlink:(.+?)\|.+?\|(.+?)>/g, '<a href="/commands/$1">$2</a>')
             .replace(/```(?:[a-z]*\n)?((?:.|\n)+?)```\n?/g, (_, code) => `<div class="codeblock">${code.replace(/`/g, "´").trim()}</div>`)
             .replace(/`((?:.|\n)+?)`/g, '<code class="inline-code">$1</code>')
             .replace(/´/g, "`")

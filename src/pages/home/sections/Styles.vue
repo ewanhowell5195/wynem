@@ -1,6 +1,4 @@
 <script setup>
-  import Icon from "../../../components/Icon.js"
-  import Link from "../../../components/Link.vue"
   import CommandList from "../../../discord/CommandList.vue"
   import ContextMenu from "../../../discord/ContextMenu.vue"
   import SectionHead from "../SectionHead.vue"
@@ -67,7 +65,6 @@
           <div class="text">
             <h3 class="ui-subheading">Slash commands</h3>
             <p>Type a slash and Discord lists Wynem's commands and their options as you type.</p>
-            <Link class="more" to="/commands/slash">View slash commands<Icon name="arrow_right" /></Link>
           </div>
         </article>
         <article class="way ui-level-2">
@@ -78,12 +75,11 @@
           <div class="text">
             <h3 class="ui-subheading">Prefix commands</h3>
             <p>Start a message with the prefix, then the command name. A server can change the prefix.</p>
-            <Link class="more" to="/commands/prefix">View prefix commands<Icon name="arrow_right" /></Link>
           </div>
         </article>
         <article class="way ui-level-2">
           <div class="stage" aria-hidden="true">
-            <div class="right-click">
+            <div class="context">
               <div class="picked"><ChatMessage :entry="foreign" /></div>
               <div class="menus">
                 <ContextMenu :groups="messageMenu" />
@@ -94,7 +90,6 @@
           <div class="text">
             <h3 class="ui-subheading">Right-click commands</h3>
             <p>Right-click a member or a message, then pick a command under Apps.</p>
-            <Link class="more" to="/commands/context">View right-click commands<Icon name="arrow_right" /></Link>
           </div>
         </article>
       </div>
@@ -142,7 +137,7 @@
     gap: 16px
     padding: 0 16px
 
-  .right-click
+  .context
     margin: auto 0
     zoom: .76
 
@@ -170,26 +165,8 @@
       margin: 0 0 var(--ui-space-2)
 
     p
-      flex: 1
-      margin: 0 0 var(--ui-space-4)
+      margin: 0
       color: var(--ui-text-muted)
-
-  .more
-    display: inline-flex
-    align-items: center
-    gap: var(--ui-space-2)
-    color: var(--ui-blue-text)
-    font: var(--ui-type-strong)
-    text-decoration: none
-    user-select: none
-
-    &:hover
-      text-decoration: underline
-
-    svg
-      width: 16px
-      height: 16px
-      fill: currentColor
 
   @media (max-width: 1220px)
     .ways
