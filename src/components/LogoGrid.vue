@@ -1,6 +1,8 @@
 <script setup>
   import { ref, computed, onMounted, onBeforeUnmount } from "vue"
 
+  defineProps({ fade: { type: String, default: "bottom" } })
+
   const angle = 8 * Math.PI / 180
   const tile = 96
   const root = ref()
@@ -36,7 +38,7 @@
 </script>
 
 <template>
-  <div class="logo-grid" ref="root" :style="{ '--tile': `${tile}px` }">
+  <div class="logo-grid" ref="root" :style="{ '--tile': `${tile}px`, '--fade': `to ${fade}` }">
     <div v-if="layout" class="rows" :style="layout.grid">
       <div v-for="row of layout.rows" class="row" :style="row"></div>
     </div>
@@ -49,6 +51,9 @@
     inset: 0
     overflow: hidden
     pointer-events: none
+    opacity: .08
+    mask-image: linear-gradient(to right, #000, rgba(0, 0, 0, .14) 32%, rgba(0, 0, 0, .14) 68%, #000), linear-gradient(var(--fade), #000 60%, transparent)
+    mask-composite: intersect
 
   .rows
     position: absolute

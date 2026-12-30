@@ -3,12 +3,12 @@
   import Button from "../../../kit/Button.vue"
   import { inviteBot } from "../../../lib/visits.js"
   import { links } from "../../../frame/links.js"
-  import LogoGrid from "../LogoGrid.vue"
+  import LogoGrid from "../../../components/LogoGrid.vue"
 </script>
 
 <template>
   <section class="home-section">
-    <LogoGrid />
+    <LogoGrid fade="top" />
     <div class="frame-column">
       <Icon name="wynem-trimmed" />
       <h2 class="ui-headline">Add Wynem to your server</h2>
@@ -27,11 +27,6 @@
     overflow: hidden
     padding: var(--ui-space-11) 0
     background: linear-gradient(0deg, var(--ui-blue-tint), transparent)
-
-  .logo-grid
-    opacity: .08
-    mask-image: linear-gradient(to right, #000, rgba(0, 0, 0, .14) 32%, rgba(0, 0, 0, .14) 68%, #000), linear-gradient(to top, #000 60%, transparent)
-    mask-composite: intersect
 
   .frame-column
     position: relative
