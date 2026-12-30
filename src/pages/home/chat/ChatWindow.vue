@@ -19,8 +19,8 @@
     list.value.scrollTop = list.value.scrollHeight
   }
 
-  function onScroll() {
-    pinned = list.value.scrollHeight - list.value.scrollTop - list.value.clientHeight < 48
+  function onScroll({ target }) {
+    pinned = target.scrollHeight - target.scrollTop - target.clientHeight < 48
   }
 
   watch(() => props.chat.messages[props.chat.messages.length - 1]?.id, async () => {
