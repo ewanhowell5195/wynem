@@ -9,12 +9,18 @@
   },
   "dependencies": {
     "file-saver": "^2.0.5",
+    "fluid-tabs-vue": "^1.0.1",
+    "popupable": "^1.11.2",
+    "popupable-vue": "^1.1.0",
     "vue": "^3.5.44",
     "vue-router": "^5.0.0"
   },
   "devDependencies": {
+    "@iconify-json/fa7-brands": "^1.2.4",
+    "@iconify-json/material-symbols": "^1.2.103",
     "@vitejs/plugin-vue": "^6.0.10",
     "stylus": "^0.64.0",
+    "unplugin-icons": "^24.0.1",
     "vite": "^8.0.0"
   }
 }
