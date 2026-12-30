@@ -1,5 +1,6 @@
 import accountBox from "~icons/material-symbols/account-box"
 import add from "~icons/material-symbols/add"
+import arrowDownward from "~icons/material-symbols/arrow-downward"
 import arrowOutward from "~icons/material-symbols/arrow-outward"
 import attachFile from "~icons/material-symbols/attach-file"
 import bolt from "~icons/material-symbols/bolt"
@@ -47,6 +48,7 @@ import twitter from "~icons/fa7-brands/twitter"
 export default {
   account: accountBox,
   add,
+  arrow_down: arrowDownward,
   arrow_up_right: arrowOutward,
   attachment: attachFile,
   bluesky,

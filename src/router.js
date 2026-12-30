@@ -34,6 +34,11 @@ const pages = [
     component: () => import("./pages/commands.vue"),
     props: true,
     meta: { title: "Commands - Wynem", frame: true, flush: true, find: to => import("./commands/route.js").then(({ findRoute }) => findRoute(to)) }
+  },
+  {
+    path: "/colours",
+    component: () => import("./pages/colours.vue"),
+    meta: { title: "Colours - Wynem", frame: true, flush: true }
   }
 ]
 

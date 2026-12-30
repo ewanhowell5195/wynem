@@ -36,6 +36,7 @@ for (const route of routes) {
 }
 
 writePage("dashboard", { title: "Dashboard - Wynem", description: "Manage Wynem in your servers" })
+writePage("colours", { title: "Colours - Wynem", description: "View a colour palette" })
 
 data.value = readJSON("commands")
 writePage("commands", { title: pageTitle({ type: "home" }), description: "View all of Wynem's commands" })

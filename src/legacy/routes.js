@@ -1,13 +1,5 @@
 export default [
   {
-    path: "/colours",
-    page: "colours",
-    meta: {
-      title: "Colours - Wynem",
-      description: "View a colour palette"
-    }
-  },
-  {
     path: "/privacy",
     page: "privacy",
     meta: {
