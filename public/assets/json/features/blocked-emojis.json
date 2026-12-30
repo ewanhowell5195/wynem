@@ -11,9 +11,9 @@
       "unblockemoji"
     ],
     "slash": [
-      ["moderation", "blockedemojis", "block"],
-      ["moderation", "blockedemojis", "view"],
-      ["moderation", "blockedemojis", "unblock"]
+      ["serverconfig", "blockedemojis", "block"],
+      ["serverconfig", "blockedemojis", "view"],
+      ["serverconfig", "blockedemojis", "unblock"]
     ]
   },
   "description": [
