@@ -1,14 +1,11 @@
 <script setup>
   import { ref, watch } from "vue"
   import { useRoute } from "vue-router"
-  import { useDevFonts } from "../pages/kit/fonts.js"
   import FrameNav from "./Nav.vue"
   import FrameMenu from "./Menu.vue"
   import FrameFooter from "./Footer.vue"
 
   defineProps({ full: Boolean, reading: Boolean, left: Boolean, flush: Boolean })
-
-  if (import.meta.env.DEV) useDevFonts()
 
   const route = useRoute()
   const menuOpen = ref(false)

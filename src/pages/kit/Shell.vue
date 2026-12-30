@@ -1,11 +1,8 @@
 <script setup>
   import Icon from "../../components/Icon.js"
   import Link from "../../components/Link.vue"
-  import { useDevFonts } from "./fonts.js"
 
   const pages = [["/kit", "Kit"], ["/kit/discord", "Discord"]]
-
-  useDevFonts()
 </script>
 
 <template>
