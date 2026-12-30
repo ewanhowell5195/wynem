@@ -5,7 +5,11 @@
   import Link from "./components/Link.vue"
   import Icon from "./components/Icon.js"
   import AccountButton from "./components/AccountButton.vue"
+  import "popupable/styles.css"
+  import "popupable"
   import "./style.styl"
+
+  document.body.toggleAttribute("data-popupable-no-upscale", true)
 
   const sidebarActive = ref(false)
   const sidebar = ref()
@@ -47,6 +51,7 @@
   onBeforeUnmount(() => {
     removeEventListener("click", onClick)
     removeEventListener("resize", onResize)
+    document.body.toggleAttribute("data-popupable-no-upscale", false)
   })
 </script>
 
