@@ -51,6 +51,7 @@ const EMPTY_PICTURE = { accent: [108, 128, 246], background: [50, 51, 57] }
 
 // Has to match functions/images/makeWynemLogo.js in the bot
 function tintBackground(accent) {
+  if (toHex(accent) === defaultColours[0]) return toChannels(defaultColours[2])
   const [hue, , lightness] = toHsl(accent)
   const saturation = 12 * Math.min(1, chroma(accent) / .15)
   const darkness = 6 + lightness * .28
