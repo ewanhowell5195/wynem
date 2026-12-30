@@ -42,8 +42,6 @@ export function install(instance, findParent) {
   })
 
   router.afterEach((to, from, failure) => {
-    if (failure || silent || !to.meta.legacy) return
-    site.view++
-    if (!to.meta.persistent || to.matched[0] !== from.matched[0]) site.page++
+    if (!failure && !silent && to.meta.legacy) site.page++
   })
 }

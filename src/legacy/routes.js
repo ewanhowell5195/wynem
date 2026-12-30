@@ -39,14 +39,5 @@ export default [
       description: "View all of Wynem's main features, what they each do, and how you can use each one in your server!"
     }
   },
-  { path: "/features/:name([^/.]+)", page: "feature" },
-  {
-    path: "/dashboard/:id([0-9]+|personal)?/:section([\\w-]+)?/:action(new|edit|import|duplicate)?/:name?/:command?",
-    page: "dashboard",
-    meta: {
-      persistent: true,
-      title: "Dashboard - Wynem",
-      description: "Manage Wynem in your servers"
-    }
-  }
+  { path: "/features/:name([^/.]+)", page: "feature" }
 ]

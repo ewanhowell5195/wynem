@@ -1,4 +1,4 @@
-import { nextTick } from "vue"
+import { nextTick, ref } from "vue"
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
 import { analytics } from "./lib/visits.js"
@@ -21,6 +21,12 @@ const pages = [
       const redirect = homeRedirect(to.query)
       if (redirect) return Object.assign(redirect, { replace: true })
     }
+  },
+  {
+    path: "/dashboard/:id([0-9]+|personal)?/:section([\\w-]+)?/:action(new|edit|import|duplicate)?/:name?/:command?",
+    component: () => import("./pages/dashboard.vue"),
+    props: true,
+    meta: { title: "Dashboard - Wynem", frame: true, flush: true }
   }
 ]
 
@@ -39,10 +45,14 @@ const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https
   }
 }))
 
+let silent = 0
+
+export const view = ref(0)
+
 export const router = createRouter({
   history: createWebHistory(),
   routes: pages.concat(kit, legacy.routes, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
-  scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : to.path === from.path ? false : { top: 0 }
+  scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : silent || to.path === from.path ? false : { top: 0 }
 })
 
 function parentRoute(route) {
@@ -52,6 +62,14 @@ function parentRoute(route) {
     if (router.resolve(path).name !== "missing") return { path, query: route.query, replace: true }
   }
   return { path: "/", query: route.query, replace: true }
+}
+
+export const notFound = route => router.replace(parentRoute(route))
+
+export function silentReplace(to) {
+  silent++
+  const { path, query, hash } = router.resolve(to)
+  return router.replace({ path, query, hash, force: true }).finally(() => silent--)
 }
 
 const first = router.resolve(location.pathname)
@@ -64,7 +82,9 @@ router.beforeEach(to => {
 })
 
 router.afterEach((to, from, failure) => {
-  if (!failure && to.meta.frame) nextTick(analytics)
+  if (failure || silent) return
+  view.value++
+  if (to.meta.frame && !to.path.startsWith("/kit")) nextTick(analytics)
 })
 
 legacy.install(router, parentRoute)

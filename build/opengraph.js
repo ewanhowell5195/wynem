@@ -39,6 +39,8 @@ for (const route of routes) {
   if (route.meta) writePage(route.path.replace(/:.*/, ""), route.meta)
 }
 
+writePage("dashboard", { title: "Dashboard - Wynem", description: "Manage Wynem in your servers" })
+
 writeCategory("commands", "commands", readJSON("commands"))
 
 const features = readJSON("features")
