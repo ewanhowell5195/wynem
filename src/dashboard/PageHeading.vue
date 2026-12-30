@@ -72,7 +72,7 @@
     margin-top: var(--ui-space-1)
     font: var(--ui-type-body)
 
-  @container dashboard (max-width: 600px)
+  @container page (max-width: 600px)
     .row
       flex-direction: column
       align-items: stretch

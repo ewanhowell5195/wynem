@@ -67,7 +67,7 @@
   .preview
     order: -1
 
-  @container dashboard (min-width: 860px)
+  @container page (min-width: 860px)
     .previewed
       grid-template-columns: minmax(0, 1fr) 380px
 

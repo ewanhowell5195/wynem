@@ -22,7 +22,7 @@
   .sticky
     min-width: 0
 
-  @container dashboard (min-width: 860px)
+  @container page (min-width: 860px)
     .sticky
       position: sticky
       top: unquote("min(var(--frame-nav) + var(--ui-space-5), 100vh - var(--sticky-height) - var(--ui-space-5))")

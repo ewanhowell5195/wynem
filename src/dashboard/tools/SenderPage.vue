@@ -95,7 +95,7 @@
       gap: var(--ui-space-8)
       min-width: 0
 
-  @container dashboard (max-width: 600px)
+  @container page (max-width: 600px)
     .bar > .field, .bar > .channel
       max-width: none
 
@@ -105,7 +105,7 @@
       .button
         flex: 1
 
-  @container dashboard (min-width: 860px)
+  @container page (min-width: 860px)
     .columns
       grid-template-columns: repeat(2, minmax(0, 1fr))
 </style>

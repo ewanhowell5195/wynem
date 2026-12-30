@@ -248,7 +248,7 @@
   .columns
     margin-bottom: var(--ui-space-5)
 
-  @container dashboard (min-width: 860px)
+  @container page (min-width: 860px)
     .columns:not(.previewed) form
       grid-template-columns: 320px minmax(0, 1fr)
 
