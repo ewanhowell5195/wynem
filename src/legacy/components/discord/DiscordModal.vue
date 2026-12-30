@@ -45,10 +45,6 @@
       <div class="modal-close"><Icon name="close-large" /></div>
     </div>
     <div class="modal">
-      <div class="modal-warning">
-        <Icon name="warning" />
-        <div>This form will be submitted to <b>Wynem</b>. Do not share passwords or other sensitive information.</div>
-      </div>
       <template v-for="row of rows">
         <Markdown v-if="row.type === 'text'" class="modal-text" :text="row.text" />
         <ModalOption v-else-if="row.type === 'checkbox'" :option="row.option" @click="toggle(row, row.option)" />
@@ -150,27 +146,6 @@
     display: flex
     flex-direction: column
     gap: 24px
-
-  .modal-warning
-    display: flex
-    gap: 8px
-    margin-bottom: -8px
-    padding: 12px
-    border: 1px solid rgba(249, 162, 0, .32)
-    border-radius: 8px
-    background-color: var(--dc-warn-bg)
-    font-size: 14px
-    line-height: 18px
-
-    svg
-      width: 16px
-      height: 16px
-      margin-top: 1px
-      flex-shrink: 0
-      fill: var(--dc-warn)
-
-    b
-      font-weight: 600
 
   .modal-row-title
     font-size: 16px
