@@ -1,5 +1,28 @@
+import { nextTick } from "vue"
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
+import { analytics } from "./lib/visits.js"
+
+function homeRedirect(query) {
+  if (query.commands) return { path: `/commands/${query.commands}/${query.command ?? ""}` }
+  if ("features" in query) return { path: "/features" }
+  if ("privacy" in query) return { path: "/privacy" }
+  if (query.cem) return { path: "/cem/", query: { entity: query.cem } }
+  if ("cem" in query) return { path: "/cem" }
+  if ("cem_animation_doc" in query) return { path: "/cemanimation" }
+}
+
+const pages = [
+  {
+    path: "/",
+    component: () => import("./pages/home.vue"),
+    meta: { title: "Wynem", frame: true, flush: true },
+    beforeEnter(to) {
+      const redirect = homeRedirect(to.query)
+      if (redirect) return Object.assign(redirect, { replace: true })
+    }
+  }
+]
 
 const kit = import.meta.env.DEV ? [
   { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Wynem" } },
@@ -18,7 +41,7 @@ const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https
 
 export const router = createRouter({
   history: createWebHistory(),
-  routes: kit.concat(legacy.routes, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
+  routes: pages.concat(kit, legacy.routes, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
   scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : to.path === from.path ? false : { top: 0 }
 })
 
@@ -38,6 +61,10 @@ export const start = first.name === "missing" ? router.resolve(parentRoute(first
 router.beforeEach(to => {
   if (to.name === "missing") return parentRoute(to)
   if (!to.meta.legacy) document.title = to.meta.title
+})
+
+router.afterEach((to, from, failure) => {
+  if (!failure && to.meta.frame) nextTick(analytics)
 })
 
 legacy.install(router, parentRoute)

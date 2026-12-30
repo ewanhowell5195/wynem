@@ -26,15 +26,6 @@ export function notFound(route) {
   return router.replace(parentRoute(route))
 }
 
-function homeRedirect(query) {
-  if (query.commands) return { path: `/commands/${query.commands}/${query.command ?? ""}` }
-  if ("features" in query) return { path: "/features" }
-  if ("privacy" in query) return { path: "/privacy" }
-  if (query.cem) return { path: "/cem/", query: { entity: query.cem } }
-  if ("cem" in query) return { path: "/cem" }
-  if ("cem_animation_doc" in query) return { path: "/cemanimation" }
-}
-
 function isSamePage(a, b) {
   const trim = route => route.fullPath.replace(/\/(?=$|[?#])/, "")
   return a.matched.length && trim(a) === trim(b)
@@ -47,8 +38,6 @@ export function install(instance, findParent) {
   router.beforeEach((to, from) => {
     if (silent || !to.meta.legacy) return
     if (isSamePage(from, to)) return false
-    const redirect = to.path === "/" && homeRedirect(to.query)
-    if (redirect) return Object.assign(redirect, { replace: true })
     document.title = to.meta.title
   })
 

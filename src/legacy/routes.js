@@ -1,5 +1,4 @@
 export default [
-  { path: "/", page: "home" },
   {
     path: "/commands/:path(.*)?",
     page: "commands",
