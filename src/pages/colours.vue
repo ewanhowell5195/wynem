@@ -3,6 +3,7 @@
   import { useRoute } from "vue-router"
   import Swatch from "../colours/Swatch.vue"
   import { formatColour, formats, readColour, sortByHue, sorts } from "../colours/palette.js"
+  import { unpackPalette } from "../colours/unpack.js"
   import LogoGrid from "../components/LogoGrid.vue"
   import Button from "../kit/Button.vue"
   import ChoiceBar from "../kit/ChoiceBar.vue"
@@ -33,10 +34,23 @@
 
   const count = number => number.toLocaleString("en")
 
+  function show(palette) {
+    colours.value = palette.map(readColour)
+    state.value = "ready"
+  }
+
   async function load() {
-    const { id } = route.query
+    const { c: packed, id } = route.query
     state.value = "loading"
     limit.value = step
+    if (packed) {
+      try {
+        return show(unpackPalette(packed))
+      } catch (error) {
+        console.error(error)
+        return state.value = "missing"
+      }
+    }
     if (!id) return state.value = "missing"
     try {
       const r = await fetch(`${API}/palette/${encodeURIComponent(id)}`)
@@ -45,8 +59,7 @@
       if (!r.ok) throw new Error(`/palette answered ${r.status}`)
       const palette = await r.json()
       if (id !== route.query.id) return
-      colours.value = palette.map(([hex]) => readColour(hex))
-      state.value = "ready"
+      show(palette.map(([hex]) => hex))
     } catch (error) {
       console.error(error)
       if (id === route.query.id) state.value = "failed"
@@ -60,7 +73,7 @@
     timer = setTimeout(() => copied.value = false, 1500)
   }
 
-  watch(() => route.query.id, load, { immediate: true })
+  watch(() => [route.query.c, route.query.id], load, { immediate: true })
 
   onBeforeUnmount(() => clearTimeout(timer))
 </script>
@@ -79,7 +92,7 @@
       <Failed v-else-if="state === 'failed'" @retry="load">The palette could not be loaded.</Failed>
       <Empty v-else-if="state === 'missing'">
         <h2 class="ui-heading">This palette is not available</h2>
-        <p>Palettes are deleted after a day. You can make a new one with the palette command.</p>
+        <p>Large palettes are deleted after a day. You can make a new one with the palette command.</p>
         <Button to="/commands/palette">View the palette command</Button>
       </Empty>
       <template v-else>
@@ -93,7 +106,7 @@
           <Button secondary :icon="copied ? 'check-bold' : 'copy'" @click="copyAll">{{ copied ? "Copied" : "Copy all" }}</Button>
         </div>
         <div class="swatches" :class="{ wide: format !== 'hex' }">
-          <Swatch v-for="colour in shown" :key="colour.hex" :colour="colour" :format="format" />
+          <Swatch v-for="(colour, i) in shown" :key="i" :colour="colour" :format="format" />
         </div>
         <div v-if="limit < colours.length" class="more">
           <p>Showing {{ count(limit) }} of {{ count(colours.length) }}</p>
