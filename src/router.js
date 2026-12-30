@@ -2,7 +2,8 @@ import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
 
 const kit = import.meta.env.DEV ? [
-  { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Wynem" } }
+  { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Wynem" } },
+  { path: "/kit/discord", component: () => import("./pages/kit/discord.vue"), meta: { title: "Discord components - Wynem" } }
 ] : []
 
 // keep in sync with public/_redirects

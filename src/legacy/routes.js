@@ -49,13 +49,5 @@ export default [
       title: "Dashboard - Wynem",
       description: "Manage Wynem in your servers"
     }
-  },
-  {
-    path: "/embeds",
-    page: "embeds",
-    meta: {
-      title: "Embed Showcase - Wynem",
-      description: "Test page for the website's Discord mock system."
-    }
   }
 ]

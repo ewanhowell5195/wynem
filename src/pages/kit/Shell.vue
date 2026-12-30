@@ -3,7 +3,7 @@
   import Link from "../../components/Link.vue"
   import { useDevFonts } from "./fonts.js"
 
-  const pages = [["/kit", "Kit"]]
+  const pages = [["/kit", "Kit"], ["/kit/discord", "Discord"]]
 
   useDevFonts()
 </script>

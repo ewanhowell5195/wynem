@@ -1,14 +1,7 @@
-<script setup>
-  import Page from "../components/Page.vue"
-  import DiscordMock from "../components/discord/DiscordMock.vue"
-  import { site } from "../lib/site.js"
+const imgs = ["/assets/images/features/glados.webp", "/assets/images/logo/wynem_banner.webp", "/assets/images/logo/ewan_large.webp", "/assets/images/logo/logo.webp", "/assets/images/avatars/theannoying.webp"]
 
-  site.selected = null
-
-  const imgs = ["/assets/images/features/glados.webp", "/assets/images/logo/wynem_banner.webp", "/assets/images/logo/ewan_large.webp", "/assets/images/logo/logo.webp", "/assets/images/avatars/theannoying.webp"]
-
-  const blocks = [
-    { type: "heading", text: "Full embed" },
+export const groups = [
+  { title: "Full embed", blocks: [
     { type: "embed", data: {
       content: "Message content above the embed",
       author: ["Author name", "/assets/images/logo/logo.webp", "https://wynem.com"],
@@ -26,8 +19,14 @@
       thumbnail: "/assets/images/logo/logo.webp",
       footer: ["Footer text", "/assets/images/logo/logo.webp"],
       timestamp: "Today at 12:34"
-    } },
-    { type: "heading", text: "Multiple embeds, colours, warning style" },
+    } }
+  ] },
+  { title: "Markdown", blocks: [
+    { type: "embed", data: {
+      description: "Role mention <@&Moderator>, emoji <:star:> and slash command <:/help>\n[Site link](/features) and [outside link](https://discord.com)"
+    } }
+  ] },
+  { title: "Multiple embeds, colours, warning style", blocks: [
     { type: "embed", data: {
       embeds: [
         { title: "Second embed", description: "With a green colour", colour: "#43B481" },
@@ -35,8 +34,9 @@
         { warning: true, description: "The warning confirm style\n\nAre you sure you want to continue?" }
       ],
       description: "First embed with the default colour"
-    } },
-    { type: "heading", text: "Buttons" },
+    } }
+  ] },
+  { title: "Buttons", blocks: [
     { type: "embed", data: {
       description: "Every button style, hover them to see the hover states",
       buttons: [
@@ -55,8 +55,9 @@
         { label: "Disabled primary", style: "blue", disabled: true },
         { label: "Disabled secondary", disabled: true }
       ]
-    } },
-    { type: "heading", text: "Selects" },
+    } }
+  ] },
+  { title: "Selects", blocks: [
     { type: "embed", data: {
       description: "Every select type, click to open them",
       selects: [
@@ -80,8 +81,9 @@
           { channel: "welcome" }
         ] }
       ]
-    } },
-    { type: "heading", text: "Modal" },
+    } }
+  ] },
+  { title: "Modal", blocks: [
     { type: "modal", data: {
       title: "Capture Modal",
       rows: [
@@ -99,8 +101,9 @@
         { label: "Radio group", description: "Pick one option", required: true, radios: [["Radio A", "Description for A", true], "Radio B"] },
         { label: "Single checkbox", description: "Toggle this on or off", checkbox: false }
       ]
-    } },
-    { type: "heading", text: "Components V2" },
+    } }
+  ] },
+  { title: "Components V2", blocks: [
     { type: "components", data: {
       topLevel: true,
       components: [
@@ -134,11 +137,22 @@
         ] },
         { type: "container", components: ["Container without an accent colour"] }
       ]
+    } }
+  ] },
+  { title: "Images", blocks: [
+    { type: "embed", data: {
+      description: "An embed image and thumbnail, click either to open it",
+      image: imgs[1],
+      thumbnail: imgs[2]
     } },
-    { type: "heading", text: "Media gallery layouts" },
+    { type: "embed", data: { image: imgs[0] } }
+  ] },
+  { title: "Media gallery layouts", blocks: [
     { type: "components", data: {
       topLevel: true,
       components: [
+        "One image",
+        { type: "gallery", images: [imgs[0]] },
         "Two images",
         { type: "gallery", images: [imgs[0], imgs[1]] },
         "Three images",
@@ -148,8 +162,9 @@
         "Five images, one spoilered, click the spoiler to reveal it",
         { type: "gallery", images: [imgs[0], imgs[1], imgs[2], imgs[3], { url: imgs[4], spoiler: true }] }
       ]
-    } },
-    { type: "heading", text: "Identities" },
+    } }
+  ] },
+  { title: "Identities", blocks: [
     { type: "embed", data: {
       username: "Wynem - Server logs",
       tag: "APP",
@@ -159,7 +174,13 @@
       avatar: "/assets/images/features/customisation/avatar.webp",
       description: "A custom avatar override"
     } },
-    { type: "heading", text: "User messages and replies" },
+    { type: "embed", data: {
+      userless: true,
+      description: "A follow up message, with no avatar or name"
+    } },
+    { type: "embed", outline: true, data: { description: "An outlined avatar" } }
+  ] },
+  { title: "User messages and replies", blocks: [
     { type: "message", data: {
       name: "Ewan",
       colour: "#D14949",
@@ -176,39 +197,16 @@
       title: "Reply",
       description: "A bot reply to a user message"
     } }
-  ]
-</script>
+  ] }
+]
 
-<template>
-  <Page>
-    <div class="container">
-      <h1>Embed Mock Showcase</h1>
-      <p>Every element supported by the website's Discord mock system. Used for testing against real Discord.</p>
-      <div id="showcase">
-        <template v-for="block of blocks">
-          <h2 v-if="block.type === 'heading'">{{ block.text }}</h2>
-          <DiscordMock v-else :block="block" outline />
-        </template>
-      </div>
-    </div>
-  </Page>
-</template>
-
-<style lang="stylus" scoped>
-  .container
-    max-width: var(--content-width)
-    margin: 0 auto
-    padding: 20px
-
-  h1
-    font-size: 2.5rem
-    text-shadow: -4px 4px 1px var(--color-text-shadow)
-
-  #showcase
-    padding-top: 20px
-
-    h2
-      font-size: 1.8rem
-      margin: 32px 0 16px
-      text-shadow: -3px 3px 1px var(--color-text-shadow)
-</style>
+export const written = {
+  placeholders: [{ name: "user", mention: "@" }, { name: "server" }],
+  roles: { 1: "Moderator" },
+  embed: {
+    title: "Text written by a user",
+    description: "**Bold**, *italic*, __underline__, ~~strikethrough~~ and ||a spoiler||\n- A list item\n- Another list item\n> A quote\nhttps://wynem.com and [a masked link](https://wynem.com)\n{{user}} joined {{server}}, with {{unknown}} left alone\n<@&1> <@123> <#123> @everyone <t:1700000000>\n`code`, \\*escaped\\* and <b>html</b> shown as text",
+    fields: [["A field", "With `markdown` too"]],
+    footer: ["Footer text"]
+  }
+}
