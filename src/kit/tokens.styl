@@ -1,0 +1,206 @@
+fluid(low, high)
+  unquote("clamp(" + low + "px, calc(" + low + "px + " + (high - low) + " * (100vw - 390px) / 1050), " + high + "px)")
+
+:root, .ui-dark, .ui-grey, .ui-navy
+  --ui-grey-1: #161618
+  --ui-grey-2: #1E1E22
+  --ui-grey-3: #25252A
+  --ui-grey-4: #2C2C32
+  --ui-grey-5: #34343B
+  --ui-grey-6: #3C3C44
+  --ui-grey-7: #45454E
+
+  --ui-text: #F2F2F4
+  --ui-text-soft: #C9C9D0
+  --ui-text-muted: #9A9AA3
+  --ui-text-faint: #6E6E78
+
+  --ui-line: rgba(255, 255, 255, .07)
+  --ui-line-strong: rgba(255, 255, 255, .1)
+  --ui-line-control: rgba(255, 255, 255, .22)
+
+  --ui-blue: #6C80F6
+  --ui-blue-hover: #7B8DF8
+  --ui-blue-active: #5E71E4
+  --ui-blue-text: #A9B6FF
+  --ui-blue-tint: rgba(108, 128, 246, .14)
+  --ui-blue-ring: rgba(108, 128, 246, .32)
+
+  --ui-red: #E5484D
+  --ui-red-hover: #EC5D62
+  --ui-red-active: #D13A40
+  --ui-red-text: #FF8A8E
+  --ui-red-tint: rgba(229, 72, 77, .12)
+  --ui-red-ring: rgba(229, 72, 77, .3)
+
+  --ui-amber: #F5B544
+  --ui-amber-tint: rgba(245, 181, 68, .1)
+  --ui-green: #3DD68C
+  --ui-green-tint: rgba(61, 214, 140, .1)
+
+  --ui-on-blue: #FFF
+  --ui-on-colour: #FFF
+  --ui-code-background: rgba(255, 255, 255, .08)
+  --ui-shadow-raised: 0 12px 32px rgba(0, 0, 0, .45)
+
+.ui-grey
+  --ui-grey-1: #222227
+  --ui-grey-2: #2B2B31
+  --ui-grey-3: #33333A
+  --ui-grey-4: #3B3B43
+  --ui-grey-5: #44444D
+  --ui-grey-6: #4D4D57
+  --ui-grey-7: #575762
+
+.ui-navy
+  --ui-grey-1: #202335
+  --ui-grey-2: #282C41
+  --ui-grey-3: #30354D
+  --ui-grey-4: #393E58
+  --ui-grey-5: #424865
+  --ui-grey-6: #4C5272
+  --ui-grey-7: #565D80
+
+  --ui-text-soft: #CBCEDF
+  --ui-text-muted: #9FA3BA
+  --ui-text-faint: #747991
+
+.ui-dark, .ui-grey, .ui-navy
+  color-scheme: dark
+
+:root
+  --ui-font: Inter, system-ui, sans-serif
+  --ui-font-code: "IBM Plex Mono", ui-monospace, Consolas, monospace
+
+  --ui-size-display: fluid(34, 48)
+  --ui-size-headline: fluid(28, 40)
+  --ui-size-title: fluid(22, 26)
+
+  --ui-type-display: unquote("700 var(--ui-size-display)/1.1 var(--ui-font)")
+  --ui-type-headline: unquote("700 var(--ui-size-headline)/1.1 var(--ui-font)")
+  --ui-type-title: unquote("700 var(--ui-size-title)/1.2 var(--ui-font)")
+  --ui-type-heading: 600 18px/1.3 var(--ui-font)
+  --ui-type-subheading: 600 16px/1.35 var(--ui-font)
+  --ui-type-large: 400 16px/1.6 var(--ui-font)
+  --ui-type-body: 400 14px/1.45 var(--ui-font)
+  --ui-type-strong: 600 14px/1.45 var(--ui-font)
+  --ui-type-small: 400 13px/1.4 var(--ui-font)
+  --ui-type-caption: 600 12px/1.35 var(--ui-font)
+  --ui-type-code: 400 12.5px/1.4 var(--ui-font-code)
+
+  --ui-space-1: 4px
+  --ui-space-2: 8px
+  --ui-space-3: 12px
+  --ui-space-4: 16px
+  --ui-space-5: 20px
+  --ui-space-6: 24px
+  --ui-space-7: 32px
+  --ui-space-8: fluid(32, 48)
+  --ui-space-9: fluid(48, 64)
+  --ui-space-10: fluid(64, 96)
+  --ui-space-11: fluid(80, 128)
+  --ui-space-12: fluid(96, 160)
+
+  --ui-section: fluid(40, 72)
+
+  --ui-radius-small: 2px
+  --ui-radius: 3px
+  --ui-radius-panel: 4px
+
+  --ui-control: 40px
+  --ui-control-small: 34px
+
+  --ui-speed: .12s
+
+.ui, .ui-level-1, .ui-dark, .ui-grey, .ui-navy
+  --ui-surface: var(--ui-grey-1)
+  --ui-field: var(--ui-grey-3)
+  --ui-field-hover: var(--ui-grey-4)
+  --ui-button: var(--ui-grey-4)
+  --ui-button-hover: var(--ui-grey-5)
+  --ui-button-active: var(--ui-grey-3)
+
+.ui-level-2
+  --ui-surface: var(--ui-grey-2)
+  --ui-field: var(--ui-grey-4)
+  --ui-field-hover: var(--ui-grey-5)
+  --ui-button: var(--ui-grey-5)
+  --ui-button-hover: var(--ui-grey-6)
+  --ui-button-active: var(--ui-grey-4)
+
+.ui-level-3
+  --ui-surface: var(--ui-grey-3)
+  --ui-field: var(--ui-grey-5)
+  --ui-field-hover: var(--ui-grey-6)
+  --ui-button: var(--ui-grey-6)
+  --ui-button-hover: var(--ui-grey-7)
+  --ui-button-active: var(--ui-grey-5)
+
+.ui, .ui-dark, .ui-grey, .ui-navy
+  background-color: var(--ui-surface)
+  color: var(--ui-text)
+
+.ui
+  font: var(--ui-type-body)
+  -webkit-font-smoothing: antialiased
+
+  &::-webkit-scrollbar, ::-webkit-scrollbar
+    width: 10px
+    height: 10px
+
+  &::-webkit-scrollbar-thumb, ::-webkit-scrollbar-thumb
+    min-height: 40px
+    border-radius: var(--ui-radius)
+    background-color: var(--ui-grey-6)
+    box-shadow: none
+
+    &:hover
+      background-color: var(--ui-grey-7)
+      box-shadow: none
+
+:where(.ui)
+  *, *::before, *::after
+    box-sizing: border-box
+
+.ui-display
+  font: var(--ui-type-display)
+  letter-spacing: -.03em
+
+.ui-headline
+  font: var(--ui-type-headline)
+  letter-spacing: -.03em
+
+.ui-title
+  font: var(--ui-type-title)
+  letter-spacing: -.02em
+
+.ui-heading
+  font: var(--ui-type-heading)
+  letter-spacing: -.01em
+
+.ui-subheading
+  font: var(--ui-type-subheading)
+
+.ui-large
+  font: var(--ui-type-large)
+
+.ui-body
+  font: var(--ui-type-body)
+
+.ui-strong
+  font: var(--ui-type-strong)
+
+.ui-small
+  font: var(--ui-type-small)
+  color: var(--ui-text-muted)
+
+.ui-caption
+  font: var(--ui-type-caption)
+  letter-spacing: .02em
+  color: var(--ui-text-muted)
+
+.ui-code
+  font: var(--ui-type-code)
+  padding: 2px 5px
+  border-radius: var(--ui-radius)
+  background-color: var(--ui-code-background)

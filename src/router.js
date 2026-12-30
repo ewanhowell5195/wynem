@@ -1,6 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
 
+const kit = import.meta.env.DEV ? [
+  { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Wynem" } }
+] : []
+
 // keep in sync with public/_redirects
 const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https://ewanhowell.com/cem/animation/"]].map(([path, url]) => ({
   path,
@@ -13,7 +17,7 @@ const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https
 
 export const router = createRouter({
   history: createWebHistory(),
-  routes: legacy.routes.concat(moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
+  routes: kit.concat(legacy.routes, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
   scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : to.path === from.path ? false : { top: 0 }
 })
 
