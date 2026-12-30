@@ -1,0 +1,79 @@
+popover()
+  position: absolute
+  top: calc(100% + 8px)
+  left: 0
+  right: 0
+  z-index: 20
+  overflow: hidden
+  border: 1px solid var(--ui-line-strong)
+  border-radius: var(--ui-radius)
+  background-color: var(--ui-surface)
+  box-shadow: var(--ui-shadow-raised)
+
+  &.above
+    top: auto
+    bottom: calc(100% + 8px)
+
+menu-options()
+  position: relative
+  display: flex
+  flex-direction: column
+  gap: 2px
+  padding: var(--ui-space-1)
+  overflow: hidden auto
+  outline: none
+
+menu-option()
+  display: flex
+  align-items: center
+  gap: var(--ui-space-2)
+  flex: none
+  min-height: var(--ui-control-small)
+  padding: 6px var(--ui-space-2)
+  border-radius: var(--ui-radius-small)
+  color: var(--ui-text-soft)
+  font: var(--ui-type-body)
+  text-align: left
+  cursor: pointer
+  user-select: none
+
+  &.active
+    background-color: var(--ui-field)
+    color: var(--ui-text)
+
+  &.selected
+    color: var(--ui-text)
+
+menu-filter()
+  display: flex
+  align-items: center
+  gap: var(--ui-space-2)
+  padding: 0 var(--ui-space-3)
+  border-bottom: 1px solid var(--ui-line-strong)
+  cursor: text
+
+  svg
+    flex: none
+    width: 18px
+    height: 18px
+    fill: var(--ui-text-faint)
+
+  input
+    flex: 1
+    min-width: 0
+    height: var(--ui-control)
+    padding: 0
+    border: none
+    outline: none
+    background: none
+    color: var(--ui-text)
+    font: var(--ui-type-body)
+
+    &::placeholder
+      color: var(--ui-text-faint)
+
+menu-empty()
+  padding: var(--ui-space-4) var(--ui-space-3)
+  color: var(--ui-text-muted)
+  font: var(--ui-type-small)
+  text-align: center

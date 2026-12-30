@@ -7,22 +7,40 @@
   import Spinner from "../../kit/Spinner.vue"
   import TextInput from "../../kit/TextInput.vue"
   import TextArea from "../../kit/TextArea.vue"
+  import TagInput from "../../kit/TagInput.vue"
+  import NumberInput from "../../kit/NumberInput.vue"
+  import DateInput from "../../kit/DateInput.vue"
+  import CodeInput from "../../kit/CodeInput.vue"
+  import EmojiPicker from "../../kit/EmojiPicker.vue"
+  import FilePicker from "../../kit/FilePicker.vue"
   import Select from "../../kit/Select.vue"
+  import MultiSelect from "../../kit/MultiSelect.vue"
   import ColourPicker from "../../kit/ColourPicker.vue"
   import Toggle from "../../kit/Toggle.vue"
   import Checkbox from "../../kit/Checkbox.vue"
   import Radio from "../../kit/Radio.vue"
   import ChoiceBar from "../../kit/ChoiceBar.vue"
   import Chip from "../../kit/Chip.vue"
+  import Badge from "../../kit/Badge.vue"
+  import Avatar from "../../kit/Avatar.vue"
   import Slider from "../../kit/Slider.vue"
   import Tabs from "../../kit/Tabs.vue"
   import Panel from "../../kit/Panel.vue"
+  import List from "../../kit/List.vue"
+  import Table from "../../kit/Table.vue"
+  import LinkRow from "../../kit/LinkRow.vue"
   import SettingRow from "../../kit/SettingRow.vue"
   import Notice from "../../kit/Notice.vue"
+  import Empty from "../../kit/Empty.vue"
+  import Loading from "../../kit/Loading.vue"
+  import Failed from "../../kit/Failed.vue"
   import Modal from "../../kit/Modal.vue"
+  import ConfirmModal from "../../kit/ConfirmModal.vue"
+  import Menu from "../../kit/Menu.vue"
+  import Popover from "../../kit/Popover.vue"
   import SaveBar from "../../kit/SaveBar.vue"
 
-  const sections = ["Colours", "Themes", "Typography", "Sizes", "Buttons", "Inputs", "Choices", "Panels", "Messages", "Overlays"]
+  const sections = ["Colours", "Themes", "Typography", "Sizes", "Buttons", "Inputs", "Choices", "Panels", "Lists", "Tables", "Links", "Labels", "Messages", "Overlays"]
 
   const colours = [
     {
@@ -35,52 +53,66 @@
     { name: "Status", swatches: [["red", "Danger"], ["red-text", "Danger text"], ["amber", "Warning"], ["green", "Success"]] }
   ]
 
-  const type = [
-    ["display", "Display", "A bot that does everything"],
-    ["headline", "Headline", "Add Wynem to your server"],
-    ["title", "Title", "Moderation"],
-    ["heading", "Heading", "Blocked emojis"],
-    ["subheading", "Subheading", "Delete all records?"],
-    ["large", "Large", "Wynem is a multipurpose Discord bot, covering moderation, image editing, Minecraft, games, and a lot more!"],
-    ["body", "Body", "Choose how Wynem moderates this server."],
-    ["strong", "Strong", "Warn in direct messages"],
-    ["small", "Small", "Send the member a message when they are warned."],
-    ["caption", "Caption", "Log channel"],
-    ["code", "Code", "w!help"]
-  ]
+  const type = ["display", "headline", "title", "heading", "subheading", "large", "body", "strong", "small", "caption", "code"]
 
   const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   const radii = [["radius-small", "Small"], ["radius", "Controls"], ["radius-panel", "Panels"]]
-  const channels = ["mod-log", "general", "staff-chat", "announcements"]
-  const roles = ["Muted", "Timed out", "Quarantine"]
+  const options = ["Option 1", "Option 2", "Option 3", "Option 4"]
+  const manyOptions = Array.from({ length: 30 }, (_, i) => `Option ${i + 1}`)
+  const detailed = [{ value: "red", label: "Option 1", colour: "#E5484D", description: "Description" }, { value: "green", label: "Option 2", colour: "#3DD68C", description: "Description" }, { value: "blue", label: "Option 3", colour: "#6C80F6", detail: "Detail" }]
+  const inserts = [{ name: "item1", description: "Description" }, { name: "item2", description: "Description" }, { name: "item3", description: "Description" }]
+  const emojis = [{ name: "Group 1", options: [["😀", "grinning"], ["😂", "joy"], ["🥳", "partying"], ["😎", "sunglasses"], ["🤔", "thinking"], ["😭", "sob"]] }, { name: "Group 2", options: [["⭐", "star"], ["🎉", "tada"], ["🔥", "fire"], ["💎", "gem"], ["🎮", "video game"], ["🎨", "art"]] }].map(({ name, options }) => ({ name, options: options.map(([value, label]) => ({ value, label })) }))
+  const columns = [{ id: "name", label: "Name" }, { id: "description", label: "Description", empty: "Empty" }, { id: "detail", label: "Detail", width: "auto", wideOnly: true }]
+  const rows = [{ name: "Row 1", description: "Description", detail: "Detail" }, { name: "Row 2", description: "", detail: "Detail" }, { name: "Row 3", description: "A long description that gets cut off when it does not fit in the space that the column has left for it", detail: "Detail" }]
+  const groups = [{ name: "Group 1", rows: rows.slice(0, 2) }, { name: "Group 2", rows: rows.slice(2) }]
+  const pictures = ["https://picsum.photos/id/28/160", "https://picsum.photos/id/29/160"]
+  const menuItems = [{ label: "Item 1", icon: "edit" }, { label: "Item 2", icon: "copy" }, { label: "Disabled", icon: "download", disabled: true }, { label: "Danger", icon: "bin", danger: true }]
+  const manyItems = Array.from({ length: 20 }, (_, i) => ({ label: `Item ${i + 1}`, checked: !i }))
   const levels = [["ui-level-1", "Page"], ["ui-level-2", "Panel"], ["ui-level-3", "Raised"]]
 
   const root = ref()
   const values = reactive({})
   const state = reactive({
-    prefix: "w!",
-    search: "poll",
+    text: "Text",
     empty: "",
-    timeout: "45 days",
-    notes: "",
+    search: "Search text",
+    inserts: "Text with {{item1}}",
+    long: "",
+    code: 'const roll = Math.ceil(Math.random() * 6)\nreturn `You rolled a ${roll}`',
+    option: "Option 1",
+    none: null,
+    detailed: "red",
+    manyOption: "Option 12",
+    custom: "",
+    number: 2.5,
+    whole: 5,
+    date: "2027-01-01T12:00:00.000Z",
     colour: "6C80F6",
     accent: null,
-    channel: "mod-log",
-    role: null,
+    emoji: "⭐",
     level: "",
-    blocked: true,
-    warn: false,
+    toggleOn: true,
+    toggleOff: false,
     locked: true,
-    remove: true,
-    dm: false,
-    audience: "everyone",
-    action: "Warn",
-    volume: 60,
-    tab: "Settings",
-    mute: "Muted",
-    chips: [{ name: "Moderator", colour: "#E67E22" }, { name: "Helper", colour: "#2ECC71" }],
-    saving: false,
-    modal: false
+    checked: true,
+    unchecked: false,
+    radio: "1",
+    choice: "Option 2",
+    slider: 60,
+    tab: "Tab 1",
+    picked: ["Option 1", "Option 3"],
+    colours: ["red", "blue"],
+    ordered: ["Option 2", "Option 4", "Option 1"],
+    files: [],
+    item: true,
+    chips: [{ name: "Chip 1", colour: "#E67E22" }, { name: "Chip 2", colour: "#2ECC71" }],
+    tags: ["Tag 1", "Tag 2", "Tag 3"],
+    list: ["Item 1", "Item 2", "Item 3"],
+    cards: ["Item 1", "Item 2", "Item 3", "Item 4"],
+    card: 0,
+    loading: false,
+    modal: false,
+    confirm: false
   })
 
   function read() {
@@ -94,7 +126,7 @@
       probe.style.width = `var(--ui-${name})`
       values[name] = `${Math.round(parseFloat(getComputedStyle(probe).width))}px`
     }
-    for (const [name] of type) {
+    for (const name of type) {
       probe.className = `ui-${name}`
       const font = getComputedStyle(probe)
       const size = parseFloat(font.fontSize)
@@ -103,9 +135,9 @@
     probe.remove()
   }
 
-  function save() {
-    state.saving = true
-    setTimeout(() => state.saving = false, 1500)
+  function load() {
+    state.loading = true
+    setTimeout(() => state.loading = false, 1500)
   }
 
   function jump(section) {
@@ -170,9 +202,9 @@
           <h2 class="ui-title">Typography</h2>
           <p class="ui-small">Inter for everything, IBM Plex Mono for code.</p>
           <div class="type">
-            <div v-for="[name, label, sample] in type" :key="name">
-              <span class="ui-caption">{{ label }}<code>{{ values[name] }}</code></span>
-              <div><span :class="`ui-${name}`">{{ sample }}</span></div>
+            <div v-for="name in type" :key="name">
+              <span class="ui-caption">{{ name[0].toUpperCase() + name.slice(1) }}<code>{{ values[name] }}</code></span>
+              <div><span :class="`ui-${name}`">The quick brown fox jumps over the lazy dog</span></div>
             </div>
           </div>
         </section>
@@ -219,29 +251,31 @@
           <div class="group">
             <h3 class="ui-caption">Kinds</h3>
             <div class="row">
-              <Button>Save changes</Button>
-              <Button secondary>Cancel</Button>
-              <Button ghost>Learn more</Button>
-              <Button danger>Delete</Button>
-              <Button ghost danger>Reset</Button>
+              <Button>Primary</Button>
+              <Button secondary>Secondary</Button>
+              <Button ghost>Ghost</Button>
+              <Button danger>Danger</Button>
+              <Button ghost danger>Ghost danger</Button>
+              <Button dashed icon="add">Dashed</Button>
             </div>
           </div>
           <div class="group">
             <h3 class="ui-caption">Small</h3>
             <div class="row">
-              <Button small>Save</Button>
-              <Button small secondary>Cancel</Button>
-              <Button small ghost>Learn more</Button>
-              <Button small danger>Delete</Button>
-              <Button small ghost danger>Reset</Button>
+              <Button small>Primary</Button>
+              <Button small secondary>Secondary</Button>
+              <Button small ghost>Ghost</Button>
+              <Button small danger>Danger</Button>
+              <Button small ghost danger>Ghost danger</Button>
+              <Button small dashed icon="add">Dashed</Button>
             </div>
           </div>
           <div class="group">
             <h3 class="ui-caption">With an icon</h3>
             <div class="row">
-              <Button icon="add">Add command</Button>
-              <Button secondary icon="download">Export</Button>
-              <Button danger icon="bin">Delete all</Button>
+              <Button icon="add">Primary</Button>
+              <Button secondary icon="download">Secondary</Button>
+              <Button danger icon="bin">Danger</Button>
             </div>
           </div>
           <div class="group">
@@ -249,41 +283,98 @@
             <div class="row">
               <Button disabled>Disabled</Button>
               <Button secondary disabled>Disabled</Button>
-              <Button loading>Save changes</Button>
-              <Button :loading="state.saving" @click="save">Click to save</Button>
+              <Button loading>Loading</Button>
+              <Button :loading="state.loading" @click="load">Click to load</Button>
               <Spinner />
             </div>
           </div>
           <div class="group">
             <h3 class="ui-caption">Icon buttons</h3>
             <div class="row">
-              <IconButton icon="add" label="Add" />
-              <IconButton icon="copy" label="Copy" />
-              <IconButton icon="bin" label="Delete" danger />
-              <IconButton icon="settings" label="Settings" disabled />
-              <IconButton icon="add" label="Add" small />
-              <IconButton icon="bin" label="Delete" danger small />
+              <IconButton icon="add" label="Icon button" />
+              <IconButton icon="bin" label="Danger" danger />
+              <IconButton icon="settings" label="Disabled" disabled />
+              <IconButton icon="add" label="Small" small />
+              <IconButton icon="bin" label="Small danger" danger small />
+              <IconButton icon="add" label="Dashed" dashed />
+              <IconButton icon="add" label="Small dashed" dashed small />
             </div>
           </div>
         </section>
 
         <section id="kit-inputs">
           <h2 class="ui-title">Inputs</h2>
-          <div class="grid">
-            <TextInput v-model="state.prefix" label="Prefix">
-              <template #help>Used for commands like <code class="ui-code">{{ state.prefix }}help</code>.</template>
-            </TextInput>
-            <TextInput v-model="state.search" label="Search" icon="search" placeholder="Search commands" />
-            <TextInput v-model="state.empty" label="Nickname" placeholder="Wynem" help="Shown in this server only." />
-            <TextInput v-model="state.timeout" label="Timeout length" error="The longest timeout Discord allows is 28 days." />
-            <Select v-model="state.channel" label="Log channel" prefix="#" :options="channels" />
-            <Select v-model="state.role" label="Mute role" prefix="@" placeholder="Choose a role" :options="roles" />
-            <ColourPicker v-model="state.colour" label="Embed colour" default="6C80F6" help="Used on the messages that Wynem sends." />
-            <ColourPicker v-model="state.accent" label="Role colour" />
-            <TextInput v-model="state.empty" label="Disabled" placeholder="Not available" disabled />
-            <Select v-model="state.channel" label="Disabled" prefix="#" :options="channels" disabled />
+          <div class="group">
+            <h3 class="ui-caption">Text</h3>
+            <div class="grid">
+              <TextInput v-model="state.text" label="Text" />
+              <TextInput v-model="state.empty" label="Placeholder and help" placeholder="Placeholder">
+                <template #help>Help can include <code class="ui-code">code</code>.</template>
+              </TextInput>
+              <TextInput v-model="state.search" label="Icon and clear button" icon="search" placeholder="Search" clearable />
+              <TextInput v-model="state.inserts" label="Insert menu" :inserts="inserts" />
+              <TextInput v-model="state.text" label="Error" error="What is wrong and how to fix it." />
+              <TextInput v-model="state.text" label="Disabled" disabled />
+            </div>
+            <TextArea v-model="state.long" label="Long text" placeholder="Placeholder" help="Grows to fit, and shows a count close to its limit." :inserts="inserts" :maxlength="200" />
+            <CodeInput v-model="state.code" label="Code" :maxlength="4000" />
           </div>
-          <TextArea v-model="state.notes" label="Welcome message" placeholder="Welcome to the server!" help="Sent when a member joins." />
+          <div class="group">
+            <h3 class="ui-caption">Tags</h3>
+            <div class="grid">
+              <TagInput v-model="state.tags" label="Tags" placeholder="Add a tag" help="Press Enter or type a comma to add a tag." />
+              <TagInput v-model="state.tags" label="Limit" :max="5" />
+              <TagInput v-model="state.tags" label="Error" error="What is wrong and how to fix it." :invalid-tags="[1]" />
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Select menu</h3>
+            <div class="grid">
+              <Select v-model="state.option" label="Select" :options="options" />
+              <Select v-model="state.none" label="Placeholder" placeholder="Choose an option" :options="options" />
+              <Select v-model="state.option" label="Prefix" prefix="#" :options="options" />
+              <Select v-model="state.option" label="Default" default="Option 1" :options="options" />
+              <Select v-model="state.detailed" label="Descriptions and colours" :options="detailed" />
+              <Select v-model="state.manyOption" label="Search" searchable :options="manyOptions" />
+              <Select v-model="state.custom" label="Search and custom value" custom placeholder="Choose or type a value" :options="options" />
+              <Select v-model="state.none" label="Error" placeholder="Choose an option" error="Choose an option to continue." :options="options" />
+              <Select v-model="state.option" label="Disabled" :options="options" disabled />
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Multi-select</h3>
+            <div class="grid">
+              <MultiSelect v-model="state.picked" label="Multi-select" placeholder="Add an option" :options="options" />
+              <MultiSelect v-model="state.colours" label="Colours and a limit" placeholder="Add an option" :options="detailed" :max="3" />
+              <MultiSelect v-model="state.ordered" label="Reorderable" placeholder="Add an option" reorderable searchable :options="manyOptions" />
+              <MultiSelect v-model="state.picked" label="Error" placeholder="Add an option" error="What is wrong and how to fix it." :options="options" />
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Number</h3>
+            <div class="grid">
+              <NumberInput v-model="state.number" label="Number" />
+              <NumberInput v-model="state.number" label="Unit" unit="seconds" />
+              <NumberInput v-model="state.whole" label="Whole numbers from 1 to 100" :min="1" :max="100" integer />
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Pickers</h3>
+            <div class="grid">
+              <DateInput v-model="state.date" label="Date and time" />
+              <ColourPicker v-model="state.colour" label="Colour" />
+              <ColourPicker v-model="state.accent" label="Colour with a default" default="6C80F6" />
+              <EmojiPicker v-model="state.emoji" label="Emoji" :groups="emojis" />
+              <EmojiPicker v-model="state.emoji" label="Emoji that can be removed" :groups="emojis" clearable />
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Files</h3>
+            <div class="grid">
+              <FilePicker multiple :description="state.files.length ? state.files.join(', ') : 'Or drop one here'" @pick="state.files = $event.map(file => file.name)" />
+              <FilePicker title="Disabled" disabled />
+            </div>
+          </div>
         </section>
 
         <section id="kit-choices">
@@ -291,91 +382,216 @@
           <div class="group">
             <h3 class="ui-caption">Toggles</h3>
             <div class="row">
-              <Toggle v-model="state.blocked" />
-              <Toggle v-model="state.warn" />
+              <Toggle v-model="state.toggleOn" />
+              <Toggle v-model="state.toggleOff" />
               <Toggle v-model="state.locked" disabled />
             </div>
           </div>
           <div class="group">
             <h3 class="ui-caption">Checkboxes and radio buttons</h3>
             <div class="row wide">
-              <Checkbox v-model="state.remove">Delete the message</Checkbox>
-              <Checkbox v-model="state.dm">Send a DM</Checkbox>
+              <Checkbox v-model="state.checked">Checkbox</Checkbox>
+              <Checkbox v-model="state.unchecked">Checkbox</Checkbox>
               <Checkbox v-model="state.locked" disabled>Disabled</Checkbox>
             </div>
             <div class="row wide">
-              <Radio v-model="state.audience" value="everyone">Everyone</Radio>
-              <Radio v-model="state.audience" value="members">Members only</Radio>
-              <Radio v-model="state.audience" value="staff" disabled>Disabled</Radio>
+              <Radio v-model="state.radio" value="1">Radio button 1</Radio>
+              <Radio v-model="state.radio" value="2">Radio button 2</Radio>
+              <Radio v-model="state.radio" value="3" disabled>Disabled</Radio>
             </div>
           </div>
           <div class="group">
             <h3 class="ui-caption">Choice bar</h3>
-            <ChoiceBar v-model="state.action" label="Action" :options="['Off', 'Warn', 'Timeout', 'Ban']" />
+            <ChoiceBar v-model="state.choice" label="Choice bar" :options="options" />
           </div>
           <div class="group">
             <h3 class="ui-caption">Tabs</h3>
-            <Tabs v-model="state.tab" :tabs="['Settings', 'Records', 'AutoMod']" />
+            <Tabs v-model="state.tab" :tabs="['Tab 1', 'Tab 2', 'Tab 3']" />
           </div>
           <div class="group">
             <h3 class="ui-caption">Chips</h3>
             <div class="row">
               <Chip v-for="chip in state.chips" :key="chip.name" :colour="chip.colour" removable @remove="state.chips.splice(state.chips.indexOf(chip), 1)">{{ chip.name }}</Chip>
-              <Chip>Plain</Chip>
-              <Chip add>Add role</Chip>
+              <Chip>Chip</Chip>
+              <Chip add>Add chip</Chip>
             </div>
           </div>
           <div class="group">
             <h3 class="ui-caption">Slider</h3>
-            <Slider v-model="state.volume" label="Volume" suffix="%" class="narrow" />
+            <Slider v-model="state.slider" label="Slider" class="narrow" />
+            <Slider v-model="state.slider" label="Slider with a number input and unit" suffix="%" class="narrow" editable integer />
           </div>
         </section>
 
         <section id="kit-panels">
           <h2 class="ui-title">Panels</h2>
-          <p class="ui-small">A settings page built from the parts above.</p>
-          <div class="example">
-            <div>
-              <h3 class="ui-title">Moderation</h3>
-              <p class="ui-small">Choose how Wynem moderates this server.</p>
-            </div>
-            <Tabs v-model="state.tab" :tabs="['Settings', 'Records', 'AutoMod']" />
+          <div class="group">
+            <h3 class="ui-caption">Panel</h3>
+            <Panel padded>Panel content</Panel>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Panel with setting rows</h3>
             <Panel>
-              <SettingRow label="Blocked emojis" description="Stop members reacting with the emojis you pick.">
-                <Toggle v-model="state.blocked" />
+              <SettingRow label="Toggle" description="Description">
+                <Toggle v-model="state.toggleOn" />
               </SettingRow>
-              <SettingRow label="Warn in direct messages" description="Send the member a message when they are warned.">
-                <Toggle v-model="state.warn" />
+              <SettingRow label="Button" description="Description">
+                <Button small secondary>Button</Button>
               </SettingRow>
-              <SettingRow label="Mute role" description="Given to members when they are muted.">
-                <Select v-model="state.mute" prefix="@" :options="roles" class="compact" />
+              <SettingRow label="Select" description="Description">
+                <Select v-model="state.option" :options="options" class="compact" />
               </SettingRow>
-              <SettingRow label="Action" description="What happens when a blocked emoji is used.">
-                <ChoiceBar v-model="state.action" label="Action" :options="['Off', 'Warn', 'Timeout', 'Ban']" />
+              <SettingRow label="Choice bar" description="Description">
+                <ChoiceBar v-model="state.choice" label="Choice bar" :options="options" />
+              </SettingRow>
+              <SettingRow field label="Field" description="The input takes half of the row.">
+                <TextInput v-model="state.text" aria-label="Field" />
+              </SettingRow>
+              <SettingRow field stacked label="Stacked field" description="The input takes the full width.">
+                <TextArea v-model="state.long" placeholder="Placeholder" aria-label="Stacked field" />
               </SettingRow>
             </Panel>
-            <Panel padded>
-              <TextArea v-model="state.notes" label="Warning message" placeholder="You have been warned." />
+          </div>
+        </section>
+
+        <section id="kit-lists">
+          <h2 class="ui-title">Lists</h2>
+          <div class="group">
+            <h3 class="ui-caption">List</h3>
+            <List v-slot="{ entry }" v-model="state.list">{{ entry }}</List>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Reorderable and removable</h3>
+            <p class="ui-small">Drag the handle, or focus it and use the arrow keys.</p>
+            <List v-slot="{ entry }" v-model="state.list" reorderable removable :names="state.list">{{ entry }}</List>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Selectable grid</h3>
+            <p class="ui-small">The whole item can be dragged.</p>
+            <List v-slot="{ entry }" v-model="state.cards" v-model:selected="state.card" grid selectable reorderable :names="state.cards">{{ entry }}</List>
+          </div>
+        </section>
+
+        <section id="kit-tables">
+          <h2 class="ui-title">Tables</h2>
+          <p class="ui-small">Columns stack into one when there is not enough room for them.</p>
+          <div class="group">
+            <h3 class="ui-caption">Table</h3>
+            <Panel><Table :columns="columns" :rows="rows" /></Panel>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Groups, icons, links, and actions</h3>
+            <Panel>
+              <Table :columns="columns" :groups="groups" :icon="() => 'star'" :to="() => '/kit'">
+                <template #actions>
+                  <IconButton small icon="copy" label="Duplicate" />
+                  <IconButton small danger icon="bin" label="Remove" />
+                </template>
+              </Table>
             </Panel>
+          </div>
+        </section>
+
+        <section id="kit-links">
+          <h2 class="ui-title">Links</h2>
+          <div class="group">
+            <h3 class="ui-caption">Link rows</h3>
+            <Panel>
+              <LinkRow to="/kit" title="Title" />
+              <LinkRow to="/kit" icon="star" title="Title" description="Description" />
+              <LinkRow to="/kit" icon="star" title="Title" description="Description"><template #end><Badge>5</Badge></template></LinkRow>
+              <LinkRow to="/kit" title="Title" subtitle="Subtitle" description="Description" detail="Detail"><template #start><Avatar :src="pictures[0]" :size="36" /></template></LinkRow>
+            </Panel>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Link cards</h3>
+            <div class="grid">
+              <LinkRow card to="/kit" title="Title"><template #start><Avatar squircle :src="pictures[1]" :size="36" /></template></LinkRow>
+              <LinkRow card to="/kit" icon="star" title="Title" description="Description" />
+              <LinkRow card href="/kit" link-icon="add" title="Another icon"><template #start><Avatar squircle name="Another icon" :size="36" /></template></LinkRow>
+            </div>
+          </div>
+        </section>
+
+        <section id="kit-labels">
+          <h2 class="ui-title">Labels</h2>
+          <div class="group">
+            <h3 class="ui-caption">Badges</h3>
+            <div class="row">
+              <Badge>Badge</Badge>
+              <Badge>12</Badge>
+              <Badge type="info">Info</Badge>
+              <Badge type="success">Success</Badge>
+              <Badge type="warning">Warning</Badge>
+              <Badge type="danger">Danger</Badge>
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Avatars</h3>
+            <p class="ui-small">Shows initials without a picture, or an icon without a name.</p>
+            <div class="row">
+              <Avatar :src="pictures[0]" :size="72" />
+              <Avatar :src="pictures[0]" />
+              <Avatar :src="pictures[0]" :size="28" />
+              <Avatar name="First Last" />
+              <Avatar />
+              <Avatar squircle :src="pictures[1]" :size="72" />
+              <Avatar squircle :src="pictures[1]" />
+              <Avatar squircle name="First Last" />
+            </div>
           </div>
         </section>
 
         <section id="kit-messages">
           <h2 class="ui-title">Messages</h2>
           <div class="stack">
-            <Notice title="Wynem is missing a permission">Give Wynem the Manage Roles permission so it can mute members.</Notice>
-            <Notice type="danger" title="Unable to save">Wynem could not be reached. Try again in a moment.</Notice>
-            <Notice type="success" title="Saved">Your changes are live in this server.</Notice>
-            <Notice type="info">Changes to slash commands can take a few minutes to show in Discord.</Notice>
+            <Notice title="Warning">Description</Notice>
+            <Notice type="danger" title="Danger">Description</Notice>
+            <Notice type="success" title="Success">Description</Notice>
+            <Notice type="info" title="Info">Description</Notice>
+            <Notice type="info">Without a title</Notice>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Empty</h3>
+            <Empty class="full">There is nothing here yet</Empty>
+            <Empty plain class="full">Without a panel</Empty>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Loading</h3>
+            <Loading class="full" />
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Failed</h3>
+            <Failed class="full">What went wrong.</Failed>
           </div>
         </section>
 
         <section id="kit-overlays">
           <h2 class="ui-title">Overlays</h2>
           <div class="group">
-            <h3 class="ui-caption">Modal</h3>
+            <h3 class="ui-caption">Menus</h3>
             <div class="row">
-              <Button danger @click="state.modal = true">Delete all records</Button>
+              <Menu :items="menuItems"><template #trigger="{ toggle, open }"><Button secondary aria-haspopup="menu" :aria-expanded="open" @click="toggle">Menu</Button></template></Menu>
+              <Menu :items="[{ label: 'Stays open', checked: state.item, keepOpen: true, run: () => state.item = !state.item }, { label: 'Item 2' }]"><template #trigger="{ toggle, open }"><Button secondary aria-haspopup="menu" :aria-expanded="open" @click="toggle">Checked items</Button></template></Menu>
+              <Menu searchable :items="manyItems" :footer="[{ label: 'Footer item', icon: 'grid' }]"><template #trigger="{ toggle, open }"><Button secondary aria-haspopup="menu" :aria-expanded="open" @click="toggle">Search and footer</Button></template></Menu>
+              <Menu right :items="menuItems"><template #trigger="{ toggle, open }"><IconButton icon="more" label="Right aligned" aria-haspopup="menu" :aria-expanded="open" @click="toggle" /></template></Menu>
+            </div>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Popover</h3>
+            <Popover>
+              <template #trigger="{ toggle, open }"><Button secondary :aria-expanded="open" @click="toggle">Popover</Button></template>
+              <template #default="{ close }">
+                <TextInput v-model="state.text" label="Text" />
+                <Button small @click="close">Done</Button>
+              </template>
+            </Popover>
+          </div>
+          <div class="group">
+            <h3 class="ui-caption">Modals</h3>
+            <div class="row">
+              <Button secondary @click="state.modal = true">Modal</Button>
+              <Button secondary @click="state.confirm = true">Confirm modal</Button>
             </div>
           </div>
           <div class="group">
@@ -388,13 +604,14 @@
         </section>
       </main>
 
-      <Modal v-model="state.modal" title="Delete all records?">
-        This removes every record for this member. It cannot be undone.
+      <Modal v-model="state.modal" title="Modal title">
+        Modal content
         <template #actions>
           <Button secondary @click="state.modal = false">Cancel</Button>
-          <Button danger @click="state.modal = false">Delete all</Button>
+          <Button @click="state.modal = false">Confirm</Button>
         </template>
       </Modal>
+      <ConfirmModal v-model="state.confirm" title="Confirm modal title" confirm="Confirm" failed @confirm="state.confirm = false">Modal content, with the message shown when confirming fails.</ConfirmModal>
     </div>
   </KitShell>
 </template>
@@ -429,6 +646,9 @@
 
     & > *
       max-width: 100%
+
+    > .grid, > .list, > .field, > .panel
+      width: 100%
 
   .row
     display: flex
@@ -549,12 +769,6 @@
 
     code:first-of-type
       width: 120px
-
-  .example
-    display: flex
-    flex-direction: column
-    gap: var(--ui-space-4)
-    max-width: 640px
 
     h3 + p
       margin-top: var(--ui-space-1)

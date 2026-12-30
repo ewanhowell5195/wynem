@@ -1,7 +1,8 @@
 <script setup>
   import { computed } from "vue"
+  import NumberInput from "./NumberInput.vue"
 
-  const props = defineProps({ min: { type: Number, default: 0 }, max: { type: Number, default: 100 }, step: { type: Number, default: 1 }, suffix: { type: String, default: "" }, label: String, disabled: Boolean })
+  const props = defineProps({ min: { type: Number, default: 0 }, max: { type: Number, default: 100 }, step: { type: Number, default: 1 }, suffix: { type: String, default: "" }, label: String, editable: Boolean, integer: Boolean, invalid: Boolean, disabled: Boolean })
 
   const value = defineModel({ type: Number })
 
@@ -11,7 +12,8 @@
 <template>
   <div class="slider" :class="{ disabled }">
     <input type="range" v-model.number="value" :min="min" :max="max" :step="step" :disabled="disabled" :aria-label="label" :style="{ '--ratio': ratio }">
-    <output>{{ value }}{{ suffix }}</output>
+    <div v-if="editable" class="number"><NumberInput v-model="value" :min="min" :max="max" :unit="suffix" :integer="integer" :invalid="invalid" :aria-label="label" /></div>
+    <output v-else>{{ value }}{{ suffix }}</output>
   </div>
 </template>
 
@@ -38,7 +40,7 @@
       opacity: .45
       pointer-events: none
 
-  input
+  input[type=range]
     flex: 1
     min-width: 0
     height: 18px
@@ -69,6 +71,10 @@
 
       &::-moz-range-thumb
         box-shadow: 0 0 0 4px var(--ui-blue-ring)
+
+  .number
+    flex: none
+    width: 92px
 
   output
     min-width: 40px

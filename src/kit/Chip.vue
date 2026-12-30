@@ -1,7 +1,7 @@
 <script setup>
   import Icon from "../components/Icon.js"
 
-  defineProps({ colour: String, removable: Boolean, add: Boolean })
+  defineProps({ colour: String, name: String, removable: Boolean, invalid: Boolean, add: Boolean })
   defineEmits(["remove"])
 </script>
 
@@ -10,10 +10,10 @@
     <Icon name="add" />
     <slot></slot>
   </button>
-  <span v-else class="chip">
+  <span v-else class="chip" :class="{ invalid }">
     <i v-if="colour" :style="{ backgroundColor: colour }"></i>
-    <slot></slot>
-    <button v-if="removable" type="button" class="remove" aria-label="Remove" @click="$emit('remove')"><Icon name="close" /></button>
+    <span class="text"><slot>{{ name }}</slot></span>
+    <button v-if="removable" type="button" class="remove" :aria-label="name ? `Remove ${name}` : 'Remove'" @click="$emit('remove')"><Icon name="close" /></button>
   </span>
 </template>
 
@@ -32,12 +32,25 @@
     font-weight: 500
     white-space: nowrap
 
+  span.chip
+    max-width: 100%
+
+  .text
+    min-width: 0
+    overflow: hidden
+    text-overflow: ellipsis
+
+  .invalid
+    border-color: var(--ui-red)
+
   i
+    flex: none
     width: 10px
     height: 10px
     border-radius: 50%
 
   svg
+    flex: none
     width: 14px
     height: 14px
     fill: currentColor

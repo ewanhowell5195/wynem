@@ -1,27 +1,72 @@
 <script setup>
+  import { ref, computed, watch, onMounted } from "vue"
+  import { insertText } from "../lib/insert.js"
   import Field from "./Field.vue"
+  import PlaceholderMenu from "./PlaceholderMenu.vue"
 
   defineOptions({ inheritAttrs: false })
-  defineProps({ label: String, help: String, error: String, disabled: Boolean })
+  const props = defineProps({ label: String, help: String, error: String, invalid: Boolean, inserts: Array, maxlength: Number, disabled: Boolean })
 
   const value = defineModel({ type: String })
+
+  const area = ref()
+  const nearLimit = computed(() => props.maxlength && value.value.length > props.maxlength * .8)
+
+  function resize() {
+    area.value.style.height = "0"
+    area.value.style.height = `${area.value.scrollHeight}px`
+  }
+
+  watch(value, resize, { flush: "post" })
+  onMounted(resize)
 </script>
 
 <template>
   <Field :label="label" :help="help" :error="error" v-slot="{ id }">
-    <textarea :id="id" v-model="value" v-bind="$attrs" class="control" :class="{ invalid: error, disabled }" :disabled="disabled" :aria-invalid="!!error || undefined"></textarea>
+    <div class="control" :class="{ invalid: invalid || error, disabled }" @click.self="area.focus()">
+      <textarea :id="id" ref="area" v-model="value" rows="1" v-bind="$attrs" :maxlength="maxlength" :disabled="disabled" :aria-invalid="!!(invalid || error) || undefined"></textarea>
+      <div v-if="inserts || nearLimit" class="bottom">
+        <span v-if="nearLimit">{{ value.length }} / {{ maxlength }}</span>
+        <PlaceholderMenu v-if="inserts" :items="inserts" @insert="insertText(area, $event)" />
+      </div>
+    </div>
   </Field>
 </template>
 
 <style lang="stylus" scoped>
   @import "./control.styl"
 
-  textarea.control
+  .control
     display: block
-    min-height: 96px
-    padding: var(--ui-space-3) var(--ui-space-3)
-    resize: vertical
+    padding: var(--ui-space-3)
+    cursor: text
+
+  textarea
+    display: block
+    width: 100%
+    min-height: 72px
+    max-height: 480px
+    padding: 0
+    border: none
+    outline: none
+    resize: none
+    background: none
+    color: inherit
+    font: inherit
 
     &::placeholder
       color: var(--ui-text-faint)
+
+  .bottom
+    display: flex
+    align-items: center
+    justify-content: flex-end
+    gap: var(--ui-space-3)
+    margin: var(--ui-space-1) -6px -6px 0
+    cursor: default
+
+    span
+      color: var(--ui-text-faint)
+      font: var(--ui-type-small)
+      user-select: none
 </style>

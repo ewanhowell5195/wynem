@@ -10,7 +10,7 @@
   <div class="field">
     <label v-if="label" :for="id">{{ label }}</label>
     <slot :id="id"></slot>
-    <p v-if="error" class="error">{{ error }}</p>
+    <p v-if="error" class="error" role="alert"><slot name="error" :error="error">{{ error }}</slot></p>
     <p v-else-if="help || $slots.help"><slot name="help">{{ help }}</slot></p>
   </div>
 </template>

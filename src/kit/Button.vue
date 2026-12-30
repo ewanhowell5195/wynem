@@ -3,11 +3,11 @@
   import Link from "../components/Link.vue"
   import Spinner from "./Spinner.vue"
 
-  defineProps({ to: String, href: String, icon: String, secondary: Boolean, ghost: Boolean, danger: Boolean, small: Boolean, submit: Boolean, disabled: Boolean, loading: Boolean })
+  defineProps({ to: String, href: String, icon: String, secondary: Boolean, ghost: Boolean, dashed: Boolean, danger: Boolean, small: Boolean, submit: Boolean, disabled: Boolean, loading: Boolean })
 </script>
 
 <template>
-  <component :is="to ? Link : href ? 'a' : 'button'" class="button" :class="{ secondary, ghost, danger, small, loading }" v-bind="to ? { to } : href ? { href } : { type: submit ? 'submit' : 'button', disabled: disabled || loading }" :aria-busy="loading || undefined">
+  <component :is="to ? Link : href ? 'a' : 'button'" class="button" :class="{ secondary, ghost, dashed, danger, small, loading }" v-bind="to ? { to } : href ? { href } : { type: submit ? 'submit' : 'button', disabled: disabled || loading }" :aria-busy="loading || undefined">
     <Icon v-if="icon" :name="icon" />
     <span><slot></slot></span>
     <Spinner v-if="loading" class="busy" />
@@ -96,6 +96,16 @@
 
     &:active
       background-color: var(--ui-red-ring)
+
+  .dashed
+    border: 1px dashed var(--ui-line-control)
+    background: none
+    color: var(--ui-text-muted)
+
+    &:hover, &:active
+      border-color: var(--ui-text-muted)
+      background: none
+      color: var(--ui-text)
 
   .small
     height: var(--ui-control-small)

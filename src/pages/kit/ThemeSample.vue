@@ -14,7 +14,7 @@
 
   defineProps({ theme: String, title: String, text: String })
 
-  const state = reactive({ name: "Wynem", channel: "mod-log", logs: true, quoting: false, dm: true, action: "Warn", volume: 60 })
+  const state = reactive({ text: "Text", option: "Option 1", on: true, off: false, checked: true, choice: "Option 2", slider: 60 })
 </script>
 
 <template>
@@ -24,33 +24,33 @@
       <p v-if="text" class="ui-small">{{ text }}</p>
     </div>
     <div class="row">
-      <Button>Save changes</Button>
-      <Button secondary>Cancel</Button>
-      <Button ghost>Learn more</Button>
-      <Button danger>Delete</Button>
-      <Button ghost danger>Reset</Button>
+      <Button>Primary</Button>
+      <Button secondary>Secondary</Button>
+      <Button ghost>Ghost</Button>
+      <Button danger>Danger</Button>
+      <Button ghost danger>Ghost danger</Button>
     </div>
     <div class="fields">
-      <TextInput v-model="state.name" label="Nickname" help="Shown in this server only." />
-      <Select v-model="state.channel" label="Log channel" prefix="#" :options="['mod-log', 'general', 'staff-chat']" />
+      <TextInput v-model="state.text" label="Text" help="Help" />
+      <Select v-model="state.option" label="Select" prefix="#" :options="['Option 1', 'Option 2', 'Option 3']" />
     </div>
     <div class="row wide">
-      <Toggle v-model="state.logs" />
-      <Checkbox v-model="state.dm">Send a DM</Checkbox>
-      <ChoiceBar v-model="state.action" label="Action" :options="['Off', 'Warn', 'Ban']" />
-      <Chip colour="#E67E22">Moderator</Chip>
-      <code class="ui-code">/help</code>
+      <Toggle v-model="state.on" />
+      <Checkbox v-model="state.checked">Checkbox</Checkbox>
+      <ChoiceBar v-model="state.choice" label="Choice bar" :options="['Option 1', 'Option 2', 'Option 3']" />
+      <Chip colour="#E67E22">Chip</Chip>
+      <code class="ui-code">Code</code>
     </div>
-    <Slider v-model="state.volume" class="slider" />
+    <Slider v-model="state.slider" class="slider" />
     <Panel>
-      <SettingRow label="Message quoting" description="Quote a message whenever its link is sent.">
-        <Toggle v-model="state.quoting" />
+      <SettingRow label="Toggle" description="Description">
+        <Toggle v-model="state.off" />
       </SettingRow>
-      <SettingRow label="Logs" description="Keep a record of everything that happens in your server.">
-        <Button small secondary>Set up</Button>
+      <SettingRow label="Button" description="Description">
+        <Button small secondary>Button</Button>
       </SettingRow>
     </Panel>
-    <Notice title="Wynem is missing a permission">Give Wynem the Manage Roles permission so it can mute members.</Notice>
+    <Notice title="Notice">Description</Notice>
     <slot></slot>
   </div>
 </template>

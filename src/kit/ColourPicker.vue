@@ -3,7 +3,7 @@
   import { useColourPicker } from "../lib/colour.js"
   import Field from "./Field.vue"
 
-  const props = defineProps({ label: String, help: String, error: String, default: { type: String, default: null }, placeholder: { type: String, default: "Choose a colour" }, disabled: Boolean })
+  const props = defineProps({ label: String, help: String, error: String, ariaLabel: String, invalid: Boolean, default: { type: String, default: null }, placeholder: { type: String, default: "Choose a colour" }, disabled: Boolean })
 
   const colour = defineModel({ type: String })
 
@@ -13,6 +13,8 @@
     reset()
     input.value.focus()
   }
+
+  defineExpose({ show: toggle })
 
   function onEscape(e) {
     if (!open.value) return
@@ -25,7 +27,7 @@
 <template>
   <Field :label="label" :help="help" :error="error" v-slot="{ id }">
     <div class="colour-picker" ref="container" @keydown.esc="onEscape">
-      <button :id="id" type="button" class="control" :class="{ open, invalid: error, disabled }" :disabled="disabled" aria-haspopup="dialog" :aria-expanded="open" @click="toggle">
+      <button :id="id" type="button" class="control" :class="{ open, invalid: invalid || error, disabled }" :disabled="disabled" aria-haspopup="dialog" :aria-expanded="open" :aria-label="ariaLabel && `${ariaLabel}: ${colour ? `#${colour}` : placeholder}`" @click="toggle">
         <i class="swatch" :class="{ empty: !colour }" :style="{ backgroundColor: colour && `#${colour}` }"></i>
         <span class="value" :class="{ empty: !colour }">{{ colour ? `#${colour}` : placeholder }}</span>
         <Icon name="chevron" />
@@ -90,7 +92,7 @@
 
   .popout
     position: absolute
-    top: calc(100% + 4px)
+    top: calc(100% + 8px)
     left: 0
     z-index: 20
     width: 244px
@@ -103,7 +105,7 @@
 
     &.above
       top: auto
-      bottom: calc(100% + 4px)
+      bottom: calc(100% + 8px)
 
   .area, .hue
     position: relative

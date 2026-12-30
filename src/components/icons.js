@@ -2,12 +2,14 @@ import add from "~icons/material-symbols/add"
 import arrowOutward from "~icons/material-symbols/arrow-outward"
 import bolt from "~icons/material-symbols/bolt"
 import build from "~icons/material-symbols/build"
+import calendarMonth from "~icons/material-symbols/calendar-month"
 import check from "~icons/material-symbols/check"
 import close from "~icons/material-symbols/close"
 import code from "~icons/material-symbols/code"
 import confirmationNumber from "~icons/material-symbols/confirmation-number"
 import contentCopy from "~icons/material-symbols/content-copy"
 import dashboard from "~icons/material-symbols/dashboard"
+import dataObject from "~icons/material-symbols/data-object"
 import deployedCode from "~icons/material-symbols/deployed-code"
 import download from "~icons/material-symbols/download"
 import edit from "~icons/material-symbols/edit"
@@ -30,6 +32,7 @@ import tag from "~icons/material-symbols/tag"
 import terminal from "~icons/material-symbols/terminal"
 import textFields from "~icons/material-symbols/text-fields"
 import tune from "~icons/material-symbols/tune"
+import upload from "~icons/material-symbols/upload"
 import bluesky from "~icons/fa7-brands/bluesky"
 import discord from "~icons/fa7-brands/discord"
 import twitter from "~icons/fa7-brands/twitter"
@@ -40,6 +43,7 @@ export default {
   bluesky,
   bolt,
   build,
+  calendar: calendarMonth,
   "check-bold": check,
   chevron: keyboardArrowDown,
   clock: schedule,
@@ -62,6 +66,7 @@ export default {
   link,
   list: formatListBulleted,
   more: moreVert,
+  placeholder: dataObject,
   search,
   settings: tune,
   shield,
@@ -69,5 +74,6 @@ export default {
   tag,
   text: textFields,
   ticket: confirmationNumber,
-  twitter
+  twitter,
+  upload
 }

@@ -1,13 +1,14 @@
 <script setup>
   import Icon from "../components/Icon.js"
+  import Link from "../components/Link.vue"
 
-  defineProps({ icon: String, label: String, danger: Boolean, small: Boolean, disabled: Boolean })
+  defineProps({ icon: String, label: String, to: String, danger: Boolean, small: Boolean, dashed: Boolean, disabled: Boolean })
 </script>
 
 <template>
-  <button type="button" class="icon-button" :class="{ danger, small }" :aria-label="label" :title="label" :disabled="disabled">
+  <component :is="to ? Link : 'button'" class="icon-button" :class="{ danger, small, dashed }" v-bind="to ? { to } : { type: 'button', disabled }" :aria-label="label" :title="label">
     <Icon :name="icon" />
-  </button>
+  </component>
 </template>
 
 <style lang="stylus" scoped>
@@ -53,6 +54,14 @@
 
   .danger:active
     background-color: unquote("color-mix(in srgb, var(--ui-red) 38%, var(--ui-button-hover))")
+
+  .dashed
+    border: 1px dashed var(--ui-line-control)
+    background: none
+
+    &:hover, &:active
+      border-color: var(--ui-text-muted)
+      background: none
 
   .small
     width: var(--ui-control-small)

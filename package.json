@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "file-saver": "^2.0.5",
+    "flatpickr": "^4.6.13",
     "fluid-tabs-vue": "^1.0.1",
     "popupable": "^1.11.2",
     "popupable-vue": "^1.1.0",
