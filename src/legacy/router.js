@@ -5,7 +5,7 @@ const pages = import.meta.glob("./pages/*.vue")
 
 let router
 let parentRoute
-let silent = 0
+export let silent = 0
 
 export const routes = list.map(r => ({
   path: r.path,

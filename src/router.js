@@ -1,6 +1,7 @@
 import { nextTick, ref } from "vue"
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
+import { crossfade, crossfaded } from "./lib/crossfade.js"
 import { analytics } from "./lib/visits.js"
 
 function homeRedirect(query) {
@@ -88,3 +89,6 @@ router.afterEach((to, from, failure) => {
 })
 
 legacy.install(router, parentRoute)
+
+router.beforeResolve((to, from) => silent || legacy.silent ? undefined : crossfade(to, from))
+router.afterEach(crossfaded)

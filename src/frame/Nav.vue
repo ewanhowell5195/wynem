@@ -1,7 +1,8 @@
 <script setup>
-  import { ref, onMounted, onBeforeUnmount } from "vue"
+  import { ref, watch, onMounted, onBeforeUnmount } from "vue"
   import Icon from "../components/Icon.js"
   import Link from "../components/Link.vue"
+  import { fading } from "../lib/crossfade.js"
   import { links, main, isCurrent } from "./links.js"
   import FrameLink from "./FrameLink.vue"
   import Account from "./Account.vue"
@@ -11,10 +12,17 @@
   defineEmits(["menu"])
 
   const scrolled = ref(false)
+  const bar = ref()
+  let held
 
   function onScroll() {
     scrolled.value = scrollY > 8
   }
+
+  watch(fading, isFading => {
+    if (isFading) held = bar.value.querySelector("a:hover")
+    held?.toggleAttribute("data-held", isFading)
+  }, { flush: "sync" })
 
   onMounted(() => {
     onScroll()
@@ -25,7 +33,7 @@
 </script>
 
 <template>
-  <header class="nav" :class="{ blue: !scrolled }">
+  <header ref="bar" class="nav" :class="{ blue: !scrolled }">
     <div class="frame-column">
       <Link class="brand" to="/">
         <span class="logo">
@@ -108,7 +116,7 @@
       transform-origin: right
       transition: transform .2s ease
 
-  .brand:hover .name::after
+  .brand:is(:hover, [data-held]) .name::after
     transform: scaleX(1)
     transform-origin: left
 
@@ -168,7 +176,7 @@
       transform-origin: right
       transition: transform .2s ease
 
-    &:hover, &.on
+    &:hover, &.on, &[data-held]
       color: var(--nav-text-on)
 
       &::after
