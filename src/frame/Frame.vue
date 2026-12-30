@@ -26,16 +26,15 @@
 
 <style lang="stylus" scoped>
   .frame
+    --frame-nav: 57px
     --frame-pad: 24px
     --frame-wide: 1280px
     --frame-narrow: 840px
     --frame-width: var(--frame-wide)
-    display: flex
-    flex-direction: column
-    min-height: 100vh
 
   main
-    flex: 1
+    min-height: calc(100vh - var(--frame-nav))
+    padding-bottom: var(--ui-space-10)
 
     &.reading
       --frame-width: var(--frame-narrow)
@@ -47,12 +46,15 @@
   .full :deep(.nav)
     --frame-width: 100%
 
-  .flush :deep(.footer)
-    margin-top: 0
-
   @media (max-width: 767px)
     .frame
       --frame-pad: 16px
+
+    main
+      padding-bottom: var(--ui-space-9)
+
+  .flush main
+    padding-bottom: 0
 </style>
 
 <style lang="stylus">

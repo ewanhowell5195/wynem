@@ -43,7 +43,6 @@
 
 <style lang="stylus" scoped>
   .footer
-    margin-top: var(--ui-space-10)
     border-top: 1px solid var(--ui-line)
 
   a
@@ -138,9 +137,6 @@
       fill: currentColor
 
   @media (max-width: 767px)
-    .footer
-      margin-top: var(--ui-space-9)
-
     .top
       grid-template-columns: repeat(2, minmax(0, 1fr))
       padding: var(--ui-space-7) 0

@@ -1,40 +1,28 @@
 <script setup>
-  import { ref } from "vue"
   import { useRoute } from "vue-router"
   import Icon from "../components/Icon.js"
-  import Link from "../components/Link.vue"
+  import Avatar from "../kit/Avatar.vue"
+  import Menu from "../kit/Menu.vue"
   import { user, loadAccount, signInUrl } from "../lib/account.js"
-  import { onClickOutside } from "../lib/outside.js"
   import { leave, signOutFailed } from "./session.js"
 
   const route = useRoute()
-  const root = ref()
-  const open = ref(false)
 
-  onClickOutside(root, () => open.value = false)
-
-  async function signOut() {
-    if (await leave()) open.value = false
-  }
+  const items = [{ label: "Dashboard", to: "/dashboard" }, { label: "Sign out", keepOpen: true, run: leave }]
 </script>
 
 <template>
-  <div class="account" ref="root">
+  <div class="account">
     <a v-if="!user" class="round" :href="signInUrl(route.path)" aria-label="Sign in with Discord" title="Sign in with Discord"><Icon name="person" /></a>
-    <template v-else>
-      <button type="button" class="round signed-in" :aria-expanded="open" :aria-label="user.name" :title="user.name" @click="open = !open"><img :src="user.avatar" alt="" @error="loadAccount"></button>
-      <div v-if="open" class="menu ui-level-3">
-        <Link to="/dashboard" @click="open = false">Dashboard</Link>
-        <button type="button" @click="signOut">Sign out</button>
-        <p v-if="signOutFailed">Couldn't sign you out. Please try again.</p>
-      </div>
-    </template>
+    <Menu v-else right :items="items">
+      <template #trigger="{ toggle, open }"><button type="button" class="round signed-in" aria-haspopup="menu" :aria-expanded="open" :aria-label="user.name" :title="user.name" @click="toggle"><Avatar :src="user.avatar" :size="34" @error="loadAccount" /></button></template>
+      <template v-if="signOutFailed" #end><p>Couldn't sign you out. Please try again.</p></template>
+    </Menu>
   </div>
 </template>
 
 <style lang="stylus" scoped>
   .account
-    position: relative
     display: flex
 
   .round
@@ -62,48 +50,11 @@
       height: 18px
       fill: currentColor
 
-    img
-      width: 34px
-      height: 34px
-      border-radius: 50%
-
   .signed-in, .signed-in:hover
     background: none
 
-  .menu
-    position: absolute
-    top: calc(100% + 8px)
-    right: 0
-    display: flex
-    flex-direction: column
-    min-width: 180px
-    padding: var(--ui-space-2)
-    border: 1px solid var(--ui-line-strong)
-    border-radius: var(--ui-radius-panel)
-    background-color: var(--ui-surface)
-    box-shadow: var(--ui-shadow-raised)
-
-    a, button
-      display: flex
-      align-items: center
-      height: 36px
-      padding: 0 var(--ui-space-3)
-      border: none
-      border-radius: var(--ui-radius)
-      background: none
-      color: var(--ui-text-soft)
-      font: var(--ui-type-body)
-      font-weight: 500
-      text-decoration: none
-      cursor: pointer
-      user-select: none
-
-      &:hover
-        background-color: var(--ui-field)
-        color: var(--ui-text)
-
-    p
-      margin: var(--ui-space-1) var(--ui-space-3) var(--ui-space-2)
-      font: var(--ui-type-small)
-      color: var(--ui-red-text)
+  p
+    margin: var(--ui-space-1) var(--ui-space-3) var(--ui-space-3)
+    color: var(--ui-red-text)
+    font: var(--ui-type-small)
 </style>
