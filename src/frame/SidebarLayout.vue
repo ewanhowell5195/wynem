@@ -56,7 +56,7 @@
     display: flex
     flex-direction: column
     max-height: calc(100vh - var(--frame-nav))
-    padding: var(--ui-space-6) var(--ui-space-4) 0 var(--ui-space-3)
+    padding: var(--ui-space-7) var(--ui-space-4) 0 var(--ui-space-3)
 
     > :slotted(*)
       min-height: 0
@@ -67,7 +67,7 @@
     flex-direction: column
     min-width: 0
     min-height: calc(100vh - var(--frame-nav) - var(--bar-height))
-    padding: var(--ui-space-7) 0 var(--ui-space-5) var(--ui-space-7)
+    padding: var(--ui-space-8) 0 var(--ui-space-5) var(--ui-space-7)
     container: page / inline-size
 
   .bar, dialog
@@ -144,7 +144,7 @@
       overflow: hidden auto
 
     .content
-      padding: var(--ui-space-6) 0 var(--ui-space-4)
+      padding: var(--ui-space-7) 0 var(--ui-space-4)
 
   .content:not(:has(> .form-bar))
     padding-bottom: var(--ui-space-9)
