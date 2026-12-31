@@ -60,15 +60,15 @@
                   "type": "embed",
                   "data": {
                     "colour": "#F6A821",
-                    "title": "Version 2.4 is out!",
-                    "thumbnail": "/assets/images/logo/ewan_large.webp",
-                    "description": "This update adds the new mobs, and fixes a lot of bugs.",
+                    "title": "Wynem has been updated!",
+                    "thumbnail": "/assets/images/logo/logo.webp",
+                    "description": "This update adds the dashboard, and fixes a lot of bugs.",
                     "fields": [
-                      ["Added", "• Textures for all of the new mobs\n• A 3D model for the bow"],
-                      ["Fixed", "• The missing texture on signs\n• Water looking too dark"]
+                      ["Added", "• A dashboard for your server's settings\n• Reply to someone to warn or kick them"],
+                      ["Fixed", "• Small images going blurry in `petpet`\n• Large images failing in `heart`"]
                     ],
                     "buttons": [
-                      { "label": "Download", "url": "https://ewanhowell.com/resourcepacks/" }
+                      { "label": "Open the dashboard", "url": "https://wynem.com/dashboard" }
                     ]
                   }
                 }
@@ -108,11 +108,11 @@
                     "colour": "#3A8DFF",
                     "title": "Useful links",
                     "description": "Everything you need is here. If something is missing, tell us in <#suggestions>.",
-                    "thumbnail": "/assets/images/logo/ewan_large.webp",
+                    "thumbnail": "/assets/images/logo/logo.webp",
                     "buttons": [
-                      { "label": "Website", "url": "https://ewanhowell.com/" },
-                      { "label": "Downloads", "url": "https://ewanhowell.com/resourcepacks/" },
-                      { "label": "Support", "url": "https://ewanhowell.com/" }
+                      { "label": "Dashboard", "url": "https://wynem.com/dashboard" },
+                      { "label": "Commands", "url": "https://wynem.com/commands" },
+                      { "label": "Guides", "url": "https://wynem.com/guides" }
                     ]
                   }
                 }

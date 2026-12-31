@@ -1,24 +1,30 @@
 {
   "link": { "label": "View the commands", "to": "/commands/images" },
   "commandList": { "to": "/commands/images", "commands": ["resize", "crop", "text", "background", "rotate", "deepfry", "outline", "round", "blur", "brightness", "upscale", "mirror"] },
-  "demo": {
-    "type": "components",
-    "data": {
-      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imagefilter gradientmap", "options": [["colour1", "#1B1040"], ["colour2", "#E0457B"], ["colour3", "#FFD27A"], ["image-file", "castle.jpg"]] },
-      "components": [
-        {
-          "type": "container",
-          "components": [
-            {
-              "type": "image",
-              "url": "/assets/images/features/image-editing/gradientmap.webp"
-            },
-            "-# gradient_mapped.png - 480x320 - 143.7 KB"
-          ]
-        }
-      ]
+  "demo": [
+    {
+      "type": "message",
+      "data": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "e!hueshift", "attachment": "/assets/images/features/image-editing/truck.webp" }
+    },
+    {
+      "type": "components",
+      "data": {
+        "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "e!hueshift" },
+        "components": [
+          {
+            "type": "container",
+            "components": [
+              {
+                "type": "image",
+                "url": "/assets/images/features/image-editing/hueshift.webp"
+              },
+              "-# hue_shifted.png - 400x214 - 66.9 KB"
+            ]
+          }
+        ]
+      }
     }
-  },
+  ],
   "sections": [
     {
       "name": "Choose an effect",
@@ -158,7 +164,7 @@
           "items": [
             ["`@Ewan`", "A member's avatar"],
             ["`b:@Ewan`", "A member's banner"],
-            ["`skin:EwanHowell`", "A Minecraft player's skin"],
+            ["`skin:ewanhowell5195`", "A Minecraft player's skin"],
             ["`texture:diamond_ore`", "A [Minecraft texture](/features/minecraft-textures)"],
             ["`colour:red`", "A square of one colour"]
           ]

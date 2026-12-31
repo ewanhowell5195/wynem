@@ -8,16 +8,16 @@
       "title": "Button roles!",
       "fields": [
         ["Wynem Notices", "For updates and notices about Wynem"],
-        ["Pack Announcements", "For whenever I update or release a resource pack"],
-        ["Events", "For building competitions and movie nights"],
-        ["Beta Testers", "For early versions of my packs that need testing"]
+        ["Downtime", "For when Wynem goes offline, and when it is back"],
+        ["Events", "For game nights and building competitions"],
+        ["Beta Testers", "For trying new Wynem commands before anyone else"]
       ],
       "footer": ["Use the buttons below to apply the roles to yourself"],
       "buttons": [
         { "label": "Wynem Notices", "emoji": "wynem", "style": "blue" },
-        { "label": "Pack Announcements", "emoji": "grass", "style": "green" },
+        { "label": "Downtime", "emoji": "warn" },
         { "label": "Events", "emoji": "star", "style": "blue" },
-        { "label": "Beta Testers", "emoji": "wrench" }
+        { "label": "Beta Testers", "emoji": "wrench", "style": "green" }
       ]
     }
   },
@@ -44,7 +44,7 @@
                     "title": "Get notified",
                     "description": "Choose what you want to be pinged for.",
                     "buttons": [
-                      { "label": "Updates", "emoji": "grass", "style": "green" },
+                      { "label": "Updates", "emoji": "wynem", "style": "green" },
                       { "label": "Events", "emoji": "star", "style": "blue" }
                     ]
                   }
@@ -148,7 +148,7 @@
           "type": "embed",
           "data": {
             "buttons": [
-              { "label": "Resource pack updates", "emoji": "grass", "style": "green" },
+              { "label": "Wynem updates", "emoji": "wynem", "style": "green" },
               { "label": "Events", "emoji": "star", "style": "blue" }
             ]
           }

@@ -247,14 +247,33 @@
       "content": [
         {
           "type": "heading",
-          "text": "Pick a random answer"
+          "text": "Split people into two teams"
         },
         {
           "type": "code",
           "code": [
-            "const answers = [\"Yes\", \"No\", \"Maybe\", \"Ask again later\"]",
-            "answers[Math.floor(Math.random() * answers.length)]"
+            "const players = args.filter(Boolean)",
+            "players.sort(() => Math.random() - 0.5)",
+            "const half = players.length / 2",
+            "",
+            "sendMessage({",
+            "  title: \"Teams\",",
+            "  fields: [",
+            "    [\"Red\", players.slice(0, half).join(\"\\n\"), true],",
+            "    [\"Blue\", players.slice(half).join(\"\\n\"), true]",
+            "  ]",
+            "})"
           ]
+        },
+        {
+          "type": "embed",
+          "data": {
+            "title": "Teams",
+            "fields": [
+              ["Red", "Lianecx\nEwan", true],
+              ["Blue", "unmoo\nCCCode", true]
+            ]
+          }
         },
         {
           "type": "heading",

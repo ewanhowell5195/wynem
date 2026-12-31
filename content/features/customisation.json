@@ -9,7 +9,7 @@
       "colour": "#FE612C",
       "title": "Welcome to Ewan's Server!",
       "description": "Read the <#rules>, then choose your roles in <#roles>. If you need any help, use `w!help`.",
-      "image": "/assets/images/logo/ewan_banner.webp",
+      "image": "/assets/images/features/customisation/banner.webp",
       "footer": ["This is what Wynem could look like in your server"]
     }
   },
@@ -57,6 +57,22 @@
             {
               "image": "/assets/images/features/customisation/white.webp",
               "name": "White"
+            },
+            {
+              "image": "/assets/images/features/customisation/light_blue.webp",
+              "name": "Light blue"
+            },
+            {
+              "image": "/assets/images/features/customisation/light_pink.webp",
+              "name": "Light pink"
+            },
+            {
+              "image": "/assets/images/features/customisation/light_green.webp",
+              "name": "Light green"
+            },
+            {
+              "image": "/assets/images/features/customisation/light_grey.webp",
+              "name": "Light grey"
             }
           ]
         }

@@ -5,10 +5,10 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "faq", "options": [["category", "Resource Packs"], ["id", "emissive"]] },
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "faq", "options": [["category", "Wynem"], ["id", "permissions"]] },
       "author": ["FAQ", "/assets/images/icons/faq.webp"],
-      "title": "Resource Packs: Emissive",
-      "description": "Emissive textures are the parts of a mob that glow in the dark, such as the eyes on an enderman. You need [OptiFine](https://optifine.net) to see them.\n\n**1.** Make a copy of the mob's texture, and add `_e` to the end of its name\n**2.** Erase everything except the parts that should glow\n**3.** Save the copy next to the original texture\n**4.** Put this in `optifine/emissive.properties`:\n`suffix.emissive=_e`"
+      "title": "Wynem: Permissions",
+      "description": "If Wynem is not replying to your commands, it is probably missing a permission in that channel. These are the ones it needs:\n\n• **View Channel**, to see your commands\n• **Send Messages** and **Embed Links**, to reply to them\n• **Attach Files**, for image commands\n\nIf it has all of those, you might be using the wrong prefix. Ping <@Wynem> to find out what it is."
     }
   },
   "sections": [
@@ -21,7 +21,7 @@
           "type": "list",
           "layout": "grid",
           "items": [
-            ["Spelling does not matter", "Asking for `downlaod` still brings up `download`"],
+            ["Spelling does not matter", "Asking for `permisions` still brings up `permissions`"],
             ["More than one name", "Give an answer up to 10 other names, for the different ways people ask"],
             ["Sorted into categories", "Have up to 25 categories, and 100 answers between them"],
             ["Room to explain", "Each answer can have up to 4,000 characters and an image"]
@@ -53,14 +53,14 @@
                         "description": "2 FAQs",
                         "expanded": true,
                         "components": [
-                          "`download`, `install`"
+                          "`invite`, `prefix`"
                         ]
                       },
                       {
-                        "label": "Resource Packs",
+                        "label": "Wynem",
                         "description": "2 FAQs",
                         "components": [
-                          "`cem`, `emissive`"
+                          "`dashboard`, `permissions`"
                         ]
                       }
                     ]
@@ -90,11 +90,11 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq", "options": [["category", "Minecraft"], ["id", "title"]] },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq", "options": [["category", "Getting Started"], ["id", "prefix"]] },
                     "author": ["FAQ", "/assets/images/icons/faq.webp"],
-                    "title": "Minecraft: Title",
-                    "description": "You can make text that looks like the Minecraft title with `/minecraft titlegenerator`",
-                    "image": "/assets/images/home/chat/title.webp"
+                    "title": "Getting Started: Prefix",
+                    "description": "The prefix is what you type before the name of a command. It is `e!` unless your server has changed it.",
+                    "image": "/assets/images/features/faqs/prefix.webp"
                   }
                 }
               ]

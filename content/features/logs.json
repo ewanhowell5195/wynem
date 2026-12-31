@@ -181,7 +181,7 @@
                     "description": "**Sent by <@CCCode> in <#general>**",
                     "thumbnail": "/assets/images/avatars/cccode.webp",
                     "fields": [
-                      ["Content", "F8thful is the worst texture pack ever made"]
+                      ["Content", "Wynem is the worst bot ever made"]
                     ],
                     "footer": ["391847205518639104 - 1090728442059771904"],
                     "timestamp": "Today at 12:34"
@@ -206,8 +206,8 @@
                     "description": "**Sent by <@unmoo> in <#general>**\n[Jump to message…](/)",
                     "thumbnail": "/assets/images/home/chat/unmoo.webp",
                     "fields": [
-                      ["Before", "I have never used F8thful"],
-                      ["After", "I have always used F8thful"]
+                      ["Before", "I have never used Wynem"],
+                      ["After", "I have always used Wynem"]
                     ],
                     "footer": ["418205936671490048 - 1090728442059771904"],
                     "timestamp": "Today at 12:34"

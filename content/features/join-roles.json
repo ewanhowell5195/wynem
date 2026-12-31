@@ -87,7 +87,7 @@
                     "description": "Press a button to get the role, and press it again to remove it.",
                     "buttons": [
                       { "label": "Events", "emoji": "star", "style": "blue" },
-                      { "label": "Resource packs", "emoji": "grass", "style": "green" }
+                      { "label": "Wynem updates", "emoji": "wynem", "style": "green" }
                     ]
                   }
                 }

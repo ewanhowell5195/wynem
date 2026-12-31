@@ -1,22 +1,15 @@
 {
   "link": { "label": "View the commands", "to": "/commands/minecraft/skins" },
-  "commandList": { "to": "/commands/minecraft", "commands": ["renderskin", "skin", "minecraftavatar", "skinify", "minecraftkick", "outfit", "head", "cape", "previewskin", "flattenskin", "skinconverter", "slimconverter"] },
+  "commandList": { "to": "/commands/minecraft", "commands": ["skin", "renderskin", "minecraftavatar", "skinify", "minecraftkick", "outfit", "head", "cape", "previewskin", "flattenskin", "skinconverter", "slimconverter"] },
   "demo": {
-    "type": "components",
+    "type": "embed",
     "data": {
-      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraftskins kick", "options": [["username1", "Alex"], ["username2", "Steve"]] },
-      "components": [
-        {
-          "type": "container",
-          "components": [
-            {
-              "type": "image",
-              "url": "/assets/images/features/minecraft-skins/kick.webp"
-            },
-            "-# minecraftkick.png - 400x272 - 60.7 KB"
-          ]
-        }
-      ]
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraftskins skin", "options": [["minecraft-username", "ewanhowell5195"]] },
+      "author": ["ewanhowell5195", "/assets/images/features/minecraft-skins/face.webp", "https://namemc.com/profile/d31e5dcafafb4e5bbb10b14dff9dbc8a"],
+      "title": "`ewanhowell5195`'s skin:",
+      "url": "https://textures.minecraft.net/texture/84835dbf5636f4872962488c2c3ba3cac90e04ae3e093c4f3dd4468c43bd3b4c",
+      "thumbnail": "/assets/images/features/minecraft-skins/skin_texture.webp",
+      "image": "/assets/images/features/minecraft-skins/skin.webp"
     }
   },
   "sections": [
@@ -68,33 +61,71 @@
       ]
     },
     {
-      "name": "Change the outfit",
-      "text": [
-        "Add a Santa hat, or wear the clothes that Steve or Alex has."
-      ],
+      "name": "Do more with a skin",
+      "wide": true,
+      "text": [],
       "content": [
         {
-          "type": "components",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraftskins outfit", "options": [["outfit", "santa_hat"], ["minecraft-username", "Steve"]] },
-            "components": [
-              {
-                "type": "container",
-                "components": [
-                  {
-                    "type": "section",
-                    "text": "-# santa_hat.png - 64x64 - 1.3 KB",
-                    "thumbnail": "/assets/images/features/minecraft-skins/outfit_skin.webp"
-                  },
-                  {
-                    "type": "image",
-                    "url": "/assets/images/features/minecraft-skins/outfit.webp"
-                  },
-                  "-# preview.png - 350x300 - 40.5 KB"
-                ]
-              }
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Change the outfit",
+              "text": [
+                "Add a Santa hat, or wear the clothes that Steve or Alex has."
+              ],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraftskins outfit", "options": [["outfit", "santa_hat"], ["minecraft-username", "Steve"]] },
+                    "components": [
+                      {
+                        "type": "container",
+                        "components": [
+                          {
+                            "type": "section",
+                            "text": "-# santa_hat.png - 64x64 - 1.3 KB",
+                            "thumbnail": "/assets/images/features/minecraft-skins/outfit_skin.webp"
+                          },
+                          {
+                            "type": "image",
+                            "url": "/assets/images/features/minecraft-skins/outfit.webp"
+                          },
+                          "-# preview.png - 350x300 - 40.5 KB"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Kick someone",
+              "text": [
+                "Give two usernames, and the first player kicks the second."
+              ],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraftskins kick", "options": [["username1", "Alex"], ["username2", "Steve"]] },
+                    "components": [
+                      {
+                        "type": "container",
+                        "components": [
+                          {
+                            "type": "image",
+                            "url": "/assets/images/features/minecraft-skins/kick.webp"
+                          },
+                          "-# minecraftkick.png - 400x272 - 60.7 KB"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },

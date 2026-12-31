@@ -9,7 +9,7 @@
         "name": "CCCode",
         "colour": "#A66BD4",
         "image": "/assets/images/avatars/cccode.webp",
-        "message": "What is the best texture pack to use?"
+        "message": "What is the best Discord bot to use?"
       }
     },
     {
@@ -18,14 +18,14 @@
         "name": "Ewan",
         "colour": "#D14949",
         "image": "/assets/images/logo/ewan.webp",
-        "message": "I personally prefer F8thful, but there are a lot of good ones! What sort of style are you looking for?",
-        "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "What is the best texture pack to use?" }
+        "message": "I personally prefer Wynem, but there are a lot of good ones! What do you need it to do?",
+        "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "What is the best Discord bot to use?" }
       }
     },
     {
       "type": "embed",
       "data": {
-        "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "I personally prefer F8thful, but there are a lot of good ones! What sort of style are you looking for?" },
+        "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "I personally prefer Wynem, but there are a lot of good ones! What do you need it to do?" },
         "colour": "#DD2E44",
         "author": ["User left", "/assets/images/icons/door_red.webp"],
         "description": "The user you replied to (<@CCCode>) has left the server"
@@ -91,7 +91,7 @@
         {
           "type": "embed",
           "data": {
-            "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "Can you send me that texture again?" },
+            "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "Can you send me that custom command again?" },
             "colour": "#DD2E44",
             "author": ["Vanished into the void", "/assets/images/icons/door_red.webp"],
             "description": "They ran like it was a horror movie",

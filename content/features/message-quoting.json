@@ -40,9 +40,9 @@
                   "data": {
                     "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/1090728442059771904" },
                     "author": ["Forum post by CCCode", "/assets/images/icons/quote.webp", "/"],
-                    "title": "How do I make a texture glow?",
+                    "title": "How do I make a command with random replies?",
                     "thumbnail": "/assets/images/avatars/cccode.webp",
-                    "description": "I want the eyes on my mob to glow in the dark, like the ones on an enderman. Is there a way to do that with a resource pack?",
+                    "description": "I want a custom command that gives a different answer each time, like a magic 8 ball. Is there a way to do that with Wynem?",
                     "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
                     "timestamp": "Today at 12:34",
                     "buttons": [

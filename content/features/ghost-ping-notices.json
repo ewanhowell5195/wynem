@@ -4,20 +4,20 @@
   "commandList": { "to": "/commands/server", "commands": ["toggleghostpingnotices", "toggleuserleftnotices", "togglequotes", "togglevoicechatcleanup"] },
   "demo": [
     {
-      "type": "message",
-      "data": {
-        "name": "Ewan",
-        "colour": "#D14949",
-        "image": "/assets/images/logo/ewan.webp",
-        "message": "Did somebody just ping me?"
-      }
-    },
-    {
       "type": "embed",
       "data": {
         "colour": "#DD2E44",
         "author": ["Ghost ping!", "/assets/images/icons/warning_red.webp"],
         "description": "A wild ghost ping appeared! <@Ewan> was pinged by <@Lianecx>"
+      }
+    },
+    {
+      "type": "message",
+      "data": {
+        "name": "Ewan",
+        "colour": "#D14949",
+        "image": "/assets/images/logo/ewan.webp",
+        "message": "What did you want?"
       }
     },
     {

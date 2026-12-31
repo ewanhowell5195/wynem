@@ -30,6 +30,27 @@
       ]
     },
     {
+      "name": "Use them like the original",
+      "text": [
+        "An alias takes the same arguments as the command it runs."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "e!hush @TheAnnoying 1h Spamming" },
+            "author": ["Member timed out", "/assets/images/icons/speaker_red.webp"],
+            "description": "<@TheAnnoying> has been timed out",
+            "fields": [
+              ["Length", "01:00:00"],
+              ["Reason", "Spamming"],
+              ["Total timeouts", "3"]
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Replace one of Wynem's own names",
       "text": [
         "If you would rather a name ran a different command, your alias is used instead."

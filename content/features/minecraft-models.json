@@ -4,7 +4,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft rendermodel", "options": [["model", "fox"], ["image-file", "blue_fox.png"]] },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft rendermodel", "options": [["model", "fox"], ["image-file", "fox.png"]] },
       "components": [
         {
           "type": "container",
@@ -13,7 +13,7 @@
               "type": "image",
               "url": "/assets/images/features/minecraft-models/fox.webp"
             },
-            "-# fox.png - 366x300 - 37 KB"
+            "-# fox.png - 366x300 - 42.5 KB"
           ]
         }
       ]

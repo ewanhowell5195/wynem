@@ -5,15 +5,15 @@
   "demo": {
     "type": "embed",
     "data": {
-      "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "How do I install the pack?" },
-      "title": "Installing a resource pack",
-      "description": "**1.** Download the pack, and do not unzip it\n**2.** In Minecraft, open **Options**, then **Resource Packs**\n**3.** Drag the file into the window\n**4.** Move the pack to the right side, then press **Done**",
+      "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "How do I add Wynem to my server?" },
+      "title": "Adding Wynem to your server",
+      "description": "**1.** Press **Add Wynem** below\n**2.** Choose your server, then press **Continue**\n**3.** Leave the permissions ticked, then press **Authorise**\n**4.** Open the [dashboard](https://wynem.com/dashboard) to set it up",
       "fields": [
-        ["It does not show up?", "Check that it was made for your version of Minecraft"]
+        ["Your server is not in the list?", "You need the Manage Server permission to add Wynem to it"]
       ],
       "buttons": [
-        { "label": "Download the pack", "url": "https://ewanhowell.com/resourcepacks/" },
-        { "label": "Full instructions", "url": "https://ewanhowell.com/" }
+        { "label": "Add Wynem", "url": "https://wynem.com/" },
+        { "label": "Getting started guide", "url": "https://wynem.com/guides/getting-started" }
       ]
     }
   },
@@ -22,7 +22,7 @@
       "name": "Choose what sets it off",
       "wide": true,
       "text": [
-        "These auto-responses all use the words `pack download`, but each one replies to different messages."
+        "These auto-responses all use the words `wynem commands`, but each one replies to different messages."
       ],
       "content": [
         {
@@ -37,8 +37,8 @@
                 {
                   "type": "embed",
                   "data": {
-                    "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "pack download" },
-                    "content": "You can get the pack at https://ewanhowell.com"
+                    "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "wynem commands" },
+                    "content": "You can see all of the commands at https://wynem.com/commands"
                   }
                 }
               ]
@@ -52,8 +52,8 @@
                 {
                   "type": "embed",
                   "data": {
-                    "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Is there a new pack download yet?" },
-                    "content": "You can get the pack at https://ewanhowell.com"
+                    "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Is there a list of Wynem commands?" },
+                    "content": "You can see all of the commands at https://wynem.com/commands"
                   }
                 }
               ]
@@ -67,8 +67,8 @@
                 {
                   "type": "embed",
                   "data": {
-                    "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Is the pack free to download?" },
-                    "content": "You can get the pack at https://ewanhowell.com"
+                    "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Does Wynem have any music commands?" },
+                    "content": "You can see all of the commands at https://wynem.com/commands"
                   }
                 }
               ]
@@ -82,8 +82,8 @@
                 {
                   "type": "embed",
                   "data": {
-                    "reply": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "Where can I download the pack?" },
-                    "content": "You can get the pack at https://ewanhowell.com"
+                    "reply": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "Where are the commands for Wynem?" },
+                    "content": "You can see all of the commands at https://wynem.com/commands"
                   }
                 }
               ]
@@ -101,9 +101,9 @@
         {
           "type": "embed",
           "data": {
-            "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Where can I download the pack?" },
+            "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "How do I change the prefix?" },
             "buttons": [
-              { "label": "All resource pack downloads can be found here", "url": "https://ewanhowell.com/resourcepacks/" }
+              { "label": "You can change it in the dashboard", "url": "https://wynem.com/dashboard" }
             ]
           }
         }

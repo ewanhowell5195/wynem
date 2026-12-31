@@ -8,7 +8,7 @@
       "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Does anyone know if #456 has been fixed yet?" },
       "author": ["Wynem Issue Tracker", "/assets/images/icons/github.webp"],
       "fields": [
-        ["Issue #456", "[Some emojis do not work in image commands when they are next to each other](https://youtu.be/dQw4w9WgXcQ)"],
+        ["Issue #456", "[The menu button is not lined up properly on small phones](https://youtu.be/dQw4w9WgXcQ)"],
         ["Created", "<t:22 April 2023>", true],
         ["Status", "Open", true]
       ],
@@ -57,7 +57,7 @@
                     "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server issuetracker issue", "options": [["issue-number", "123"]] },
                     "author": ["Wynem Issue tracker", "/assets/images/icons/github.webp"],
                     "fields": [
-                      ["Issue #123", "[The issue tracker does not reply to issue numbers correctly](https://youtu.be/dQw4w9WgXcQ)"],
+                      ["Issue #123", "[The command search does not find commands by their aliases](https://youtu.be/dQw4w9WgXcQ)"],
                       ["Created", "<t:20 April 2023>", true],
                       ["Closed", "<t:1 month ago>", true],
                       ["Status", "Closed", true]
@@ -77,7 +77,7 @@
                   "data": {
                     "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server issuetracker repo" },
                     "author": ["Wynem Issue Tracker", "/assets/images/icons/github.webp"],
-                    "description": "https://github.com/example/wynem/issues/",
+                    "description": "https://github.com/ewanhowell5195/wynem/issues/",
                     "footer": ["You can view individual issues by sending the issue number in chat. Example: #123"]
                   }
                 }

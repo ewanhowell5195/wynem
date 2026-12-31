@@ -36,26 +36,22 @@
               "text": [
                 "See every colour in the image. The button opens the palette on this website, where you can sort it and copy the colours.",
                 {
-                  "type": "steps",
-                  "items": [
-                    {
-                      "image": "/assets/images/features/colours/coast.webp"
-                    }
-                  ]
+                  "type": "message",
+                  "data": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "e!palette", "attachment": "/assets/images/features/colours/apple.webp" }
                 }
               ],
               "content": [
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "imageutility palette", "options": [["image-file", "coast.png"]] },
+                    "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "e!palette" },
                     "author": ["Colour palette", "/assets/images/icons/palette.webp"],
                     "fields": [
-                      ["Colour count", "14"]
+                      ["Colour count", "10"]
                     ],
                     "image": "/assets/images/features/colours/palette.webp",
                     "buttons": [
-                      { "label": "View palette", "url": "/colours?c=uGgNEcemf6pQMk4qzyL64gtRFQBss_ahBJ4X74fY4wfTzBarIUO8mD" }
+                      { "label": "View palette", "url": "/colours?c=mEAnxy0Gp45_1BTjNm181Ajbs1QRx-B9vf7i5Q" }
                     ]
                   }
                 }
@@ -66,19 +62,15 @@
               "text": [
                 "All of the colours in the image, mixed into one.",
                 {
-                  "type": "steps",
-                  "items": [
-                    {
-                      "image": "/assets/images/features/colours/coast.webp"
-                    }
-                  ]
+                  "type": "message",
+                  "data": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "e!averagecolour", "attachment": "/assets/images/features/colours/coast.webp" }
                 }
               ],
               "content": [
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imageutility averagecolour", "options": [["image-file", "coast.png"]] },
+                    "reply": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "e!averagecolour" },
                     "colour": "#539BAD",
                     "author": ["Colour preview", "/assets/images/icons/palette.webp"],
                     "thumbnail": "/assets/images/features/colours/average.webp",
@@ -103,19 +95,15 @@
               "text": [
                 "The colour that is used by the most pixels.",
                 {
-                  "type": "steps",
-                  "items": [
-                    {
-                      "image": "/assets/images/features/colours/coast.webp"
-                    }
-                  ]
+                  "type": "message",
+                  "data": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "e!commoncolour", "attachment": "/assets/images/features/colours/coast.webp" }
                 }
               ],
               "content": [
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "imageutility commoncolour", "options": [["image-file", "coast.png"]] },
+                    "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "e!commoncolour" },
                     "colour": "#84C6DA",
                     "author": ["Colour preview", "/assets/images/icons/palette.webp"],
                     "thumbnail": "/assets/images/features/colours/common.webp",

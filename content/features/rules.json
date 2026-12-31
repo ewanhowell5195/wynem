@@ -67,11 +67,11 @@
                   "type": "embed",
                   "data": {
                     "author": ["Rules", "/assets/images/icons/logs.webp"],
-                    "title": "Minecraft server rules",
-                    "description": "## 1: No griefing\nLeave other people's builds alone.\n## 2: Ask before you borrow\nIf it is in someone else's chest, it is not yours.",
-                    "image": "/assets/images/features/rules/title.webp",
+                    "title": "Game night rules",
+                    "description": "## 1: Be on time\nWe start at 8, with or without you.\n## 2: Let everyone have a turn\nIf you played the last round, sit the next one out.",
+                    "image": "/assets/images/features/rules/banner.webp",
                     "buttons": [
-                      { "label": "Live map", "url": "https://ewanhowell.com/" }
+                      { "label": "See the games", "url": "https://ewanhowell.com/" }
                     ]
                   }
                 }

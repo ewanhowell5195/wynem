@@ -8,7 +8,7 @@
       "content": "By <@Ewan>",
       "author": ["ewan - Click here to open", "/assets/images/logo/ewan.webp", "/"],
       "description": "My GLaDOS model!",
-      "image": "/assets/images/features/glados.webp",
+      "image": "/assets/images/features/artchive/glados.webp",
       "footer": ["Submit your own using /server artchive submit"],
       "buttons": [
         { "emoji": "bin", "style": "red" }
@@ -84,16 +84,16 @@
               ]
             },
             {
-              "name": "Logos",
+              "name": "3D models",
               "text": [],
               "content": [
                 {
                   "type": "embed",
                   "data": {
-                    "content": "By <@unmoo>",
-                    "author": ["unmoo - Click here to open", "/assets/images/home/chat/unmoo.webp", "/"],
-                    "description": "The new title for our Minecraft server",
-                    "image": "/assets/images/features/minecraft-titles/cherry.webp",
+                    "content": "By <@Ewan>",
+                    "author": ["ewan - Click here to open", "/assets/images/logo/ewan.webp", "/"],
+                    "description": "My X-wing model!",
+                    "image": "/assets/images/features/artchive/x-wing.webp",
                     "footer": ["Submit your own using /server artchive submit"],
                     "buttons": [
                       { "emoji": "bin", "style": "red" }

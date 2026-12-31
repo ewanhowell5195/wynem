@@ -5,7 +5,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "customcommand", "options": [["command", "minecraft"]] },
+      "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "e!minecraft" },
       "colour": "#43B481",
       "title": "Join the Minecraft server",
       "thumbnail": "/assets/images/emojis/grass.webp",
@@ -43,7 +43,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "customcommand", "options": [["command", "morning"]] },
+                    "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "e!morning" },
                     "content": "Good morning <@Lianecx>! The next event is on Saturday, so remember to sign up in <#events>."
                   }
                 }
@@ -58,10 +58,10 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "customcommand", "options": [["command", "commissions"]] },
+                    "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "e!commissions" },
                     "colour": "#F6A821",
                     "title": "Commissions are open",
-                    "description": "I am making resource packs, models, and skins.",
+                    "description": "I am writing custom commands for Wynem.",
                     "fields": [
                       ["Price", "Depends on the size", true],
                       ["Wait", "About two weeks", true]
@@ -79,10 +79,10 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "customcommand", "options": [["command", "links"]] },
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "e!links" },
                     "buttons": [
                       { "label": "Website", "url": "https://ewanhowell.com/" },
-                      { "label": "Downloads", "url": "https://ewanhowell.com/resourcepacks/" },
+                      { "label": "Commands", "url": "https://wynem.com/commands" },
                       { "label": "YouTube", "url": "https://www.youtube.com/ewanhowell" }
                     ]
                   }
@@ -98,22 +98,27 @@
                 {
                   "type": "code",
                   "code": [
-                    "const answers = [\"Yes\", \"No\", \"Maybe\", \"Ask again later\"]",
-                    "answers[Math.floor(Math.random() * answers.length)]"
+                    "const players = args.filter(Boolean)",
+                    "players.sort(() => Math.random() - 0.5)",
+                    "const half = players.length / 2",
+                    "",
+                    "sendMessage({",
+                    "  title: \"Teams\",",
+                    "  fields: [",
+                    "    [\"Red\", players.slice(0, half).join(\"\\n\"), true],",
+                    "    [\"Blue\", players.slice(half).join(\"\\n\"), true]",
+                    "  ]",
+                    "})"
                   ]
                 },
                 {
-                  "type": "components",
+                  "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "customcommand", "options": [["command", "answer"], ["arg1", "Will I finish this today?"]] },
-                    "components": [
-                      {
-                        "type": "container",
-                        "accent": true,
-                        "components": [
-                          "Ask again later"
-                        ]
-                      }
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "e!teams Ewan CCCode Lianecx unmoo" },
+                    "title": "Teams",
+                    "fields": [
+                      ["Red", "Lianecx\nEwan", true],
+                      ["Blue", "unmoo\nCCCode", true]
                     ]
                   }
                 }
@@ -189,7 +194,7 @@
             "description": "Everything I make is in one place.",
             "buttons": [
               { "label": "Website", "url": "https://ewanhowell.com" },
-              { "label": "Resource packs", "url": "https://ewanhowell.com/resourcepacks/" }
+              { "label": "Wynem", "url": "https://wynem.com" }
             ]
           }
         }
