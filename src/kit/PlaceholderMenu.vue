@@ -1,6 +1,7 @@
 <script setup>
   import { ref, nextTick } from "vue"
   import Icon from "../components/Icon.js"
+  import { fillBotName } from "../lib/botName.js"
   import { usePopout } from "../lib/popout.js"
 
   defineProps({ items: Array, wide: Boolean, hint: { type: String, default: "Placeholders are filled in when the message is sent" } })
@@ -46,7 +47,7 @@
       <span class="options">
         <button v-for="item in items" :key="item.name" type="button" class="option" @click="insert(item)">
           <strong>{{ item.name }}</strong>
-          <small>{{ item.description }}</small>
+          <small>{{ fillBotName(item.description) }}</small>
         </button>
       </span>
     </span>

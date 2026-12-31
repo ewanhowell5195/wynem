@@ -3,7 +3,7 @@ import fs from "node:fs"
 import routes from "../src/legacy/routes.js"
 import { pageTitle, categoryName, firstLine } from "../src/commands/names.js"
 import { plainText } from "../src/commands/text.js"
-import { data, pathToCategory, pathToCommand } from "../src/lib/commands.js"
+import { data, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
 import { toTitleCase } from "../src/lib/titles.js"
 
 const template = fs.readFileSync("dist/index.html", "utf-8")
@@ -40,7 +40,7 @@ writePage("colours", { title: "Colours - Wynem", description: "View a colour pal
 writePage("privacy", { title: "Privacy Policy - Wynem", description: "View the Privacy Policy for Wynem" })
 writePage("terms", { title: "Terms of Service - Wynem", description: "View the Terms of Service for Wynem" })
 
-data.value = readJSON("commands")
+data.value = parseCommands(fs.readFileSync("public/assets/json/commands.json", "utf-8"))
 writePage("commands", { title: pageTitle({ type: "home" }), description: "View all of Wynem's commands" })
 writePage("commands/context", { title: pageTitle({ type: "context" }), description: "View the commands you can run by right-clicking a member or a message" })
 for (const [id, category] of Object.entries(data.value.categories)) writeCategory([id], category)

@@ -1,10 +1,16 @@
 import { shallowRef } from "vue"
-import { fetchJSON } from "./json.js"
+import { fillBotName } from "./botName.js"
 
 export const data = shallowRef()
 
+export const parseCommands = text => JSON.parse(fillBotName(text))
+
 export async function loadCommands() {
-  data.value = await fetchJSON("commands") || undefined
+  try {
+    data.value = parseCommands(await fetch("/assets/json/commands.json").then(e => e.text()))
+  } catch {
+    return false
+  }
   return data.value
 }
 

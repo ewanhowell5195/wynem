@@ -3,7 +3,7 @@
     "bot": {
       "categories": {
         "autoresponses": {
-          "description": "Auto-responses are a way to make the bot respond to triggers in regular messages.",
+          "description": "Auto-responses are a way to make {{bot}} respond to triggers in regular messages.",
           "extra": [
             {
               "title": "Auto-response triggers",
@@ -190,7 +190,7 @@
           "fields": [
             [
               "These work on any command that accepts a member, or an image:",
-              "```^    - The member from a reply or the previous message\nself - Yourself\nme   - Yourself\n<    - Yourself\n<<   - Your user\nbot  - The bot```"
+              "```^    - The member from a reply or the previous message\nself - Yourself\nme   - Yourself\n<    - Yourself\n<<   - Your user\nbot  - {{bot}}```"
             ],
             [
               "These work on any command that accepts an image:",
@@ -520,7 +520,7 @@
           "description": [
             "Blocked emojis are emojis that cannot be used as reactions. When someone reacts with a blocked emoji, the reaction is removed.",
             "Presets can block a group of commonly abused emojis at once.",
-            "The bot can additionally time out or kick the member that reacted. Members with moderation permissions are exempt from these punishments.",
+            "{{bot}} can additionally time out or kick the member that reacted. Members with moderation permissions are exempt from these punishments.",
             "If a member uses another blocked emoji within 5 minutes of one being removed, the log action escalates to a timeout.",
             "Custom emojis are not supported, as endless alternatives exist. If you do not want custom emojis, disable the `Use External Emojis` permission for the server or for specific roles."
           ],
@@ -533,7 +533,7 @@
         "modpings": {
           "description": [
             "Moderator pings are a system that allow members to quickly and easily get the attention of moderators for whatever reason is necessary.",
-            "During a mod ping, Wynem will ping three members of the lowest ranking moderator role, with 60 seconds between each ping. If no moderator has responded, it will ping the entire role. If still no one has responded, it repeats this process two more times with the next two higher tiers of moderator role.",
+            "During a mod ping, {{bot}} will ping three members of the lowest ranking moderator role, with 60 seconds between each ping. If no moderator has responded, it will ping the entire role. If still no one has responded, it repeats this process two more times with the next two higher tiers of moderator role.",
             "By default, moderator role tiers are guessed, but they can be manually configured with the \"setmodpingroles\" command.",
             "Modpings can also be triggered by pinging any role named \"@Modping\" or \"@Moderator Ping\""
           ],
@@ -643,7 +643,7 @@
           ]
         },
         "rules": {
-          "description": "Add your server's rules into Wynem so that you can easily list them all, individually quote rules, and create a stylised rules message for your rules channel.",
+          "description": "Add your server's rules into {{bot}} so that you can easily list them all, individually quote rules, and create a stylised rules message for your rules channel.",
           "commands": [
             "addrule",
             "editrule",
@@ -756,7 +756,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "addautoresponse",
@@ -781,7 +781,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "editautoresponse",
@@ -851,7 +851,7 @@
       ]
     },
     "bugreport": {
-      "description": "Submit a bug report for the bot.",
+      "description": "Submit a bug report for {{bot}}.",
       "category": [
         "bot"
       ],
@@ -865,9 +865,9 @@
     },
     "addcommandalias": {
       "description": [
-        "Add a server alias for one of the bot's commands.",
+        "Add a server alias for one of {{bot}}'s commands.",
         "The alias works exactly like the command name it points to, including other aliases.",
-        "Aliases can replace the bot's own command names and aliases in the server, apart from a few reserved ones."
+        "Aliases can replace {{bot}}'s own command names and aliases in the server, apart from a few reserved ones."
       ],
       "category": [
         "bot",
@@ -905,7 +905,7 @@
       ]
     },
     "removecommandalias": {
-      "description": "Remove a server alias for one of the bot's commands.",
+      "description": "Remove a server alias for one of {{bot}}'s commands.",
       "category": [
         "bot",
         "commands",
@@ -930,7 +930,7 @@
       ]
     },
     "viewcommandaliases": {
-      "description": "View the server's aliases for the bot's commands.",
+      "description": "View the server's aliases for {{bot}}'s commands.",
       "category": [
         "bot",
         "commands",
@@ -957,7 +957,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "addcustomcommand",
@@ -1113,7 +1113,7 @@
       ]
     },
     "help": {
-      "description": "Get a list of the bot's commands and information about each one.",
+      "description": "Get a list of {{bot}}'s commands and information about each one.",
       "category": [
         "bot",
         "commands"
@@ -1144,7 +1144,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "addpersonalcommand",
@@ -1335,7 +1335,7 @@
       "slash": "bot commands summary"
     },
     "contact": {
-      "description": "Get a list of ways to contact the bot developer.",
+      "description": "Get a list of ways to contact {{bot}}'s developer.",
       "category": [
         "bot"
       ],
@@ -1343,7 +1343,7 @@
       "slash": "bot contact"
     },
     "credits": {
-      "description": "View the credits for Wynem.",
+      "description": "View the credits for {{bot}}.",
       "category": [
         "bot"
       ],
@@ -1351,7 +1351,7 @@
       "slash": "bot credits"
     },
     "discord": {
-      "description": "Get the invite link for the bot creator's Discord server.",
+      "description": "Get the invite link for the Discord server of {{bot}}'s developer.",
       "category": [
         "bot"
       ],
@@ -1362,7 +1362,7 @@
       ]
     },
     "donate": {
-      "description": "Get some links where you can donate to the bot developer to show your support!",
+      "description": "Get some links where you can donate to {{bot}}'s developer to show your support!",
       "category": [
         "bot"
       ],
@@ -1371,7 +1371,7 @@
     },
     "embedcolour": {
       "description": [
-        "Change the bot's embed colour on the current server.",
+        "Change {{bot}}'s embed colour on the current server.",
         "The embed colour is the coloured bar down the side of each message.",
         "Set the colour to `default` to return it to the default colour."
       ],
@@ -1398,7 +1398,7 @@
       ]
     },
     "ewan": {
-      "description": "Get a link to the bot creator's website.",
+      "description": "Get a link to the website of {{bot}}'s developer.",
       "category": [
         "bot"
       ],
@@ -1412,7 +1412,7 @@
     },
     "exportdata": {
       "description": [
-        "Export the data that the bot has stored about you or the server.",
+        "Export the data that {{bot}} has stored about you or the server.",
         "Types:\n- User\n- Server"
       ],
       "category": [
@@ -1435,7 +1435,7 @@
       ]
     },
     "info": {
-      "description": "Get some information about the bot.",
+      "description": "Get some information about {{bot}}.",
       "category": [
         "bot"
       ],
@@ -1450,7 +1450,7 @@
       ]
     },
     "invite": {
-      "description": "Add Wynem to your server or to your account.",
+      "description": "Add {{bot}} to your server or to your account.",
       "category": [
         "bot"
       ],
@@ -1462,7 +1462,7 @@
       ]
     },
     "notices": {
-      "description": "View the latest Wynem notices.",
+      "description": "View the latest {{bot}} notices.",
       "category": [
         "bot"
       ],
@@ -1477,7 +1477,7 @@
       ]
     },
     "ping": {
-      "description": "Check what the bot's latency is.",
+      "description": "Check what {{bot}}'s latency is.",
       "category": [
         "bot"
       ],
@@ -1489,7 +1489,7 @@
     },
     "prefix": {
       "description": [
-        "Change the prefix for the bot in the current server.",
+        "Change {{bot}}'s prefix in the current server.",
         "Set the prefix to \"default\", \"normal\", or \"reset\" to return it back to the default prefix."
       ],
       "category": [
@@ -1561,7 +1561,7 @@
       ]
     },
     "privacy": {
-      "description": "View the privacy policy for the bot.",
+      "description": "View the privacy policy for {{bot}}.",
       "category": [
         "bot"
       ],
@@ -1573,7 +1573,7 @@
       ]
     },
     "resendjoininfo": {
-      "description": "Resend the message the bot sends when it joins a server, in the current channel.",
+      "description": "Resend the message {{bot}} sends when it joins a server, in the current channel.",
       "category": [
         "bot"
       ],
@@ -1591,7 +1591,7 @@
     },
     "reset": {
       "description": [
-        "Reset the bot to its default state on the server.",
+        "Reset {{bot}} to its default state on the server.",
         "WARNING:\nThis will remove any saved data, including moderation log. There is no way to recover this data.",
         "If the server is linked to another server, this will remove that link."
       ],
@@ -1610,7 +1610,7 @@
       ]
     },
     "suggest": {
-      "description": "Make a suggestion for the bot.",
+      "description": "Make a suggestion for {{bot}}.",
       "category": [
         "bot"
       ],
@@ -1624,7 +1624,7 @@
       ]
     },
     "terms": {
-      "description": "View the terms of service for the bot.",
+      "description": "View the terms of service for {{bot}}.",
       "category": [
         "bot"
       ],
@@ -1636,7 +1636,7 @@
       ]
     },
     "website": {
-      "description": "Get a link to the bot's website.",
+      "description": "Get a link to {{bot}}'s website.",
       "category": [
         "bot"
       ],
@@ -1649,7 +1649,7 @@
     },
     "wynemavatar": {
       "description": [
-        "Customise Wynem's avatar in the current server.",
+        "Customise {{bot}}'s avatar in the current server.",
         "The avatar is generated the same way as the `wynem` command, so provide at least the first colour, or an image.",
         "Run with no options to reset the avatar back to the default."
       ],
@@ -2148,7 +2148,7 @@
       ]
     },
     "rockpaperscissors": {
-      "description": "Play Rock Paper Scissors against the bot or another member! Mention a member to play against them.",
+      "description": "Play Rock Paper Scissors against {{bot}} or another member! Mention a member to play against them.",
       "category": [
         "fun",
         "games"
@@ -2332,7 +2332,7 @@
     },
     "tictactoe": {
       "description": [
-        "Play Tic Tac Toe against the bot or another member!",
+        "Play Tic Tac Toe against {{bot}} or another member!",
         "Mention a member to play against them.",
         "Difficulties:\n- Easy\n- Medium\n- Hard\n- Expert"
       ],
@@ -2411,7 +2411,7 @@
     },
     "joke": {
       "description": [
-        "Get the bot to tell a joke.",
+        "Get {{bot}} to tell a joke.",
         "NSFW jokes will only occur in NSFW channels."
       ],
       "category": [
@@ -6676,7 +6676,7 @@
     "lego": {
       "description": [
         "Create a custom LEGO® mosaic from any image!",
-        "LEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse this bot."
+        "LEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize or endorse {{bot}}."
       ],
       "category": [
         "images",
@@ -10860,7 +10860,7 @@
       ]
     },
     "addautomod": {
-      "description": "Add one of the bot's AutoMod templates to the server's AutoMod.",
+      "description": "Add one of {{bot}}'s AutoMod templates to the server's AutoMod.",
       "category": [
         "moderation"
       ],
@@ -11014,7 +11014,7 @@
             ],
             [
               "Role requirement",
-              "Below your highest role and Wynem's highest role"
+              "Below your highest role and {{bot}}'s highest role"
             ]
           ]
         },
@@ -11051,8 +11051,8 @@
         "An auto-ban channel will instantly ban any member who sends a message in it.",
         "An auto-ban role will instantly ban any member who is given that role.",
         "These can be used to trick bots into banning themselves, while real users will understand to avoid them.",
-        "When an auto-ban is triggered, the bot performs a \"Compromised Account\" ban. The member is banned, their last 8 hours of message history is deleted, they receive a direct message warning that their account may be compromised, and then they are immediately unbanned, effectively turning the ban into a kick.",
-        "Members with moderator permissions, or anyone whose highest role is equal to or higher than the bot's, are excluded from being auto-banned."
+        "When an auto-ban is triggered, {{bot}} performs a \"Compromised Account\" ban. The member is banned, their last 8 hours of message history is deleted, they receive a direct message warning that their account may be compromised, and then they are immediately unbanned, effectively turning the ban into a kick.",
+        "Members with moderator permissions, or anyone whose highest role is equal to or higher than {{bot}}'s, are excluded from being auto-banned."
       ],
       "category": [
         "moderation",
@@ -11230,7 +11230,7 @@
         {
           "name": "timeout-length",
           "type": "Duration",
-          "link": "https://wynem.com/features/durations",
+          "link": "https://wynem.com/guides/durations",
           "description": "How long the timeout action times the member out for",
           "details": [
             [
@@ -11302,7 +11302,7 @@
             ],
             [
               "Role requirement",
-              "Below your highest role and Wynem's highest role"
+              "Below your highest role and {{bot}}'s highest role"
             ]
           ]
         },
@@ -11353,7 +11353,7 @@
             ],
             [
               "Role requirement",
-              "Below your highest role and Wynem's highest role"
+              "Below your highest role and {{bot}}'s highest role"
             ]
           ]
         },
@@ -11605,14 +11605,14 @@
             ],
             [
               "Role requirement",
-              "Below your highest role and Wynem's highest role"
+              "Below your highest role and {{bot}}'s highest role"
             ]
           ]
         },
         {
           "name": "duration",
           "type": "Duration",
-          "link": "https://wynem.com/features/durations",
+          "link": "https://wynem.com/guides/durations",
           "description": "The duration of the timeout",
           "details": [
             [
@@ -11899,7 +11899,7 @@
         {
           "name": "length",
           "type": "Duration",
-          "link": "https://wynem.com/features/durations",
+          "link": "https://wynem.com/guides/durations",
           "required": true,
           "description": "The length of the cooldown, or off to remove it",
           "details": [
@@ -12386,7 +12386,7 @@
       ]
     },
     "toggleautoissues": {
-      "description": "Toggles whether the bot will automatically reply to GitHub issue numbers.",
+      "description": "Toggles whether {{bot}} will automatically reply to GitHub issue numbers.",
       "category": [
         "server",
         "issuetracker"
@@ -12467,7 +12467,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server```"
         }
       ],
       "prefix": "setjoindm",
@@ -12533,7 +12533,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server```"
         }
       ],
       "prefix": "setjoinmessage",
@@ -12618,7 +12618,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server```"
         }
       ],
       "prefix": "setleavemessage",
@@ -12684,7 +12684,7 @@
       ]
     },
     "managelogs": {
-      "description": "Manage the bot logs for the server.",
+      "description": "Manage {{bot}}'s logs for the server.",
       "category": [
         "server",
         "logs"
@@ -12705,7 +12705,7 @@
       ]
     },
     "viewlogs": {
-      "description": "View the bot log channels for the server.",
+      "description": "View {{bot}}'s log channels for the server.",
       "category": [
         "server",
         "logs"
@@ -12807,7 +12807,7 @@
           "details": [
             [
               "Role requirement",
-              "Below your highest role and Wynem's highest role"
+              "Below your highest role and {{bot}}'s highest role"
             ]
           ]
         },
@@ -12819,7 +12819,7 @@
           "details": [
             [
               "Role must be below",
-              "You and Wynem"
+              "You and {{bot}}"
             ]
           ]
         }
@@ -12844,7 +12844,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "buttonroles",
@@ -12888,7 +12888,7 @@
           "details": [
             [
               "Role must be below",
-              "You and Wynem"
+              "You and {{bot}}"
             ]
           ]
         }
@@ -12921,7 +12921,7 @@
           "details": [
             [
               "Role requirement",
-              "Below your highest role and Wynem's highest role"
+              "Below your highest role and {{bot}}'s highest role"
             ]
           ]
         },
@@ -12933,7 +12933,7 @@
           "details": [
             [
               "Role must be below",
-              "You and Wynem"
+              "You and {{bot}}"
             ]
           ]
         }
@@ -12994,7 +12994,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "embedrules",
@@ -13164,8 +13164,8 @@
     },
     "toggleghostpingnotices": {
       "description": [
-        "Toggles whether the bot will notify you when someone ghost pings you.",
-        "Ghost ping notices are not sent when moderators delete messages (requires the bot to have audit log permissions).",
+        "Toggles whether {{bot}} will notify you when someone ghost pings you.",
+        "Ghost ping notices are not sent when moderators delete messages (requires {{bot}} to have audit log permissions).",
         "Once a ping is 10 minutes old, it can be deleted without triggering a ghost ping alert."
       ],
       "category": [
@@ -13184,7 +13184,7 @@
       ]
     },
     "togglequotes": {
-      "description": "Toggles whether the bot will quote a message whenever a message link is sent.",
+      "description": "Toggles whether {{bot}} will quote a message whenever a message link is sent.",
       "category": [
         "server",
         "serversettings"
@@ -13198,8 +13198,8 @@
     },
     "toggleuserleftnotices": {
       "description": [
-        "Toggles whether the bot will notify you when you reply to someone who has left the server.",
-        "Notices are only sent if the message you reply to is within the last 50 messages in a channel, and the bot has not already sent a notice in the last 10 messages."
+        "Toggles whether {{bot}} will notify you when you reply to someone who has left the server.",
+        "Notices are only sent if the message you reply to is within the last 50 messages in a channel, and {{bot}} has not already sent a notice in the last 10 messages."
       ],
       "category": [
         "server",
@@ -13595,7 +13595,7 @@
       ],
       "extra": [
         {
-          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping the bot\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - The bot's prefix in the server\n{{channel}}   - Mention the current channel```"
+          "description": "This command uses handlebars. Place these in the text to have them replaced in the command output.\n\n```{{user}}      - Ping the user\n{{username}}  - The user's username\n{{name}}      - The user's display name\n{{server}}    - The server name\n{{owner}}     - Ping the server owner\n{{bot}}       - Ping {{bot}}\n{{time}}      - The current time\n{{date}}      - The current date\n{{banappeal}} - The server's ban appeal link\n{{prefix}}    - {{bot}}'s prefix in the server\n{{channel}}   - Mention the current channel```"
         }
       ],
       "prefix": "createembed",
@@ -13989,7 +13989,7 @@
       ]
     },
     "defaultvolume": {
-      "description": "Change the bot's default voice channel volume.",
+      "description": "Change {{bot}}'s default voice channel volume.",
       "category": [
         "voice"
       ],
@@ -14050,7 +14050,7 @@
       ]
     },
     "leave": {
-      "description": "Make the bot leave the current voice channel.",
+      "description": "Make {{bot}} leave the current voice channel.",
       "category": [
         "voice"
       ],
@@ -14150,7 +14150,7 @@
       ]
     },
     "stop": {
-      "description": "Make the bot stop playing audio in the current voice channel.",
+      "description": "Make {{bot}} stop playing audio in the current voice channel.",
       "category": [
         "voice"
       ],
@@ -14160,7 +14160,7 @@
     },
     "tts": {
       "description": [
-        "Read some text out loud. If in a voice channel, the bot will join the channel and speak it out loud.",
+        "Read some text out loud. If in a voice channel, {{bot}} will join the channel and speak it out loud.",
         "The [language] is optional. The language must be inside [] for it to register. Run the command without any text to see the available languages.",
         "Add \"[file]\" at the start of the message to send it as an mp3 while you are in a voice channel."
       ],
@@ -14218,7 +14218,7 @@
       "slash": "voice viewautotts"
     },
     "volume": {
-      "description": "Change the bot's voice channel volume.",
+      "description": "Change {{bot}}'s voice channel volume.",
       "category": [
         "voice"
       ],
