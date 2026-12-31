@@ -10,7 +10,7 @@ gtag("config", "G-DH61BQEMV2", {
 
 let lastAnalytics = ""
 export function analytics() {
-  if (location.href === lastAnalytics || /^\/dashboard\/(\d|personal\/[\w-]+\/(edit|duplicate|import))/.test(location.pathname)) return
+  if (location.href === lastAnalytics || /^\/dashboard\/(\d|(personal\/)?[\w-]+\/(edit|duplicate|import))/.test(location.pathname)) return
   const title = document.title.split(" - ").filter(e => e !== "Wynem")
   if (!title.length) title.push("Home")
   gtag("event", "page_view", {

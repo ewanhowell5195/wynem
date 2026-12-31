@@ -4,11 +4,11 @@
   import Avatar from "../kit/Avatar.vue"
   import { pathTo } from "./paths.js"
 
-  defineProps({ server: Object })
+  defineProps({ server: Object, path: { type: String, default: "" } })
 </script>
 
 <template>
-  <Link class="server-tile ui-level-2" :to="pathTo(server.id)">
+  <Link class="server-tile ui-level-2" :to="pathTo(server.id) + path">
     <span class="cover">
       <img v-if="server.cover || server.icon" class="background" :class="{ real: server.cover }" :src="server.cover || server.icon" loading="lazy" alt="">
       <Avatar :src="server.icon" :name="server.name" :size="72" squircle />

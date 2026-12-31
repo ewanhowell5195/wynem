@@ -26,6 +26,7 @@ import image from "~icons/material-symbols/image"
 import keyboardArrowDown from "~icons/material-symbols/keyboard-arrow-down"
 import label from "~icons/material-symbols/label"
 import link from "~icons/material-symbols/link"
+import lock from "~icons/material-symbols/lock"
 import looksOne from "~icons/material-symbols/looks-one"
 import moreVert from "~icons/material-symbols/more-vert"
 import percent from "~icons/material-symbols/percent"
@@ -77,6 +78,7 @@ export default {
   label,
   link,
   list: formatListBulleted,
+  lock,
   more: moreVert,
   number: looksOne,
   percent,

@@ -7,6 +7,7 @@ import { cleanText, textProblem } from "./validate.js"
 const FRESH_FOR = 2000
 
 const cache = reactive({})
+const pages = ref()
 const loadedAt = new Map()
 const loading = new Map()
 const saves = new Map()
@@ -57,6 +58,13 @@ async function prepare(field, value) {
   const result = await uploadImage(value.image)
   return result && { value: Object.assign({}, value, { image: result.id }), error: result.error }
 }
+
+export async function loadPages() {
+  pages.value ??= (await requestData("/settings/pages"))?.pages
+  return pages.value
+}
+
+export const findPage = id => pages.value?.find(page => page.id === id)
 
 export function useSections(target) {
   return { sections: computed(() => cache[toValue(target)]), load: () => loadTarget(toValue(target)) }

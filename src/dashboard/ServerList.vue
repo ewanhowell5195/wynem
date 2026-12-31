@@ -11,7 +11,7 @@
   import ServerCard from "./ServerCard.vue"
   import ServerTile from "./ServerTile.vue"
 
-  const props = defineProps({ name: String, personal: Object, servers: Array, loading: Boolean, failed: Boolean })
+  const props = defineProps({ name: String, personal: Object, servers: Array, path: String, page: Object, loading: Boolean, failed: Boolean })
   defineEmits(["retry"])
 
   const search = ref("")
@@ -28,11 +28,15 @@
     <PageBanner>
       <div class="intro">
         <Avatar :src="personal.icon" :size="80" />
-        <div class="welcome">
+        <div v-if="path" class="welcome">
+          <h1 class="ui-headline">Choose a server</h1>
+          <p class="ui-large">{{ page ? `The ${page.name} page` : "Your link" }} will open in the server you choose.</p>
+        </div>
+        <div v-else class="welcome">
           <h1 class="ui-headline">Welcome, {{ name }}!</h1>
           <p class="ui-large">Choose a server to manage, or change your personal settings.</p>
         </div>
-        <Button icon="person" :to="pathTo(personal.id)">Personal settings</Button>
+        <Button v-if="!path || page?.scopes.includes('user')" icon="person" :to="pathTo(personal.id) + path">Personal settings</Button>
       </div>
     </PageBanner>
     <div class="frame-column">
@@ -45,7 +49,7 @@
           <div v-if="servers.length || loading" class="search"><TextInput v-model="search" icon="search" placeholder="Search servers" aria-label="Search servers" clearable /></div>
         </div>
         <div v-if="yours.length || placeholders" class="tiles">
-          <ServerTile v-for="server in yours" :key="server.id" :server="server" />
+          <ServerTile v-for="server in yours" :key="server.id" :server="server" :path="path" />
           <div v-for="i in placeholders" :key="i" class="placeholder ui-level-2"></div>
         </div>
         <Empty v-else-if="query">{{ others.length ? "None of your servers matched your search." : "No servers matched your search." }}</Empty>
