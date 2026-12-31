@@ -10622,13 +10622,7 @@
           "name": "username2",
           "type": "Minecraft Username",
           "link": "https://minecraft.wiki/w/Java_Edition",
-          "description": "The 2nd players username",
-          "details": [
-            [
-              "Default",
-              "self"
-            ]
-          ]
+          "description": "The 2nd players username. Leave this out to kick the 1st player yourself"
         }
       ]
     },
