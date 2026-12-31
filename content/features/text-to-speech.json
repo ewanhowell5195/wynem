@@ -7,7 +7,13 @@
       "data": {
         "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/voice tts" },
         "components": [
-          "**<@unmoo>:** My microphone is broken, so I am going to type instead"
+          {
+            "type": "container",
+            "accent": true,
+            "components": [
+              "**<@unmoo>:** My microphone is broken, so I am going to type instead"
+            ]
+          }
         ]
       }
     },
@@ -16,7 +22,13 @@
       "data": {
         "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/voice tts" },
         "components": [
-          "**<@Lianecx>:** Can everyone meet at the castle? I found a dragon"
+          {
+            "type": "container",
+            "accent": true,
+            "components": [
+              "**<@Lianecx>:** Can everyone meet at the castle? I found a dragon"
+            ]
+          }
         ]
       }
     },
@@ -25,7 +37,13 @@
       "data": {
         "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/voice tts" },
         "components": [
-          "**<@unmoo>:** brb, getting my sword"
+          {
+            "type": "container",
+            "accent": true,
+            "components": [
+              "**<@unmoo>:** brb, getting my sword"
+            ]
+          }
         ]
       }
     }
@@ -92,7 +110,6 @@
           "type": "components",
           "data": {
             "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice tts" },
-            "topLevel": true,
             "components": [
               {
                 "type": "file",

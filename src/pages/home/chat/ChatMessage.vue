@@ -16,7 +16,7 @@
   <MessageFrame v-if="entry.author" class="entry" :data="{ username: entry.author.name, avatar: entry.author.avatar, nameColour: 'var(--dc-text)', tag: false, time: entry.time }">
     <Markdown class="text" untrusted :text="entry.text" :placeholders="placeholders" />
   </MessageFrame>
-  <DiscordComponents v-else-if="entry.components" class="entry" :data="{ topLevel: true, components: entry.components, time: entry.time, command: entry.command, reply: entry.reply }" />
+  <DiscordComponents v-else-if="entry.components" class="entry" :data="{ components: entry.components, time: entry.time, command: entry.command, reply: entry.reply }" />
   <MessageFrame v-else class="entry" :class="{ pixelated: entry.pixelated }" :data="{ time: entry.time, command: entry.command, reply: entry.reply }">
     <div v-if="entry.pending" class="pending"><TypingDots /> Wynem is thinking...</div>
     <template v-else>

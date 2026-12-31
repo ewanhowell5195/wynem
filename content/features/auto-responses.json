@@ -62,7 +62,6 @@
         {
           "type": "components",
           "data": {
-            "topLevel": true,
             "components": [
               {
                 "type": "container",

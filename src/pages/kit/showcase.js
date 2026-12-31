@@ -105,7 +105,6 @@ export const groups = [
   ] },
   { title: "Components V2", blocks: [
     { type: "components", data: {
-      topLevel: true,
       components: [
         "Top level text display outside any container",
         { type: "container", accent: "#6C80F6", components: [
@@ -149,7 +148,6 @@ export const groups = [
   ] },
   { title: "Media gallery layouts", blocks: [
     { type: "components", data: {
-      topLevel: true,
       components: [
         "One image",
         { type: "gallery", images: [imgs[0]] },

@@ -74,7 +74,7 @@
         {
           "type": "components",
           "data": {
-            "components": ["Hello ewan!"]
+            "components": [{ "type": "container", "accent": true, "components": ["Hello ewan!"] }]
           }
         },
         "Anything you give to `console.log()` is added to the reply too, which is useful for finding out why something is not working."

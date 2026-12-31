@@ -5,7 +5,6 @@
     "type": "components",
     "data": {
       "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation records" },
-      "topLevel": true,
       "components": [
         {
           "type": "container",

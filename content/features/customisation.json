@@ -80,9 +80,15 @@
             "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "<@Wynem>" },
             "components": [
               {
-                "type": "section",
-                "text": "## Wynem\nMy default prefix is `e!`, but in this server it is set to `w!`\n\nUse `w!help` to view the commands that are available\n\nAlternative prefixes you can use in this server: `;`",
-                "thumbnail": "/assets/images/logo/logo.webp"
+                "type": "container",
+                "accent": true,
+                "components": [
+                  {
+                    "type": "section",
+                    "text": "## Wynem\nMy default prefix is `e!`, but in this server it is set to `w!`\n\nUse `w!help` to view the commands that are available\n\nAlternative prefixes you can use in this server: `;`",
+                    "thumbnail": "/assets/images/logo/logo.webp"
+                  }
+                ]
               }
             ]
           }

@@ -1,24 +1,16 @@
 <script setup>
-  import { computed } from "vue"
   import MessageFrame from "./MessageFrame.vue"
   import ComponentItems from "./ComponentItems.vue"
 
-  const props = defineProps({
+  defineProps({
     data: Object,
     outline: Boolean
   })
-
-  const legacyTypes = ["section", "separator", "row", "select", "gallery", "image", "file"]
-
-  // legacy format: data.components was the contents of a single container, with data.colour as accent
-  const isLegacy = computed(() => !props.data.topLevel && props.data.components.every(item => typeof item === "string" || legacyTypes.includes(item.type)))
-
-  const items = computed(() => isLegacy.value ? [{ type: "container", accent: props.data.colour ?? true, components: props.data.components }] : props.data.components)
 </script>
 
 <template>
   <MessageFrame :data="data" :outline="outline">
-    <div class="cv2"><ComponentItems :items="items" /></div>
+    <div class="cv2"><ComponentItems :items="data.components" /></div>
   </MessageFrame>
 </template>
 

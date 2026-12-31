@@ -53,7 +53,6 @@
           "type": "components",
           "data": {
             "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
-            "topLevel": true,
             "components": [
               {
                 "type": "image",
@@ -82,7 +81,13 @@
           "data": {
             "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
             "components": [
-              "Ask again later"
+              {
+                "type": "container",
+                "accent": true,
+                "components": [
+                  "Ask again later"
+                ]
+              }
             ]
           }
         }
@@ -99,7 +104,13 @@
           "data": {
             "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig customcommands steal" },
             "components": [
-              "## Custom command stolen\nThe custom command `wanted` was successfully stolen from <@Lianecx>\n\nYou have `24` custom command slots remaining"
+              {
+                "type": "container",
+                "accent": true,
+                "components": [
+                  "## Custom command stolen\nThe custom command `wanted` was successfully stolen from <@Lianecx>\n\nYou have `24` custom command slots remaining"
+                ]
+              }
             ]
           }
         }
