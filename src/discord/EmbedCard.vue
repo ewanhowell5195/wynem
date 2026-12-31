@@ -14,9 +14,9 @@
   const fieldRows = computed(() => {
     if (props.data.fieldRows) return props.data.fieldRows
     const rows = []
-    for (const field of props.data.fields) {
-      if (!rows.length || !field[2]) rows.push([])
-      rows[rows.length - 1].push(field)
+    for (const [i, field] of props.data.fields.entries()) {
+      if (!field[2] || !props.data.fields[i - 1]?.[2] || rows.at(-1).length === 3) rows.push([])
+      rows.at(-1).push(field)
     }
     return rows
   })
@@ -53,4 +53,15 @@
 
 <style lang="stylus" scoped>
   @import "./embed.styl"
+
+  @media (max-width: 767px)
+    .embed.has-thumbnail
+      grid-template-columns: minmax(0, 1fr) 56px
+
+    .embed-field-row
+      flex-wrap: wrap
+
+    .embed-thumbnail img
+      width: 56px
+      height: 56px
 </style>
