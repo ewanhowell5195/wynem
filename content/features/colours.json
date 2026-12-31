@@ -1,0 +1,253 @@
+{
+  "link": { "label": "View the colour command", "to": "/commands/colour" },
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/utility colour" },
+      "colour": "#FF6600",
+      "author": ["Colour preview", "/assets/images/icons/palette.webp"],
+      "thumbnail": "/assets/images/features/colours/colour.webp",
+      "fields": [
+        ["Hex", "`#FF6600`", true],
+        ["RGB", "`255, 102, 0`", true],
+        ["RGB Float", "`1, 0.4, 0`", true],
+        ["HSL", "`24, 100, 50`", true],
+        ["CMYK", "`0, 60, 100, 0`", true],
+        ["ANSI256", "`208`", true],
+        ["Name", "Safety Orange"]
+      ],
+      "buttons": [
+        { "label": "Change colour", "emoji": "pencil", "style": "grey" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Find the colours in an image",
+      "wide": true,
+      "text": [],
+      "content": [
+        {
+          "type": "tabs",
+          "items": [
+            {
+              "name": "Palette",
+              "text": [
+                "See every colour in the image. The button opens the palette on this website, where you can sort it and copy the colours.",
+                {
+                  "type": "steps",
+                  "items": [
+                    {
+                      "image": "/assets/images/features/colours/coast.webp"
+                    }
+                  ]
+                }
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/imageutility palette" },
+                    "author": ["Colour palette", "/assets/images/icons/palette.webp"],
+                    "fields": [
+                      ["Colour count", "14"]
+                    ],
+                    "image": "/assets/images/features/colours/palette.webp",
+                    "buttons": [
+                      { "label": "View palette", "url": "/colours?c=uGgNEcemf6pQMk4qzyL64gtRFQBss_ahBJ4X74fY4wfTzBarIUO8mD" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Average",
+              "text": [
+                "All of the colours in the image, mixed into one.",
+                {
+                  "type": "steps",
+                  "items": [
+                    {
+                      "image": "/assets/images/features/colours/coast.webp"
+                    }
+                  ]
+                }
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "/imageutility averagecolour" },
+                    "colour": "#539BAD",
+                    "author": ["Colour preview", "/assets/images/icons/palette.webp"],
+                    "thumbnail": "/assets/images/features/colours/average.webp",
+                    "fields": [
+                      ["Hex", "`#539BAD`", true],
+                      ["RGB", "`83, 155, 173`", true],
+                      ["RGB Float", "`0.325, 0.608, 0.678`", true],
+                      ["HSL", "`192, 35.433, 50.196`", true],
+                      ["CMYK", "`52.023, 10.405, 0, 32.157`", true],
+                      ["ANSI256", "`109`", true],
+                      ["Name", "Flood Out"]
+                    ],
+                    "buttons": [
+                      { "label": "Change colour", "emoji": "pencil", "style": "grey" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Most common",
+              "text": [
+                "The colour that is used by the most pixels.",
+                {
+                  "type": "steps",
+                  "items": [
+                    {
+                      "image": "/assets/images/features/colours/coast.webp"
+                    }
+                  ]
+                }
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/imageutility commoncolour" },
+                    "colour": "#84C6DA",
+                    "author": ["Colour preview", "/assets/images/icons/palette.webp"],
+                    "thumbnail": "/assets/images/features/colours/common.webp",
+                    "fields": [
+                      ["Hex", "`#84C6DA`", true],
+                      ["RGB", "`132, 198, 218`", true],
+                      ["RGB Float", "`0.518, 0.776, 0.855`", true],
+                      ["HSL", "`193.953, 53.75, 68.627`", true],
+                      ["CMYK", "`39.45, 9.174, 0, 14.51`", true],
+                      ["ANSI256", "`152`", true],
+                      ["Name", "Dolphin"]
+                    ],
+                    "buttons": [
+                      { "label": "Change colour", "emoji": "pencil", "style": "grey" }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Use fewer colours",
+      "band": true,
+      "text": [
+        "The [index](/commands/index) command limits how many colours an image can have. This one goes down to 6."
+      ],
+      "content": [
+        {
+          "type": "compare",
+          "before": "/assets/images/features/colours/castle.webp",
+          "after": "/assets/images/features/colours/index.webp"
+        }
+      ]
+    },
+    {
+      "name": "Change the colours",
+      "wide": true,
+      "text": [
+        "Each of these started as the same photo."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "items": [
+            {
+              "image": "/assets/images/features/colours/hueshift.webp",
+              "name": "Hue shift",
+              "to": "/commands/hueshift"
+            },
+            {
+              "image": "/assets/images/features/colours/colourise.webp",
+              "name": "Colourise",
+              "to": "/commands/colourise"
+            },
+            {
+              "image": "/assets/images/features/colours/gradientmap.webp",
+              "name": "Gradient map",
+              "to": "/commands/gradientmap"
+            },
+            {
+              "image": "/assets/images/features/colours/saturate.webp",
+              "name": "Saturate",
+              "to": "/commands/saturate"
+            },
+            {
+              "image": "/assets/images/features/colours/invert.webp",
+              "name": "Invert",
+              "to": "/commands/invert"
+            },
+            {
+              "image": "/assets/images/features/colours/sepia.webp",
+              "name": "Sepia",
+              "to": "/commands/sepia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Make a palette from one colour",
+      "text": [
+        "Wynem adds lighter and darker shades, and shifts the hue as it goes."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/image creation palette" },
+            "author": ["Colour palette", "/assets/images/icons/palette.webp"],
+            "fields": [
+              ["Colour count", "9"]
+            ],
+            "image": "/assets/images/features/colours/generated.webp",
+            "buttons": [
+              { "label": "View palette", "url": "/colours?c=eEwYTbxh_8HyciiophPgWHGrzAf6NwdY0XxzF" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Copy the colours of another image",
+      "wide": true,
+      "band": true,
+      "text": [
+        "The [copy palette](/commands/copypalette) command redraws one image with the colours of the other."
+      ],
+      "content": [
+        {
+          "type": "steps",
+          "signs": [
+            "add",
+            "equal"
+          ],
+          "items": [
+            {
+              "image": "/assets/images/features/colours/amethyst.webp",
+              "name": "The colours"
+            },
+            {
+              "image": "/assets/images/features/colours/canal.webp",
+              "name": "The image"
+            },
+            {
+              "image": "/assets/images/features/colours/copypalette.webp",
+              "name": "The result"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

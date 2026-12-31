@@ -3,7 +3,7 @@ import features from "../../content/features.json"
 
 const files = import.meta.glob("/content/features/*.json", { import: "default" })
 
-const colours = { "Moderation": "red", "Server setup": "blue", "Messages": "green", "Tools": "amber" }
+const colours = { "Moderation": "red", "Server setup": "blue", "Messages": "green", "Images": "pink", "Minecraft": "amber" }
 
 export { features }
 export const pathToFeature = id => `/features/${id}`

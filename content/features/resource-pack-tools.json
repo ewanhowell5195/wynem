@@ -1,0 +1,205 @@
+{
+  "link": { "label": "View the commands", "to": "/commands/minecraft/resourcepacks" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "/minecraft resourcepacks packpng" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/resource-pack-tools/pack.webp"
+            },
+            "-# pack.png - 512x512 - 50.5 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Convert textures",
+      "wide": true,
+      "text": [
+        "Use these when an update has changed how a texture works."
+      ],
+      "content": [
+        {
+          "type": "tabs",
+          "items": [
+            {
+              "name": "Beds",
+              "text": [
+                "Turn a [bed](/commands/bedconverter) into the separate block textures that 26.2 uses."
+              ],
+              "content": [
+                {
+                  "type": "steps",
+                  "contain": true,
+                  "items": [
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/bed_before.webp",
+                      "name": "Before 26.2"
+                    },
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/bed_after.webp",
+                      "name": "26.2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Chests",
+              "text": [
+                "Convert a [chest](/commands/chestconverter) between the 1.14 and 1.15 formats."
+              ],
+              "content": [
+                {
+                  "type": "steps",
+                  "contain": true,
+                  "items": [
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/chest_before.webp",
+                      "name": "1.14"
+                    },
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/chest_after.webp",
+                      "name": "1.15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Mojang logo",
+              "text": [
+                "Convert the [logo](/commands/mojangconverter) between the 1.15 and 1.16 formats."
+              ],
+              "content": [
+                {
+                  "type": "steps",
+                  "contain": true,
+                  "items": [
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/mojang_before.webp",
+                      "name": "1.15"
+                    },
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/mojang_after.webp",
+                      "name": "1.16"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Minecraft title",
+              "text": [
+                "Turn an image, or an older version, into the [title](/commands/minecrafttitleconverter) texture."
+              ],
+              "content": [
+                {
+                  "type": "steps",
+                  "contain": true,
+                  "items": [
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/title_before.webp",
+                      "name": "1.19"
+                    },
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/title_after.webp",
+                      "name": "1.20"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Connected textures",
+              "text": [
+                "Turn a [compact texture](/commands/ctmconverter) into the full set of tiles, or an overlay."
+              ],
+              "content": [
+                {
+                  "type": "steps",
+                  "contain": true,
+                  "items": [
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/ctm_before.webp",
+                      "name": "Compact"
+                    },
+                    {
+                      "image": "/assets/images/features/resource-pack-tools/ctm_after.webp",
+                      "name": "Full"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Check that a texture tiles",
+      "wide": true,
+      "band": true,
+      "text": [
+        "Repeat it in a grid to see if the edges line up. Each tile can be rotated or mirrored at random."
+      ],
+      "content": [
+        {
+          "type": "steps",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/features/resource-pack-tools/cobblestone.webp",
+              "name": "Your texture"
+            },
+            {
+              "image": "/assets/images/features/resource-pack-tools/tile.webp",
+              "name": "Repeated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Find blocks by colour",
+      "text": [
+        "Give a colour, and Wynem finds the block textures that are closest to it."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft blockpalette" },
+            "colour": "#7C5CBF",
+            "image": "/assets/images/features/resource-pack-tools/blockpalette.webp",
+            "footer": ["amethyst_block\npurple_concrete_powder\npurple_wool\nshulker_box_top\nshulker_box_side"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "See what an update changed",
+      "text": [
+        "Compare the files of any two versions. If you do not choose any, Wynem uses the two newest."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraft resourcepacks versiondifference" },
+            "title": "**26.3** vs **26.4.1**",
+            "url": "https://cccode.pages.dev/version-diff/?26.3,26.4.1",
+            "footer": ["Minecraft assets comparison"]
+          }
+        }
+      ]
+    }
+  ]
+}

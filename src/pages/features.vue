@@ -8,7 +8,7 @@
   <div class="features">
     <PageBanner>
       <h1 class="ui-headline">Features</h1>
-      <p class="ui-large">Everything you can set up in your server with Wynem.</p>
+      <p class="ui-large">See what Wynem can do in your server.</p>
     </PageBanner>
     <div class="frame-column groups">
       <FeatureTiles v-for="group in featureGroups" :key="group.name" :name="group.name" :features="group.features" />

@@ -46,7 +46,7 @@
 
   .groups
     display: grid
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
     align-items: start
     gap: var(--ui-space-7) var(--ui-space-8)
 

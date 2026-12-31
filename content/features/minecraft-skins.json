@@ -1,0 +1,149 @@
+{
+  "link": { "label": "View the commands", "to": "/commands/minecraft/skins" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraftskins kick" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/minecraft-skins/kick.webp"
+            },
+            "-# minecraftkick.png - 400x272 - 63.8 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose a pose",
+      "wide": true,
+      "text": [
+        "There are 15 of them, and some are animated. [Link your account](/features/minecraft-accounts), and you do not have to enter your username."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/features/minecraft-skins/dance.webp",
+              "name": "Dance"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/buff.webp",
+              "name": "Buff"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/wave.webp",
+              "name": "Wave"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/round.webp",
+              "name": "Round"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/squish.webp",
+              "name": "Squish"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/maid.webp",
+              "name": "Maid"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/flop.webp",
+              "name": "Flop"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/head.webp",
+              "name": "Head"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Change the outfit",
+      "text": [
+        "Add a Santa hat, or wear the clothes that Steve or Alex has."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraftskins outfit" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "section",
+                    "text": "-# santa_hat.png - 64x64 - 1.3 KB",
+                    "thumbnail": "/assets/images/features/minecraft-skins/outfit_skin.webp"
+                  },
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/minecraft-skins/outfit.webp"
+                  },
+                  "-# preview.png - 350x300 - 40.5 KB"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Turn an image into a skin",
+      "wide": true,
+      "band": true,
+      "text": [
+        "Any image works. This one is a photo of a canyon."
+      ],
+      "content": [
+        {
+          "type": "steps",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/home/canyon.webp",
+              "name": "Your image"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/skinify_sheet.webp",
+              "name": "The skin"
+            },
+            {
+              "image": "/assets/images/features/minecraft-skins/skinify.webp",
+              "name": "In the game"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Edit and convert skins",
+      "wide": true,
+      "text": [
+        "Convert a skin, or turn it into a picture."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["[Avatar](/commands/minecraftavatar)", "Turn a skin into a profile picture"],
+            ["[Preview](/commands/previewskin)", "See a skin from the front"],
+            ["[Slim and wide](/commands/slimconverter)", "Convert between the two arm sizes"],
+            ["[Old and new](/commands/skinconverter)", "Convert between the two skin formats"],
+            ["[Flatten](/commands/flattenskin)", "Move the second layer onto the first"]
+          ]
+        }
+      ]
+    }
+  ]
+}

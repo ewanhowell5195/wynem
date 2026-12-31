@@ -1,0 +1,125 @@
+{
+  "link": { "label": "View the commands", "to": "/commands/images/gifs" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/gif transition" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/gifs/transition.webp"
+            },
+            "-# transition.gif - 480x320 - 799.4 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Animate a still image",
+      "wide": true,
+      "text": [
+        "Use a photo, an emoji, or somebody's avatar."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "square": true,
+          "items": [
+            {
+              "image": "/assets/images/features/gifs/explode.webp",
+              "name": "Explode",
+              "to": "/commands/explode"
+            },
+            {
+              "image": "/assets/images/features/gifs/petpet.webp",
+              "name": "Pet",
+              "to": "/commands/petpet"
+            },
+            {
+              "image": "/assets/images/features/gifs/slide.webp",
+              "name": "Slide",
+              "to": "/commands/slide"
+            },
+            {
+              "image": "/assets/images/features/gifs/triggered.webp",
+              "name": "Triggered",
+              "to": "/commands/triggered"
+            },
+            {
+              "image": "/assets/images/features/gifs/rainbow.webp",
+              "name": "Rainbow",
+              "to": "/commands/rainbow"
+            },
+            {
+              "image": "/assets/images/features/gifs/spin.webp",
+              "name": "Spin",
+              "to": "/commands/spin"
+            },
+            {
+              "image": "/assets/images/features/gifs/scan.webp",
+              "name": "Scan",
+              "to": "/commands/scan"
+            },
+            {
+              "image": "/assets/images/features/gifs/confetti.webp",
+              "name": "Confetti",
+              "to": "/commands/confetti"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Compare two images",
+      "text": [
+        "The line slides from side to side, so you can see what is different."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "/imageutility slidecompare" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/gifs/slidecompare.webp"
+                  },
+                  "-# slidecompare.webp - 566x377 - 522.8 KB"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "band": true
+    },
+    {
+      "name": "Change a GIF",
+      "wide": true,
+      "text": [
+        "These also work on videos."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["[Reverse](/commands/reverse)", "Play it backwards"],
+            ["[Boomerang](/commands/boomerang)", "Play it forwards, then backwards"],
+            ["[Frame rate](/commands/framerate)", "Speed it up, or slow it down"],
+            ["[Combine](/commands/combinegif)", "Play one GIF after another"],
+            ["[Spritesheet](/commands/spritesheet)", "Get every frame in one image"]
+          ]
+        }
+      ]
+    }
+  ]
+}

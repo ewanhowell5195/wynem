@@ -185,21 +185,77 @@
     "id": "text-to-speech",
     "name": "Text to speech",
     "icon": "volume",
-    "category": "Tools",
+    "category": "Messages",
     "description": "Wynem joins your voice channel and reads messages out loud."
+  },
+  {
+    "id": "image-editing",
+    "name": "Image editing",
+    "icon": "filter",
+    "category": "Images",
+    "description": "Edit an image without leaving Discord."
+  },
+  {
+    "id": "gifs",
+    "name": "GIFs",
+    "icon": "gif",
+    "category": "Images",
+    "description": "Make a GIF, or edit one that you already have."
+  },
+  {
+    "id": "memes",
+    "name": "Memes",
+    "icon": "laugh",
+    "category": "Images",
+    "description": "Add a caption to an image, or put your friends in a meme."
+  },
+  {
+    "id": "colours",
+    "name": "Colours",
+    "icon": "palette",
+    "category": "Images",
+    "description": "Convert a colour, make a palette, or change the colours in an image."
   },
   {
     "id": "minecraft-textures",
     "name": "Minecraft textures",
     "icon": "cube",
-    "category": "Tools",
+    "category": "Minecraft",
     "description": "Get any texture from any version of Minecraft, or from a resource pack."
+  },
+  {
+    "id": "minecraft-skins",
+    "name": "Minecraft skins",
+    "icon": "outfit",
+    "category": "Minecraft",
+    "description": "Render a skin in 3D, change its outfit, or make a new one."
+  },
+  {
+    "id": "minecraft-models",
+    "name": "Minecraft models",
+    "icon": "box",
+    "category": "Minecraft",
+    "description": "Put a texture on a 3D model, such as a mob or a block."
+  },
+  {
+    "id": "minecraft-titles",
+    "name": "Minecraft titles",
+    "icon": "title",
+    "category": "Minecraft",
+    "description": "Write your own text in the style of the Minecraft logo."
+  },
+  {
+    "id": "resource-pack-tools",
+    "name": "Resource pack tools",
+    "icon": "tools",
+    "category": "Minecraft",
+    "description": "Convert, check, and compare textures for your resource pack."
   },
   {
     "id": "minecraft-accounts",
     "name": "Minecraft accounts",
     "icon": "account",
-    "category": "Tools",
+    "category": "Minecraft",
     "description": "Link your Minecraft account, so you do not have to enter your username each time."
   }
 ]

@@ -1,0 +1,217 @@
+{
+  "link": { "label": "View the commands", "to": "/commands/images/imagefun" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/imagetext breakingnews" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/memes/breakingnews.webp"
+            },
+            "-# breaking_news_text.png - 480x320 - 250.6 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Add some text",
+      "wide": true,
+      "text": [
+        "Each command takes your text, and most of them take an image too."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/features/memes/caption.webp",
+              "name": "Caption",
+              "to": "/commands/caption"
+            },
+            {
+              "image": "/assets/images/features/memes/toptext.webp",
+              "name": "Add text",
+              "to": "/commands/toptext"
+            },
+            {
+              "image": "/assets/images/features/memes/say.webp",
+              "name": "Say",
+              "to": "/commands/say"
+            },
+            {
+              "image": "/assets/images/features/memes/tombstone.webp",
+              "name": "Tombstone",
+              "to": "/commands/tombstone"
+            },
+            {
+              "image": "/assets/images/features/memes/changemymind.webp",
+              "name": "Change my mind",
+              "to": "/commands/changemymind"
+            },
+            {
+              "image": "/assets/images/features/memes/sneak.webp",
+              "name": "Sneak 100",
+              "to": "/commands/sneak"
+            },
+            {
+              "image": "/assets/images/features/memes/certified.webp",
+              "name": "Certified moment",
+              "to": "/commands/certifiedmoment"
+            },
+            {
+              "image": "/assets/images/features/memes/notification.webp",
+              "name": "Notification",
+              "to": "/commands/notification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Quote someone",
+      "text": [
+        "Reply to a message to quote it, or choose a member and write your own."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/imagetext quote" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/memes/quote.webp"
+                  },
+                  "-# quote.png - 1024x1284 - 505.4 KB"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Use your friends",
+      "wide": true,
+      "band": true,
+      "text": [
+        "Mention a member to put their avatar in the picture."
+      ],
+      "content": [
+        {
+          "type": "columns",
+          "items": [
+            {
+              "name": "Bonk them",
+              "text": [],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/avatar bonk" },
+                    "components": [
+                      {
+                        "type": "container",
+                        "components": [
+                          {
+                            "type": "image",
+                            "url": "/assets/images/features/memes/bonk.webp"
+                          },
+                          "-# bonked.png - 474x275 - 158.9 KB"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Give them an award",
+              "text": [],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/avatar award" },
+                    "components": [
+                      {
+                        "type": "container",
+                        "components": [
+                          {
+                            "type": "image",
+                            "url": "/assets/images/features/memes/award.webp"
+                          },
+                          "-# award.png - 425x300 - 289.1 KB"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Throw them a party",
+              "text": [],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/avatar birthday" },
+                    "components": [
+                      {
+                        "type": "container",
+                        "components": [
+                          {
+                            "type": "image",
+                            "url": "/assets/images/features/memes/birthday.webp"
+                          },
+                          "-# birthday.png - 900x600 - 1.2 MB"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Put an image somewhere else",
+      "text": [
+        "Such as on a billboard, a flag, or the wall of an art gallery."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/imagecompositing newyork" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/memes/newyork.webp"
+                  },
+                  "-# billboard.png - 600x400 - 608.6 KB"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

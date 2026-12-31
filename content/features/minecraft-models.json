@@ -1,0 +1,142 @@
+{
+  "link": { "label": "View the command", "to": "/commands/rendermodel" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft rendermodel" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/minecraft-models/fox.webp"
+            },
+            "-# fox.png - 366x300 - 37 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose a model",
+      "wide": true,
+      "text": [
+        "Check how a texture looks without opening the game. There are mobs, blocks, containers, vehicles, and simple shapes."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/features/minecraft-models/creeper.webp",
+              "name": "Creeper"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/axolotl.webp",
+              "name": "Axolotl"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/panda.webp",
+              "name": "Panda"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/parrot.webp",
+              "name": "Parrot"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/bee.webp",
+              "name": "Bee"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/allay.webp",
+              "name": "Allay"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/chest.webp",
+              "name": "Chest"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/boat.webp",
+              "name": "Boat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Use any image",
+      "text": [
+        "It does not have to be a texture. You can use a photo, or someone's avatar."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/minecraft rendermodel" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/minecraft-models/cube.webp"
+                  },
+                  "-# cube.png - 266x300 - 94.4 KB"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Use more than one texture",
+      "wide": true,
+      "band": true,
+      "text": [
+        "Some models take up to 3 images. For a block, they are the top and the two sides that you can see."
+      ],
+      "content": [
+        {
+          "type": "steps",
+          "contain": true,
+          "signs": ["add", "equal"],
+          "items": [
+            {
+              "image": "/assets/images/features/minecraft-models/tnt_top.webp",
+              "name": "Top"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/tnt_side.webp",
+              "name": "Sides"
+            },
+            {
+              "image": "/assets/images/features/minecraft-models/tnt.webp",
+              "name": "TNT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Render something from the game",
+      "text": [
+        "If it is already in Minecraft or a resource pack, you do not need a texture."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            ["[Blocks](/commands/minecraftblock)", "Any block as a 3D render"],
+            ["[Items](/commands/minecraftitem)", "The way they look in your inventory"],
+            ["[Players](/commands/renderskin)", "In a pose that you choose"],
+            ["[Capes](/commands/cape)", "With the elytra next to it"]
+          ]
+        }
+      ]
+    }
+  ]
+}

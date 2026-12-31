@@ -34,7 +34,7 @@ writePage("contact", { title: "Contact - Wynem", description: "Get help with Wyn
 writePage("privacy", { title: "Privacy Policy - Wynem", description: "View the Privacy Policy for Wynem" })
 writePage("terms", { title: "Terms of Service - Wynem", description: "View the Terms of Service for Wynem" })
 writePage("guides", { title: "Guides - Wynem", description: "Learn more about using Wynem" })
-writePage("features", { title: "Features - Wynem", description: "Everything you can set up in your server with Wynem" })
+writePage("features", { title: "Features - Wynem", description: "See what Wynem can do in your server" })
 for (const folder of ["features", "guides"]) {
   for (const { id, name, description } of JSON.parse(fs.readFileSync(`content/${folder}.json`, "utf-8"))) writePage(`${folder}/${id}`, { title: `${name} - Wynem`, description })
 }

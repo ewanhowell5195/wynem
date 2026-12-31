@@ -1,0 +1,124 @@
+{
+  "link": { "label": "View the command", "to": "/commands/minecrafttitlegenerator" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/minecraft titlegenerator" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/minecraft-titles/cherry.webp"
+            },
+            "-# minecraft_title.png - 2048x937 - 75.7 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose a texture",
+      "wide": true,
+      "text": [
+        "There are more than 50 of them. Use the command without any text to see the full list."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/features/minecraft-titles/copper.webp",
+              "name": "copper"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/ice.webp",
+              "name": "ice"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/neon_glow.webp",
+              "name": "neon_glow"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/bee.webp",
+              "name": "bee"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/flames.webp",
+              "name": "flames"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/cake.webp",
+              "name": "cake"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/amethyst.webp",
+              "name": "amethyst"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/sunset.webp",
+              "name": "sunset"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Use your own colours",
+      "text": [
+        "Give a colour instead of a texture, or several of them for a gradient."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraft titlegenerator" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/minecraft-titles/gradient.webp"
+                  },
+                  "-# minecraft_title.png - 2048x745 - 68 KB"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Use one line, or all three",
+      "wide": true,
+      "band": true,
+      "text": [
+        "Each line can have its own texture. If you need more settings than this, try the [Blockbench plugin](https://ewanhowell.com/plugins/minecraft-title-generator)."
+      ],
+      "content": [
+        {
+          "type": "steps",
+          "contain": true,
+          "items": [
+            {
+              "image": "/assets/images/features/minecraft-titles/one.webp",
+              "name": "Top text"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/two.webp",
+              "name": "Bottom text"
+            },
+            {
+              "image": "/assets/images/features/minecraft-titles/three.webp",
+              "name": "Small text"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

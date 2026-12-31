@@ -52,7 +52,8 @@
     },
     { name: "Text", swatches: [["text", "Main"], ["text-soft", "Labels"], ["text-muted", "Descriptions"], ["text-faint", "Placeholders"]] },
     { name: "Blue", swatches: [["blue", "Main"], ["blue-hover", "Hover"], ["blue-active", "Pressed"], ["blue-text", "Text"], ["blue-tint", "Tint"]] },
-    { name: "Status", swatches: [["red", "Danger"], ["red-text", "Danger text"], ["amber", "Warning"], ["green", "Success"], ["red-tint", "Danger tint"], ["amber-tint", "Warning tint"], ["green-tint", "Success tint"]] }
+    { name: "Status", swatches: [["red", "Danger"], ["red-text", "Danger text"], ["amber", "Warning"], ["green", "Success"], ["red-tint", "Danger tint"], ["amber-tint", "Warning tint"], ["green-tint", "Success tint"]] },
+    { name: "Accent", swatches: [["pink", "Main"], ["pink-tint", "Tint"]] }
   ]
 
   const type = ["display", "headline", "title", "heading", "subheading", "large", "body", "strong", "small", "caption", "code"]
@@ -542,6 +543,7 @@
               <IconTile icon="star" colour="red" />
               <IconTile icon="star" colour="green" />
               <IconTile icon="star" colour="amber" />
+              <IconTile icon="star" colour="pink" />
             </div>
           </div>
           <div class="group">

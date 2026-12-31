@@ -1,0 +1,168 @@
+{
+  "link": { "label": "View the commands", "to": "/commands/images" },
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "/imagefilter gradientmap" },
+      "components": [
+        {
+          "type": "container",
+          "components": [
+            {
+              "type": "image",
+              "url": "/assets/images/features/image-editing/gradientmap.webp"
+            },
+            "-# gradient_mapped.png - 480x320 - 143.7 KB"
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose an effect",
+      "wide": true,
+      "text": [
+        "These are a few of them. Some are for fun, and some are for work."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "items": [
+            {
+              "image": "/assets/images/features/image-editing/neon.webp",
+              "name": "Neon",
+              "to": "/commands/neon"
+            },
+            {
+              "image": "/assets/images/features/image-editing/waaw.webp",
+              "name": "Waaw",
+              "to": "/commands/waaw"
+            },
+            {
+              "image": "/assets/images/features/image-editing/radialblur.webp",
+              "name": "Radial blur",
+              "to": "/commands/radialblur"
+            },
+            {
+              "image": "/assets/images/features/image-editing/twist.webp",
+              "name": "Twist",
+              "to": "/commands/twist"
+            },
+            {
+              "image": "/assets/images/features/image-editing/text.webp",
+              "name": "Text",
+              "to": "/commands/text"
+            },
+            {
+              "image": "/assets/images/features/image-editing/threshold.webp",
+              "name": "Threshold",
+              "to": "/commands/threshold"
+            },
+            {
+              "image": "/assets/images/features/image-editing/round.webp",
+              "name": "Round",
+              "to": "/commands/round"
+            },
+            {
+              "image": "/assets/images/features/image-editing/deepfry.webp",
+              "name": "Deepfry",
+              "to": "/commands/deepfry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Edit it more than once",
+      "wide": true,
+      "band": true,
+      "text": [
+        "If you do not give an image, Wynem uses the last one in the channel. This means that you can run one command after another on the same picture."
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "text": "Make a sticker"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "image": "/assets/images/features/image-editing/sticker_1.webp",
+              "name": "Original"
+            },
+            {
+              "image": "/assets/images/features/image-editing/sticker_2.webp",
+              "name": "Replace colour"
+            },
+            {
+              "image": "/assets/images/features/image-editing/sticker_3.webp",
+              "name": "Outline"
+            },
+            {
+              "image": "/assets/images/features/image-editing/sticker_4.webp",
+              "name": "Drop shadow"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Make pixel art"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "image": "/assets/images/features/image-editing/pixel_1.webp",
+              "name": "Original"
+            },
+            {
+              "image": "/assets/images/features/image-editing/pixel_2.webp",
+              "name": "Saturate"
+            },
+            {
+              "image": "/assets/images/features/image-editing/pixel_3.webp",
+              "name": "Resize"
+            },
+            {
+              "image": "/assets/images/features/image-editing/pixel_4.webp",
+              "name": "Index"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Replace a colour",
+      "text": [
+        "Swap one colour for another, or make it transparent. The tolerance is how close a colour has to be before it is replaced."
+      ],
+      "content": [
+        {
+          "type": "compare",
+          "before": "/assets/images/features/image-editing/logo.webp",
+          "after": "/assets/images/features/image-editing/replacecolour.webp"
+        }
+      ]
+    },
+    {
+      "name": "Choose any image",
+      "text": [
+        "Upload an image, reply to one, or give a link or an emoji. You can also type one of these."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            ["`@Ewan`", "A member's avatar"],
+            ["`b:@Ewan`", "A member's banner"],
+            ["`skin:EwanHowell`", "A Minecraft player's skin"],
+            ["`texture:diamond_ore`", "A [Minecraft texture](/features/minecraft-textures)"],
+            ["`colour:red`", "A square of one colour"]
+          ]
+        }
+      ]
+    }
+  ]
+}
