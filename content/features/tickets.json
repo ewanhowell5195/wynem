@@ -4,10 +4,10 @@
   "demo": {
     "type": "modal",
     "data": {
-      "title": "Ticket: Ban Appeal",
+      "title": "Ticket: Commission",
       "rows": [
-        ["Why were you banned?", "What was the reason that you were banned?", true],
-        ["Why should you be unbanned?", "For what reason should you be unbanned?", true, 1000]
+        ["What is your budget?", "How much would you like to spend?", true],
+        ["What would you like made?", "Describe it in as much detail as you can", true, 1000]
       ]
     }
   },
@@ -49,10 +49,10 @@
                   "type": "embed",
                   "data": {
                     "content": "<@CCCode>, a member of <@&Support> (<@Ewan>) will be with you shortly!",
-                    "author": ["[Ban Appeal] CCCode's Ticket", "/assets/images/icons/faq.webp"],
+                    "author": ["[Commission] CCCode's Ticket", "/assets/images/icons/faq.webp"],
                     "fields": [
-                      ["Why were you banned?", "I said that F8thful was the worst texture pack ever made"],
-                      ["Why should you be unbanned?", "I have since tried F8thful, and I was wrong"]
+                      ["What is your budget?", "£5, or a shoutout to my 12 followers"],
+                      ["What would you like made?", "Every texture in the game, but in 512x. I need it by Friday"]
                     ]
                   }
                 }
