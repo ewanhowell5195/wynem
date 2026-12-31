@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the commands", "to": "/commands/images/gifs" },
+  "commandList": { "to": "/commands/images", "commands": ["petpet", "spin", "rainbow", "transition", "reverse", "combinegif", "boomerang", "framerate", "animate", "spritesheet", "triggered", "confetti"] },
   "demo": {
     "type": "components",
     "data": {

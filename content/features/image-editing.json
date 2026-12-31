@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the commands", "to": "/commands/images" },
+  "commandList": { "to": "/commands/images", "commands": ["resize", "crop", "text", "background", "rotate", "deepfry", "outline", "round", "blur", "brightness", "upscale", "mirror"] },
   "demo": {
     "type": "components",
     "data": {

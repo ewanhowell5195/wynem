@@ -1,6 +1,7 @@
 {
   "link": { "label": "Create one in the dashboard", "to": "/dashboard/send-embed" },
   "commands": "/commands/createembed",
+  "commandList": { "to": "/commands/utility", "commands": ["createembed", "getrawmessage", "embedrules", "embedcolour", "addcustomcommand", "addautoresponse", "setjoinmessage", "setjoindm"] },
   "demo": {
     "type": "embed",
     "data": {

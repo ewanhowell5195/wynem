@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/tickets" },
   "commands": "/commands/server/tickets",
+  "commandList": { "to": "/commands/server", "commands": ["settickets", "addtickettype", "edittickettype", "viewtickets", "removetickettype", "removetickets"] },
   "demo": {
     "type": "modal",
     "data": {

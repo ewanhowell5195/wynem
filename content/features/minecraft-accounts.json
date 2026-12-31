@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/personal/commands" },
   "commands": "/commands/minecraft/skins",
+  "commandList": { "to": "/commands/minecraft", "commands": ["setminecraftaccount", "minecraftaccount", "skin", "renderskin", "minecraftavatar", "head", "cape", "minecraftkick"] },
   "demo": {
     "type": "embed",
     "data": {

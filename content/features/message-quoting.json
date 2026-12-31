@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/messages" },
   "commands": "/commands/quotemessage",
+  "commandList": { "to": "/commands/server", "commands": ["togglequotes", "quotemessage", "quote", "getrawmessage"] },
   "demo": {
     "type": "embed",
     "data": {

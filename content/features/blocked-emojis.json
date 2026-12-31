@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/blocked-emojis" },
   "commands": "/commands/moderation/blockedemojis",
+  "commandList": { "to": "/commands/moderation", "commands": ["blockemoji", "blockedemojis", "unblockemoji", "addemoji", "removeemoji", "addautomod"] },
   "demo": {
     "type": "embed",
     "data": {

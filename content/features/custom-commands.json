@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/custom-commands" },
   "commands": "/commands/bot/commands/customcommands",
+  "commandList": { "to": "/commands/bot/commands", "commands": ["addcustomcommand", "addpersonalcommand", "editcustomcommand", "editpersonalcommand", "viewcustomcommand", "viewpersonalcommand", "stealcustomcommand", "stealpersonalcommand", "removecustomcommand", "removepersonalcommand", "customcommand", "personalcommand"] },
   "demo": {
     "type": "embed",
     "data": {

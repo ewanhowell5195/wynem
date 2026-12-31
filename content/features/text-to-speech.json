@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/voice" },
   "commands": "/commands/voice",
+  "commandList": { "to": "/commands/voice", "commands": ["tts", "setautotts", "viewautotts", "removeautotts", "setttslanguage", "volume", "defaultvolume", "ignoreprefix", "stop", "leave"] },
   "demo": [
     {
       "type": "components",

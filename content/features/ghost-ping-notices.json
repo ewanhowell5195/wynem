@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/messages" },
   "commands": "/commands/toggleghostpingnotices",
+  "commandList": { "to": "/commands/server", "commands": ["toggleghostpingnotices", "toggleuserleftnotices", "togglequotes", "togglevoicechatcleanup"] },
   "demo": [
     {
       "type": "message",

@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/auto-responses" },
   "commands": "/commands/bot/autoresponses",
+  "commandList": { "to": "/commands/bot", "commands": ["addautoresponse", "editautoresponse", "viewautoresponse", "removeautoresponse", "addcustomcommand", "addpersonalcommand"] },
   "demo": {
     "type": "embed",
     "data": {

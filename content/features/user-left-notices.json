@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/messages" },
   "commands": "/commands/toggleuserleftnotices",
+  "commandList": { "to": "/commands/server", "commands": ["toggleuserleftnotices", "toggleghostpingnotices", "togglequotes", "setleavemessage"] },
   "demo": [
     {
       "type": "message",

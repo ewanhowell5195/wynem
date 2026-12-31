@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/faqs" },
   "commands": "/commands/server/faqs",
+  "commandList": { "to": "/commands/server", "commands": ["faq", "addfaq", "renamefaq", "rawfaq", "removefaq", "rule"] },
   "demo": {
     "type": "embed",
     "data": {

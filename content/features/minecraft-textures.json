@@ -1,6 +1,7 @@
 {
   "link": { "label": "View the command", "to": "/commands/minecrafttexture" },
   "commands": "/commands/minecraft/resourcepacks",
+  "commandList": { "to": "/commands/minecraft/resourcepacks", "commands": ["minecrafttexture", "minecraftblock", "minecraftitem", "versiondifference", "minecraftassets", "minecraftblockstates", "tile", "animate", "scale", "blockpalette"] },
   "demo": {
     "type": "embed",
     "data": {

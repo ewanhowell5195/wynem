@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the colour command", "to": "/commands/colour" },
+  "commandList": { "to": "/commands/images", "commands": ["colour", "palette", "averagecolour", "commoncolour", "hueshift", "copypalette", "gradientmap", "index", "recolour", "replacecolour", "generatepalette", "saturate"] },
   "demo": {
     "type": "embed",
     "data": {

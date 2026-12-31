@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/rules" },
   "commands": "/commands/server/rules",
+  "commandList": { "to": "/commands/server", "commands": ["rule", "embedrules", "addrule", "editrule", "removerule", "faq"] },
   "demo": {
     "type": "embed",
     "data": {

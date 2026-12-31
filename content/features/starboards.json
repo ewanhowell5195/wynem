@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/starboards" },
   "commands": "/commands/server/channel/starboards",
+  "commandList": { "to": "/commands/server", "commands": ["starboard", "starboardinfo", "starboardblacklist", "artchive"] },
   "demo": {
     "type": "embed",
     "data": {

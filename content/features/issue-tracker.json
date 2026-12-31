@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/community" },
   "commands": "/commands/server/issuetracker",
+  "commandList": { "to": "/commands/server", "commands": ["issue", "setissuetracker", "toggleautoissues", "showissuetracker"] },
   "demo": {
     "type": "embed",
     "data": {

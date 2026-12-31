@@ -1,6 +1,7 @@
 {
   "link": { "label": "Open in the dashboard", "to": "/dashboard/moderation-records" },
   "commands": "/commands/moderation",
+  "commandList": { "to": "/commands/moderation", "commands": ["records", "warn", "timeout", "endtimeout", "addnote", "kick", "ban", "unban", "purge", "setautoban"] },
   "demo": {
     "type": "components",
     "data": {

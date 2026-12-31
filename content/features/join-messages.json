@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/join-messages" },
   "commands": "/commands/server/joinmessages",
+  "commandList": { "to": "/commands/server", "commands": ["setjoinmessage", "setleavemessage", "setjoinimage", "setleaveimage", "setjoindm", "viewjoinmessages", "removejoinmessage", "removeleavemessage", "removejoindm", "joinrole"] },
   "demo": {
     "type": "embed",
     "data": {

@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/community" },
   "commands": "/commands/server/artchives",
+  "commandList": { "to": "/commands/server", "commands": ["artchive", "setartchive", "viewartchive", "removeartchive", "starboard", "starboardinfo"] },
   "demo": {
     "type": "embed",
     "data": {

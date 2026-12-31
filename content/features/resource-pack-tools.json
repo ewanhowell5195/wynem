@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the commands", "to": "/commands/minecraft/resourcepacks" },
+  "commandList": { "to": "/commands/minecraft/resourcepacks", "commands": ["packpng", "blockpalette", "versiondifference", "tile", "ctmconverter", "ctmpreviewer", "ctmsplitter", "minecrafttitleconverter", "chestconverter", "bedconverter", "mojangconverter", "cem"] },
   "demo": {
     "type": "components",
     "data": {

@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/invites" },
   "commands": "/commands/server/serverinvites",
+  "commandList": { "to": "/commands/server", "commands": ["serverinvite", "addserverinvite", "removeserverinvite", "inspectinvite"] },
   "demo": {
     "type": "embed",
     "data": {

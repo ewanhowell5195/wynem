@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/voice" },
   "commands": "/commands/togglevoicechatcleanup",
+  "commandList": { "to": "/commands/server", "commands": ["togglevoicechatcleanup", "toggleghostpingnotices", "toggleuserleftnotices", "togglequotes"] },
   "demo": [
     {
       "type": "embed",

@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/appearance" },
   "commands": "/commands/bot",
+  "commandList": { "to": "/commands/bot", "commands": ["wynemavatar", "embedcolour", "prefix", "prefixalias", "addcommandalias", "addcustomcommand", "addautoresponse", "prefixlessmode"] },
   "demo": {
     "type": "embed",
     "data": {

@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the commands", "to": "/commands/images/imagefun" },
+  "commandList": { "to": "/commands/images/imagefun", "commands": ["caption", "quote", "bonk", "say", "changemymind", "speechbubble", "toptext", "breakingnews", "sneak", "certifiedmoment", "marry", "gallery"] },
   "demo": {
     "type": "components",
     "data": {

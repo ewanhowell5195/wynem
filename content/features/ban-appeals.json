@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/moderation" },
   "commands": "/commands/moderation/bans",
+  "commandList": { "to": "/commands/moderation", "commands": ["setbanappeal", "banappeal", "ban", "unban", "records", "setautoban", "kick", "addnote"] },
   "demo": {
     "type": "embed",
     "data": {

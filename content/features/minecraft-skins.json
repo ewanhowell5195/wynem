@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the commands", "to": "/commands/minecraft/skins" },
+  "commandList": { "to": "/commands/minecraft", "commands": ["renderskin", "skin", "minecraftavatar", "skinify", "minecraftkick", "outfit", "head", "cape", "previewskin", "flattenskin", "skinconverter", "slimconverter"] },
   "demo": {
     "type": "components",
     "data": {

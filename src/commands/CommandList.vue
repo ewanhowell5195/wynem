@@ -6,7 +6,7 @@
   import { firstLine, permissionName } from "./names.js"
   import { plainText } from "./text.js"
 
-  const props = defineProps({ items: Array })
+  const props = defineProps({ items: Array, columns: Boolean })
 
   const rows = computed(() => props.items.map(({ id, title = id, alias }) => {
     const { description, permissions } = data.value.commands[id]
@@ -15,7 +15,7 @@
 </script>
 
 <template>
-  <div class="command-list ui-level-2">
+  <div class="command-list ui-level-2" :class="{ columns }">
     <Link v-for="row in rows" :key="row.id" class="row" :to="pathToCommand(row.id)">
       <span class="name"><strong>{{ row.title }}</strong><small v-if="row.alias">{{ row.alias }}</small></span>
       <span class="description">{{ row.description }}</span>
@@ -82,7 +82,7 @@
       vertical-align: -2px
       fill: currentColor
 
-  @media (max-width: 767px)
+  stacked()
     .row
       grid-template-columns: minmax(0, 1fr) auto
       padding: var(--ui-space-3) var(--ui-space-4)
@@ -91,4 +91,28 @@
       grid-row: 2
       grid-column: 1 / -1
       font: var(--ui-type-small)
+
+  .columns
+    stacked()
+
+  @media (min-width: 768px)
+    .columns
+      display: grid
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+
+      .row
+        align-content: start
+        padding: var(--ui-space-3) var(--ui-space-5)
+
+        &:nth-child(2)
+          border-top: none
+
+        &:nth-child(even)
+          border-left: 1px solid var(--ui-line)
+
+        &:last-child:nth-child(odd)
+          grid-column: 1 / -1
+
+  @media (max-width: 767px)
+    stacked()
 </style>

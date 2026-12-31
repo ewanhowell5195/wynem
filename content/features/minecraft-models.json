@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the command", "to": "/commands/rendermodel" },
+  "commandList": { "to": "/commands/minecraft", "commands": ["rendermodel", "minecraftblock", "minecraftitem", "renderskin", "minecrafttexture", "minecraftassets"] },
   "demo": {
     "type": "components",
     "data": {

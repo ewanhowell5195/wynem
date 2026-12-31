@@ -55,6 +55,15 @@ function checkIndex(name) {
   if (unlisted.length) throw new Error(`content/${name}.json does not list: ${unlisted.join(", ")}`)
 }
 
+function checkCommands() {
+  const { commands } = JSON.parse(fs.readFileSync("public/assets/json/commands.json", "utf-8"))
+  for (const file of fs.readdirSync("content/features")) {
+    const { commandList } = JSON.parse(fs.readFileSync(`content/features/${file}`, "utf-8"))
+    const unknown = commandList.commands.filter(id => !Object.hasOwn(commands, id))
+    if (unknown.length) throw new Error(`content/features/${file} lists unknown commands: ${unknown.join(", ")}`)
+  }
+}
+
 export default function content() {
   return {
     name: "content",
@@ -62,6 +71,7 @@ export default function content() {
     buildStart() {
       checkIndex("guides")
       checkIndex("features")
+      checkCommands()
     },
     transform: {
       filter: { id: /\/content\/(guides\.json|(guides|features)\/[^/]+\.json)$/ },

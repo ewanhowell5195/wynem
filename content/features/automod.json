@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/automod" },
   "commands": "/commands/addautomod",
+  "commandList": { "to": "/commands/moderation", "commands": ["addautomod", "setautoban", "timeout", "endtimeout", "warn", "purge", "kick", "ban", "records", "addnote"] },
   "demo": {
     "type": "embed",
     "data": {

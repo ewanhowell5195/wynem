@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/button-roles" },
   "commands": "/commands/server/roles",
+  "commandList": { "to": "/commands/server", "commands": ["buttonroles", "joinrole", "addrole", "removerole"] },
   "demo": {
     "type": "embed",
     "data": {

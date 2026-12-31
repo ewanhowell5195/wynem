@@ -5,6 +5,7 @@
   import DiscordMock from "../discord/DiscordMock.vue"
   import PageBanner from "../frame/PageBanner.vue"
   import Button from "../kit/Button.vue"
+  import FeatureCommands from "./FeatureCommands.vue"
   import FeatureTiles from "./FeatureTiles.vue"
   import { features } from "./features.js"
   import { linkLabel } from "./names.js"
@@ -48,6 +49,7 @@
           <ContentBlocks class="example" :blocks="section.content" />
         </section>
       </div>
+      <FeatureCommands class="frame-column" v-bind="content.commandList" />
     </div>
     <div class="frame-column more">
       <FeatureTiles name="More features" :features="more" />

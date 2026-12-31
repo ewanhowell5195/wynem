@@ -1,5 +1,6 @@
 {
   "link": { "label": "View the command", "to": "/commands/minecrafttitlegenerator" },
+  "commandList": { "to": "/commands/minecraft", "commands": ["minecrafttitlegenerator", "minecrafttitleconverter", "mojangtext", "packpng"] },
   "demo": {
     "type": "components",
     "data": {

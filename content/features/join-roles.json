@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/members" },
   "commands": "/commands/server/roles",
+  "commandList": { "to": "/commands/server", "commands": ["joinrole", "buttonroles", "addrole", "removerole", "setjoinmessage", "setjoindm"] },
   "demo": {
     "type": "embed",
     "data": {

@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/moderation" },
   "commands": "/commands/moderation/modpings",
+  "commandList": { "to": "/commands/moderation", "commands": ["modping", "togglemodping", "setmodpingroles", "viewmodpingroles"] },
   "demo": {
     "type": "embed",
     "data": {

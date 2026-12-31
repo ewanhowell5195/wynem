@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/logs" },
   "commands": "/commands/server/logs",
+  "commandList": { "to": "/commands/server", "commands": ["managelogs", "viewlogs", "records", "purge"] },
   "demo": {
     "type": "embed",
     "data": {

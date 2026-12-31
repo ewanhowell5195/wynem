@@ -1,6 +1,7 @@
 {
   "link": { "to": "/dashboard/aliases" },
   "commands": "/commands/bot/commands/commandaliases",
+  "commandList": { "to": "/commands/bot", "commands": ["addcommandalias", "viewcommandaliases", "removecommandalias", "prefixalias", "prefix", "addcustomcommand"] },
   "demo": {
     "type": "embed",
     "data": {
