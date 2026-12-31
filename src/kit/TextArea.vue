@@ -35,6 +35,7 @@
 
 <style lang="stylus" scoped>
   @import "./control.styl"
+  @import "./inputs.styl"
 
   .control
     display: block
@@ -42,20 +43,12 @@
     cursor: text
 
   textarea
+    bare-input()
     display: block
     width: 100%
     min-height: 72px
     max-height: 480px
-    padding: 0
-    border: none
-    outline: none
     resize: none
-    background: none
-    color: inherit
-    font: inherit
-
-    &::placeholder
-      color: var(--ui-text-faint)
 
   .bottom
     display: flex

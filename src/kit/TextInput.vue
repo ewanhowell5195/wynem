@@ -35,44 +35,23 @@
 
 <style lang="stylus" scoped>
   @import "./control.styl"
+  @import "./inputs.styl"
 
   .control
     position: relative
     cursor: text
 
   input
+    bare-input()
     flex: 1
     min-width: 0
     height: calc(var(--ui-control) - 2px)
-    padding: 0
-    border: none
-    outline: none
-    background: none
-    color: inherit
-    font: inherit
-
-    &::placeholder
-      color: var(--ui-text-faint)
 
   .clear
-    display: flex
+    inline-button()
     flex: none
     margin-right: -6px
     padding: 4px
-    border: none
-    border-radius: var(--ui-radius-small)
-    background: none
-    color: var(--ui-text-muted)
-    cursor: pointer
-    user-select: none
-
-    &:hover
-      background-color: var(--ui-button-hover)
-      color: var(--ui-text)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 2px var(--ui-blue-ring)
 
     svg
       fill: currentColor

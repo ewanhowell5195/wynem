@@ -35,21 +35,17 @@
 
 <style lang="stylus" scoped>
   @import "./control.styl"
+  @import "./inputs.styl"
 
   .control
     cursor: text
 
   input
+    bare-input()
     flex: 1
     width: 100%
     min-width: 0
     height: calc(var(--ui-control) - 2px)
-    padding: 0
-    border: none
-    outline: none
-    background: none
-    color: inherit
-    font: inherit
 
   .unit
     flex: none

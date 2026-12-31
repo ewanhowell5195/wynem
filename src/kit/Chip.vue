@@ -18,6 +18,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "./inputs.styl"
+
   .chip
     display: inline-flex
     align-items: center
@@ -56,23 +58,9 @@
     fill: currentColor
 
   .remove
-    display: flex
+    inline-button()
     margin: 0 calc(var(--ui-space-1) * -1) 0 -2px
     padding: 2px
-    border: none
-    border-radius: var(--ui-radius-small)
-    background: none
-    color: var(--ui-text-muted)
-    cursor: pointer
-    user-select: none
-
-    &:hover
-      background-color: var(--ui-button-hover)
-      color: var(--ui-text)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 2px var(--ui-blue-ring)
 
   .add
     gap: var(--ui-space-1)

@@ -92,6 +92,7 @@
 
 <style lang="stylus" scoped>
   @import "./control.styl"
+  @import "./inputs.styl"
 
   .control
     flex-wrap: wrap
@@ -100,18 +101,11 @@
     cursor: text
 
   input
+    bare-input()
     flex: 1
     min-width: 120px
     height: 28px
     padding: 0 6px
-    border: none
-    outline: none
-    background: none
-    color: inherit
-    font: inherit
-
-    &::placeholder
-      color: var(--ui-text-faint)
 
   .count
     margin-left: auto
