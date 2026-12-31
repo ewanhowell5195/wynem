@@ -110,9 +110,6 @@
     min-width: 0
     padding: 0 var(--ui-space-3)
 
-    .grip + &
-      padding-left: var(--ui-space-1)
-
     &.flush
       align-items: stretch
       padding: 0
@@ -161,7 +158,7 @@
     display: flex
     align-items: center
     gap: var(--ui-space-2)
-    padding: 0 var(--ui-space-3)
+    padding: 0 var(--ui-space-2) 0 var(--ui-space-3)
     color: var(--ui-text-muted)
     font: var(--ui-type-small)
     font-weight: 600
