@@ -1,0 +1,97 @@
+{
+  "intro": [
+    "A placeholder is a word in double curly brackets, such as `{{name}}`. When Wynem sends the message, it swaps the placeholder for the real thing."
+  ],
+  "sections": [
+    {
+      "id": "list",
+      "name": "All of the placeholders",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            ["`{{user}}`", "Pings the member"],
+            ["`{{username}}`", "The member's username"],
+            ["`{{name}}`", "The member's display name"],
+            ["`{{server}}`", "The server's name"],
+            ["`{{owner}}`", "Pings the server's owner"],
+            ["`{{channel}}`", "Links to the channel the message is in"],
+            ["`{{bot}}`", "Pings Wynem"],
+            ["`{{prefix}}`", "Wynem's prefix in the server"],
+            ["`{{time}}`", "The current time"],
+            ["`{{date}}`", "The current date"],
+            ["`{{banappeal}}`", "The server's [ban appeal link](/features/ban-appeals)"]
+          ]
+        },
+        "Discord shows the time and date in the timezone of whoever is reading the message."
+      ]
+    },
+    {
+      "id": "where",
+      "name": "Where you can use them",
+      "content": [
+        "Who the member is depends on where you use the placeholder:",
+        {
+          "type": "list",
+          "items": [
+            ["[Custom commands](/features/custom-commands)", "The member who used the command"],
+            ["[Auto-responses](/features/auto-responses)", "The member whose message set it off"],
+            ["[Join messages](/features/join-messages)", "The member who joined or left"],
+            ["[Custom embeds](/features/custom-embeds)", "The member who sent the embed"]
+          ]
+        },
+        "Join messages, leave messages, and join DMs cannot use `{{channel}}`. Custom code does not use placeholders, as it has [variables](/guides/custom-code#variables) instead."
+      ]
+    },
+    {
+      "id": "example",
+      "name": "Example",
+      "content": [
+        "This is the text for a join DM:",
+        {
+          "type": "code",
+          "code": [
+            "Hello {{name}}, it is great to have you here!",
+            "",
+            "If you need any help, send a message to {{owner}}. The rules of {{server}} are in the rules channel."
+          ]
+        },
+        "When Ewan joins, Wynem sends this:",
+        {
+          "type": "embed",
+          "data": {
+            "title": "Welcome to Wynem and friends",
+            "description": "Hello Ewan, it is great to have you here!\n\nIf you need any help, send a message to <@Lianecx>. The rules of Wynem and friends are in the rules channel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "embeds",
+      "name": "Using them in embeds",
+      "content": [
+        "Placeholders work in an embed's title, description, author, fields, and footer. They do not work in links, images, or buttons.",
+        "Discord only shows pings properly in the description and the field values. Everywhere else, use `{{name}}` instead of `{{user}}`.",
+        "A ping in an embed does not notify anyone. If you want it to, use a custom command or an auto-response that sends a normal message."
+      ]
+    },
+    {
+      "id": "images",
+      "name": "Using them in join images",
+      "content": [
+        "The text on a join or leave image cannot have pings in it, so `{{user}}` becomes the member's name, such as `@Ewan`. The time and date are in UTC. This one is `Everyone welcome: {{name}}`, which is what you get if you do not write your own.",
+        {
+          "type": "embed",
+          "data": {
+            "author": ["Member joined", "/assets/images/logo/logo.webp"],
+            "description": "<@Ewan> joined the server!",
+            "fields": [
+              ["Account creation date", "<t:18 May 2025>", true]
+            ],
+            "image": "/assets/images/features/join-messages/join.webp"
+          }
+        }
+      ]
+    }
+  ]
+}

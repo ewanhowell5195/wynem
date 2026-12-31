@@ -1,0 +1,122 @@
+{
+  "intro": [
+    "You can use most of Wynem's commands as soon as it joins your server. This guide covers the few things worth doing first."
+  ],
+  "sections": [
+    {
+      "id": "adding",
+      "name": "Adding Wynem",
+      "content": [
+        "[Invite Wynem](https://invite.wynem.com/), then choose your server. You need the Manage Server permission to add it.",
+        "Wynem asks for the Administrator permission, so that all of its features work. You can turn that off and give it separate permissions instead. If a command needs one that Wynem does not have, it tells you which.",
+        {
+          "type": "embed",
+          "data": {
+            "command": {
+              "user": "Ewan",
+              "colour": "#D14949",
+              "image": "/assets/images/logo/ewan.webp",
+              "name": "/timeout"
+            },
+            "colour": "#DD2E44",
+            "author": ["Error", "/assets/images/emojis/error.webp"],
+            "title": "Missing required permissions",
+            "description": "I need the `Moderate Members` permission before you can run that command"
+          }
+        }
+      ]
+    },
+    {
+      "id": "commands",
+      "name": "Using commands",
+      "content": [
+        "There are three ways to use a command:",
+        {
+          "type": "list",
+          "items": [
+            ["Slash commands", "Type `/` and pick a command from the list."],
+            ["Prefix commands", "Start a message with `e!` and then the command name, such as `e!help`."],
+            ["Right-click commands", "Right-click a member or a message, then pick a command under Apps."]
+          ]
+        },
+        "Use `/help` to look through the commands in Discord, or [view them all here](/commands). If you forget the prefix, mention Wynem.",
+        {
+          "type": "components",
+          "data": {
+            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "<@Wynem>" },
+            "components": [
+              {
+                "type": "container",
+                "accent": true,
+                "components": [
+                  {
+                    "type": "section",
+                    "text": "## Wynem\nMy default prefix is `e!`\n\nUse `e!help` to view the commands that are available",
+                    "thumbnail": "/assets/images/logo/logo.webp"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "name": "Opening the dashboard",
+      "content": [
+        "The [dashboard](/dashboard) is the easiest way to change Wynem's settings. Sign in with Discord, then choose your server.",
+        "You only see the settings you are allowed to change. Most of them need the Manage Server permission, and the ones for roles need Manage Roles."
+      ]
+    },
+    {
+      "id": "role",
+      "name": "Moving Wynem's role",
+      "content": [
+        "Wynem can only give out roles that are below its own, and it cannot time out, kick, or ban members who have a role above it. This is a Discord rule, and it applies even if Wynem has the Administrator permission.",
+        "In Discord, go to Server Settings, then Roles, and drag Wynem's role above the ones you want it to manage."
+      ]
+    },
+    {
+      "id": "features",
+      "name": "Choosing what to set up",
+      "content": [
+        "Everything is optional, but these are useful in most servers:",
+        {
+          "type": "list",
+          "items": [
+            ["[Logs](/features/logs)", "See when members join, messages are deleted, and roles change."],
+            ["[AutoMod rules](/features/automod)", "Block links, invites, and spam."],
+            ["[Rules](/features/rules)", "Save your server's rules, and post them in a channel."],
+            ["[Join messages](/features/join-messages)", "Welcome new members."],
+            ["[Button roles](/features/button-roles)", "Let members choose their own roles."],
+            ["[Tickets](/features/tickets)", "Give members a private place to talk to your moderators."]
+          ]
+        },
+        "There are more on the [features page](/features)."
+      ]
+    },
+    {
+      "id": "customising",
+      "name": "Customising Wynem",
+      "content": [
+        "You can change Wynem's [avatar and embed colour](/dashboard/appearance), and [its prefix](/dashboard/commands). The changes only apply to your server."
+      ]
+    },
+    {
+      "id": "access",
+      "name": "Limiting commands",
+      "content": [
+        "In Discord, go to Server Settings, then Integrations, and pick Wynem. You can choose which roles, members, and channels each command works for.",
+        "Commands with both a slash and a prefix version follow the same settings. Members with the Administrator permission can always use everything."
+      ]
+    },
+    {
+      "id": "help",
+      "name": "Getting help",
+      "content": [
+        "If something is not working, or you have a question, the [contact page](/contact) has the ways to get in touch. Use `/bot notices` to see the latest news about Wynem."
+      ]
+    }
+  ]
+}

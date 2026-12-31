@@ -1,5 +1,37 @@
 [
   {
+    "id": "getting-started",
+    "name": "Getting started",
+    "icon": "rocket",
+    "description": "The first things to do once Wynem is in your server",
+    "preview": [
+      {
+        "type": "list",
+        "items": [
+          ["`/help`", "Look through the commands"],
+          ["[Dashboard](/dashboard)", "Change Wynem's settings"],
+          ["[Features](/features)", "Choose what to set up"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "placeholders",
+    "name": "Placeholders",
+    "icon": "placeholder",
+    "description": "Put the member's name, the date, and more in your messages",
+    "preview": [
+      {
+        "type": "list",
+        "items": [
+          ["`{{name}}`", "The member's display name"],
+          ["`{{server}}`", "The server's name"],
+          ["`{{date}}`", "The current date"]
+        ]
+      }
+    ]
+  },
+  {
     "id": "custom-code",
     "name": "Custom code",
     "icon": "code",
