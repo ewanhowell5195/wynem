@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig addautomod" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig addautomod" },
       "title": "AutoMod types",
       "fields": [
         ["discordlinks", "Block users hiding Discord links inside a markdown disguised link"],
@@ -148,7 +148,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig addautomod" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig addautomod" },
             "title": "AutoMod rules added",
             "description": "The following AutoMod rules have been added to the server:\n`discordlinks` `disguisedservers` `markdownlinks` `invites` `markdowntitles` `letterspam`\n\nYou can customise them further from the server's AutoMod settings page"
           }

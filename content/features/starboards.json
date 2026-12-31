@@ -93,7 +93,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server starboardinfo" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server starboardinfo" },
             "author": ["Starboard info", "/assets/images/icons/star.webp"],
             "fields": [
               ["Channel", "<#starboard>"],

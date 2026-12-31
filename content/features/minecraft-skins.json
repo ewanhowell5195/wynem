@@ -3,7 +3,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraftskins kick" },
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraftskins kick" },
       "components": [
         {
           "type": "container",
@@ -75,7 +75,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraftskins outfit" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraftskins outfit" },
             "components": [
               {
                 "type": "container",

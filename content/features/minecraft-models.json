@@ -3,7 +3,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft rendermodel" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft rendermodel" },
       "components": [
         {
           "type": "container",
@@ -75,7 +75,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/minecraft rendermodel" },
+            "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "minecraft rendermodel" },
             "components": [
               {
                 "type": "container",

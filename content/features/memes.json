@@ -3,7 +3,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/imagetext breakingnews" },
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "imagetext breakingnews" },
       "components": [
         {
           "type": "container",
@@ -83,7 +83,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/imagetext quote" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "imagetext quote" },
             "components": [
               {
                 "type": "container",
@@ -118,7 +118,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/avatar bonk" },
+                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "avatar bonk" },
                     "components": [
                       {
                         "type": "container",
@@ -142,7 +142,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/avatar award" },
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "avatar award" },
                     "components": [
                       {
                         "type": "container",
@@ -166,7 +166,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/avatar birthday" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "avatar birthday" },
                     "components": [
                       {
                         "type": "container",
@@ -196,7 +196,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/imagecompositing newyork" },
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "imagecompositing newyork" },
             "components": [
               {
                 "type": "container",

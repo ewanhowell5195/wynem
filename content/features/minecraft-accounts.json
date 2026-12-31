@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft account" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft account" },
       "title": "Minecraft account",
       "url": "/",
       "fields": [
@@ -54,7 +54,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft setaccount" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft setaccount" },
                     "title": "Account set",
                     "description": "Set `EwanHowell` as your Minecraft account"
                   }
@@ -70,7 +70,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraftskins render" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraftskins render" },
                     "components": [
                       {
                         "type": "image",

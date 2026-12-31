@@ -52,7 +52,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server banappeal" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server banappeal" },
                     "author": ["Ban appeal link", "/assets/images/icons/ban.webp"],
                     "description": "Server ban appeal link: https://example.com/banappeal"
                   }

@@ -42,7 +42,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server artchive submit" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server artchive submit" },
             "title": "Image submitted",
             "description": "The image was successfully added to the Artchive",
             "buttons": [

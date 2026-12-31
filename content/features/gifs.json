@@ -3,7 +3,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/gif transition" },
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "gif transition" },
       "components": [
         {
           "type": "container",
@@ -83,7 +83,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "/imageutility slidecompare" },
+            "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imageutility slidecompare" },
             "components": [
               {
                 "type": "container",

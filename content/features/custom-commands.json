@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/customcommand" },
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "customcommand" },
       "colour": "#43B481",
       "title": "Join the Minecraft server",
       "thumbnail": "/assets/images/emojis/grass.webp",
@@ -42,7 +42,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/customcommand" },
+                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "customcommand" },
                     "content": "Good morning <@Lianecx>! The next event is on Saturday, so remember to sign up in <#events>."
                   }
                 }
@@ -57,7 +57,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/customcommand" },
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "customcommand" },
                     "colour": "#F6A821",
                     "title": "Commissions are open",
                     "description": "I am making resource packs, models, and skins.",
@@ -78,7 +78,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "customcommand" },
                     "buttons": [
                       { "label": "Website", "url": "https://example.com" },
                       { "label": "Downloads", "url": "https://example.com" },
@@ -104,7 +104,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "customcommand" },
                     "components": [
                       {
                         "type": "container",
@@ -160,7 +160,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig customcommands steal" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig customcommands steal" },
             "components": [
               {
                 "type": "container",
@@ -183,7 +183,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/personalcommand run" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "personalcommand run" },
             "title": "My links",
             "description": "Everything I make is in one place.",
             "buttons": [

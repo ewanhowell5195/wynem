@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig commandaliases view" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig commandaliases view" },
       "title": "Command aliases",
       "description": "`e!bc` → `e!bottomcaption`\n`e!begone` → `e!kick`\n`e!freeze` → `e!lock`\n`e!hush` → `e!timeout`\n`e!oops` → `e!unban`\n`e!readout` → `e!tts`\n`e!recipe` → `e!minecraftwiki`\n`e!sweep` → `e!purge`\n`e!tex` → `e!minecrafttexture`\n`e!yeet` → `e!ban`"
     }
@@ -37,7 +37,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig commandaliases add" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig commandaliases add" },
             "title": "Command alias added",
             "description": "You can now use `e!caption` to run `e!bottomcaption`"
           }

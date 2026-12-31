@@ -3,7 +3,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/minecraft titlegenerator" },
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "minecraft titlegenerator" },
       "components": [
         {
           "type": "container",
@@ -75,7 +75,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraft titlegenerator" },
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraft titlegenerator" },
             "components": [
               {
                 "type": "container",

@@ -7,6 +7,21 @@ message-text()
     width: 22px
     height: 22px
 
+mention()
+  background-color: var(--dc-mention-bg)
+  border-radius: 3px
+  padding: 0 2px
+  font-weight: 500
+  color: var(--dc-mention-text) !important
+  cursor: pointer
+  transition: background-color .05s ease-out, color .05s ease-out
+  user-select: none
+  text-decoration: none
+
+  &:hover
+    background-color: var(--dc-blurple)
+    color: var(--dc-text) !important
+
 button-row()
   display: flex
   flex-wrap: wrap

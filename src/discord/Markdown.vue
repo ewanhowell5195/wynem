@@ -19,6 +19,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "./message.styl"
+
   :deep(code)
     font-family: var(--ui-font-code)
 
@@ -51,19 +53,7 @@
       font-size: inherit
 
   :deep(.ping)
-    background-color: var(--dc-mention-bg)
-    border-radius: 3px
-    padding: 0 2px
-    font-weight: 500
-    color: var(--dc-mention-text) !important
-    cursor: pointer
-    transition: background-color .05s ease-out, color .05s ease-out
-    user-select: none
-    text-decoration: none
-
-    &:hover
-      background-color: var(--dc-blurple)
-      color: var(--dc-text) !important
+    mention()
 
   :deep(.role)
     color: #ff993c !important

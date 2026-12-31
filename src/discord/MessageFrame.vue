@@ -20,7 +20,7 @@
       <img :src="data.command.image">
       <div :style="{ color: data.command.colour }">{{ data.command.user }}</div>
       <span>used</span>
-      <span class="command-name">{{ data.command.name }}</span>
+      <span class="command-name"><Icon name="apps" />{{ data.command.name }}</span>
     </div>
     <div>
       <div class="pfp-container">
@@ -114,15 +114,17 @@
       white-space: nowrap
 
     .command-name
+      mention()
       min-width: 0
       overflow: hidden
       text-overflow: ellipsis
-      color: var(--dc-link)
-      font-weight: 500
-      cursor: pointer
+      line-height: 18px
 
-      &:hover
-        text-decoration: underline
+      svg
+        width: 10px
+        height: 10px
+        margin-right: 3px
+        fill: currentColor
 
   .pfp-container > img
     width: 40px

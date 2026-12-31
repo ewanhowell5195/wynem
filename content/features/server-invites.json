@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/server invites" },
+      "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "server invites" },
       "author": ["Server invites", "/assets/images/icons/discord.webp"],
       "description": "[Blockbench](https://discord.gg/blockbench)\n[Building Team](/)\n[Dokustash](https://discord.gg/dokustash)\n[Event Server](/)\n[Mapmakers](/)\n[Minecraft Server](/)\n[Mod Testing](/)\n[Pack Development](/)\n[Photography Club](/)\n[Wynem](https://discord.gg/wynem)"
     }
@@ -37,7 +37,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server invites" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server invites" },
             "content": "https://discord.com/invite/blockbench"
           }
         }

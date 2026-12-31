@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/modping" },
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "modping" },
       "content": "Moderator ping - <@Lianecx>",
       "author": ["Moderator ping", "/assets/images/icons/warning_blue.webp"],
       "fields": [
@@ -115,7 +115,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig modpingroles view" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig modpingroles view" },
                     "title": "Moderator ping roles",
                     "description": "The moderator ping roles in order of priority:\n\n<@&Helper>\n<@&Moderator>\n<@&Admin>"
                   }

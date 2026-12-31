@@ -3,7 +3,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "/minecraft resourcepacks packpng" },
+      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "minecraft resourcepacks packpng" },
       "components": [
         {
           "type": "container",
@@ -176,7 +176,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft blockpalette" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft blockpalette" },
             "colour": "#7C5CBF",
             "image": "/assets/images/features/resource-pack-tools/blockpalette.webp",
             "footer": ["amethyst_block\npurple_concrete_powder\npurple_wool\nshulker_box_top\nshulker_box_side"]
@@ -193,7 +193,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraft resourcepacks versiondifference" },
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraft resourcepacks versiondifference" },
             "title": "**26.3** vs **26.4.1**",
             "url": "https://cccode.pages.dev/version-diff/?26.3,26.4.1",
             "footer": ["Minecraft assets comparison"]

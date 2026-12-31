@@ -35,7 +35,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/eval" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "eval" },
             "author": ["Evaluated code output", "/assets/images/icons/success.webp"],
             "description": "```js\n5\nfalse\n```"
           }
@@ -44,7 +44,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/eval" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "eval" },
             "colour": "#DD2E44",
             "author": ["Evaluated code output", "/assets/images/icons/error.webp"],
             "description": "```\nError: Math.cel is not a function\n```"

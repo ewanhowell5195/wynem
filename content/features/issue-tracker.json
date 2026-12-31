@@ -53,7 +53,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server issuetracker issue" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server issuetracker issue" },
                     "author": ["Wynem Issue tracker", "/assets/images/icons/github.webp"],
                     "fields": [
                       ["Issue #123", "[The issue tracker does not reply to issue numbers correctly](https://youtu.be/dQw4w9WgXcQ)"],
@@ -74,7 +74,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server issuetracker repo" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server issuetracker repo" },
                     "author": ["Wynem Issue Tracker", "/assets/images/icons/github.webp"],
                     "description": "https://github.com/example/wynem/issues/",
                     "footer": ["You can view individual issues by sending the issue number in chat. Example: #123"]

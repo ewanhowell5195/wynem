@@ -4,7 +4,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation records" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "moderation records" },
       "components": [
         {
           "type": "container",
@@ -80,7 +80,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/warn" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "warn" },
                     "author": ["Member warned", "/assets/images/icons/warning_red.webp"],
                     "description": "<@CCCode> has been warned",
                     "fields": [
@@ -100,7 +100,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/timeout" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "timeout" },
                     "author": ["Member timed out", "/assets/images/icons/speaker_red.webp"],
                     "description": "<@TheAnnoying> has been timed out",
                     "fields": [
@@ -122,7 +122,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation addnote" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "moderation addnote" },
                     "author": ["Note added", "/assets/images/icons/edit.webp"],
                     "description": "A note has been added for <@unmoo>",
                     "fields": [
@@ -193,7 +193,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/ban" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "ban" },
             "warning": true,
             "description": "Are you sure you want to ban <@Lianecx>?",
             "buttons": [
