@@ -1,0 +1,307 @@
+{
+  "intro": [
+    "Custom code lets you write JavaScript for Wynem to run in your server. Use it when the other types of custom command and auto-response cannot do what you want."
+  ],
+  "sections": [
+    {
+      "id": "where",
+      "name": "Where you can use it",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            ["[Custom commands](/dashboard/custom-commands)", "Runs when someone uses the command."],
+            ["[Auto-responses](/dashboard/auto-responses)", "Runs when a message triggers the auto-response."],
+            ["[The eval command](/commands/eval)", "Runs the code you give it straight away, so it is good for testing."]
+          ]
+        },
+        "You can write JavaScript or TypeScript. Custom commands and auto-responses can have up to 4,000 characters of code."
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing your code",
+      "content": [
+        "Use [the eval command](/commands/eval) to try your code before you save it. It runs the code straight away and shows you what it returned.",
+        {
+          "type": "code",
+          "code": [
+            "const sides = 6",
+            "const roll = Math.ceil(Math.random() * sides)",
+            "console.log(roll)",
+            "roll === sides"
+          ]
+        },
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/eval" },
+            "author": ["Evaluated code output", "/assets/images/icons/success.webp"],
+            "description": "```js\n5\nfalse\n```"
+          }
+        },
+        "If something is wrong with the code, it shows you the error:",
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/eval" },
+            "colour": "#DD2E44",
+            "author": ["Evaluated code output", "/assets/images/icons/error.webp"],
+            "description": "```\nError: Math.cel is not a function\n```"
+          }
+        },
+        "For code with more than one line, send it as a message instead. Start with `e!eval`, then put the code in a code block.",
+        "Code for a custom command might use `args`, which the eval command does not have. Add your own at the top while you test it, and remove it before you save the command:",
+        {
+          "type": "code",
+          "code": [
+            "const args = [\"Ewan\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replying",
+      "name": "Replying",
+      "content": [
+        "Wynem replies with the value on the last line of your code. You can also use `return`.",
+        {
+          "type": "code",
+          "code": [
+            "`Hello ${user.username}!`"
+          ]
+        },
+        {
+          "type": "components",
+          "data": {
+            "components": ["Hello ewan!"]
+          }
+        },
+        "Anything you give to `console.log()` is added to the reply too, which is useful for finding out why something is not working."
+      ]
+    },
+    {
+      "id": "messages",
+      "name": "Messages and embeds",
+      "content": [
+        "Use `sendMessage()` to send an embed. Give it some text instead to send a normal message.",
+        {
+          "type": "code",
+          "code": [
+            "sendMessage({",
+            "  title: guild.name,",
+            "  description: \"Welcome to the server!\",",
+            "  fields: [",
+            "    [\"Members\", guild.memberCount, true],",
+            "    [\"Owner\", `<@${guild.ownerId}>`, true]",
+            "  ],",
+            "  footer: [`Asked for by ${user.username}`, user.displayAvatarURL],",
+            "  colour: \"green\"",
+            "})"
+          ]
+        },
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#43B481",
+            "title": "Wynem and friends",
+            "description": "Welcome to the server!",
+            "fields": [
+              ["Members", "1234", true],
+              ["Owner", "<@Ewan>", true]
+            ],
+            "footer": ["Asked for by ewan", "/assets/images/logo/ewan.webp"]
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            ["`title`", "The title. Add a `url` to make it a link."],
+            ["`description`", "The main text."],
+            ["`author`", "A list of the name, the icon URL, and the link. Only the name is required."],
+            ["`fields`", "Up to 25 lists of the name, the value, and `true` if it can sit next to other fields."],
+            ["`footer`", "A list of the text and the icon URL. Only the text is required."],
+            ["`thumbnail`", "The URL of a small image for the corner."],
+            ["`image`", "The URL of a large image for the bottom."],
+            ["`colour`", "A hex code or a colour name."],
+            ["`timestamp`", "A date to show next to the footer."],
+            ["`message`", "Text to show above the embed."]
+          ]
+        },
+        "Your code sends one message each time it runs. Using `sendMessage()` again edits that message.",
+        "The eval command replaces your message with the value on the last line. Return `undefined` to keep the message.",
+        {
+          "type": "code",
+          "code": [
+            "sendMessage(\"Hello!\")",
+            "return undefined"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "name": "Errors",
+      "content": [
+        "Use `sendError()` to tell someone they did something wrong. It can have a title, a URL, a description, fields, and a footer.",
+        {
+          "type": "code",
+          "code": [
+            "sendError({",
+            "  title: \"Invalid number\",",
+            "  description: \"Please enter a number between 1 and 10\"",
+            "})"
+          ]
+        },
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#DD2E44",
+            "author": ["Error", "/assets/images/emojis/error.webp"],
+            "title": "Invalid number",
+            "description": "Please enter a number between 1 and 10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "variables",
+      "name": "Variables",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            ["`message`", "The message that ran the code."],
+            ["`user`", "The person who sent it."],
+            ["`member`", "The same person, with their nickname, roles, and other server details. This is `null` in DMs."],
+            ["`guild`", "The server. This is `null` in DMs."],
+            ["`channel`", "The channel."],
+            ["`args`", "What was entered for each of a custom command's arguments, in order. An argument that was left out is `null`."],
+            ["`client`", "Details about Wynem, such as its prefix, emojis, and colours."]
+          ]
+        },
+        {
+          "type": "code",
+          "code": [
+            "const name = args[0] ?? \"everyone\"",
+            "sendMessage(`Good morning ${name}!`)"
+          ]
+        },
+        "These only hold information, so functions from discord.js such as `message.reply()` do not exist. Dates are timestamps, such as `member.joinedTimestamp`.",
+        "Run `Object.keys(globalThis)` with the eval command to see everything you can use, or `user` to see what a variable holds."
+      ]
+    },
+    {
+      "id": "members",
+      "name": "Finding members",
+      "content": [
+        "Use `getMember()` with an ID, a username, or a display name. It needs `await` before it.",
+        {
+          "type": "code",
+          "code": [
+            "const found = await getMember(\"TheAnnoying\")",
+            "if (found) sendMessage(`Found ${found.displayName}!`)",
+            "else sendError(\"That member could not be found\")"
+          ]
+        },
+        "It also accepts these:",
+        {
+          "type": "list",
+          "items": [
+            ["`\"self\"`", "The member who ran the code."],
+            ["`\"^\"`", "The member who sent the message above, or the one being replied to."],
+            ["`\"bot\"`", "Wynem."]
+          ]
+        },
+        "Use `getUser()` for someone who is not in the server. It only accepts an ID, and only gives basic details such as their username."
+      ]
+    },
+    {
+      "id": "moderation",
+      "name": "Moderation",
+      "content": [
+        "These all take the member's ID, which has to be in quotes. The reason is optional.",
+        {
+          "type": "list",
+          "layout": "stacked",
+          "items": [
+            ["`timeoutMember(id, length, reason)`", "The length is in milliseconds, up to 28 days. Use `0` to end a timeout."],
+            ["`kickMember(id, reason)`", "Kicks the member."],
+            ["`banUser(id, { reason, delete })`", "`delete` removes their recent messages. It is in seconds, up to 7 days."],
+            ["`unbanUser(id, reason)`", "Removes the ban."]
+          ]
+        },
+        "This times someone out for 10 minutes:",
+        {
+          "type": "code",
+          "code": [
+            "timeoutMember(\"737080713181921361\", 600000, \"Spamming\")"
+          ]
+        },
+        "Wynem needs permission to do this, and so does a member of your server. For custom commands and the eval command, that is the member who ran it. For auto-responses, it is the member who last saved the code."
+      ]
+    },
+    {
+      "id": "examples",
+      "name": "Examples",
+      "content": [
+        {
+          "type": "heading",
+          "text": "Pick a random answer"
+        },
+        {
+          "type": "code",
+          "code": [
+            "const answers = [\"Yes\", \"No\", \"Maybe\", \"Ask again later\"]",
+            "answers[Math.floor(Math.random() * answers.length)]"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Show when someone joined"
+        },
+        {
+          "type": "code",
+          "code": [
+            "const date = time => `<t:${Math.floor(time / 1000)}:D>`",
+            "",
+            "sendMessage({",
+            "  title: member.displayName,",
+            "  thumbnail: user.displayAvatarURL,",
+            "  fields: [",
+            "    [\"Account created\", date(user.createdTimestamp), true],",
+            "    [\"Joined the server\", date(member.joinedTimestamp), true]",
+            "  ]",
+            "})"
+          ]
+        },
+        {
+          "type": "embed",
+          "data": {
+            "title": "Ewan",
+            "thumbnail": "/assets/images/logo/ewan.webp",
+            "fields": [
+              ["Account created", "<t:28 October 2016>", true],
+              ["Joined the server", "<t:2 January 2024>", true]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "name": "Limits",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            ["Actions", "5 each time your code runs. Sending a message, finding a member, and moderating someone each count as one."],
+            ["Time", "5 seconds of running, or 10 seconds including any waiting."],
+            ["Memory", "16 MB."],
+            ["Access", "Your code cannot use the internet, files, or timers."]
+          ]
+        }
+      ]
+    }
+  ]
+}

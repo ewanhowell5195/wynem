@@ -65,6 +65,7 @@
 
 <style lang="stylus" scoped>
   @import "./control.styl"
+  @import "./code.styl"
 
   .control
     display: block
@@ -138,22 +139,4 @@
     font: var(--ui-type-small)
     text-align: right
     user-select: none
-
-  :deep(.comment)
-    color: var(--ui-text-muted)
-
-  :deep(.string)
-    color: #9ECE8A
-
-  :deep(.regex)
-    color: #E8A87C
-
-  :deep(.number), :deep(.value)
-    color: #F0B26B
-
-  :deep(.keyword)
-    color: #C79BF2
-
-  :deep(.function)
-    color: #8BA9FB
 </style>

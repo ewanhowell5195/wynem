@@ -1,0 +1,37 @@
+[
+  {
+    "id": "custom-code",
+    "name": "Custom code",
+    "icon": "code",
+    "description": "Write JavaScript for your custom commands and auto-responses",
+    "preview": [
+      {
+        "type": "code",
+        "code": [
+          "const found = await getMember(args[0])",
+          "sendMessage({",
+          "  title: found.displayName,",
+          "  image: found.displayAvatarURL",
+          "})"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "durations",
+    "name": "Durations",
+    "icon": "timer",
+    "description": "Write lengths of time for commands such as timeout and slowmode",
+    "preview": [
+      {
+        "type": "list",
+        "layout": "narrow",
+        "items": [
+          ["`20m`", "20 minutes"],
+          ["`1d12h`", "1 day and 12 hours"],
+          ["`2w3d`", "2 weeks and 3 days"]
+        ]
+      }
+    ]
+  }
+]

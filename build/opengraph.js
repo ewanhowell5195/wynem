@@ -39,6 +39,8 @@ writePage("dashboard", { title: "Dashboard - Wynem", description: "Manage Wynem 
 writePage("colours", { title: "Colours - Wynem", description: "View a colour palette" })
 writePage("privacy", { title: "Privacy Policy - Wynem", description: "View the Privacy Policy for Wynem" })
 writePage("terms", { title: "Terms of Service - Wynem", description: "View the Terms of Service for Wynem" })
+writePage("guides", { title: "Guides - Wynem", description: "Learn more about using Wynem" })
+for (const { id, name, description } of JSON.parse(fs.readFileSync("content/guides.json", "utf-8"))) writePage(`guides/${id}`, { title: `${name} - Wynem`, description })
 
 data.value = parseCommands(fs.readFileSync("public/assets/json/commands.json", "utf-8"))
 writePage("commands", { title: pageTitle({ type: "home" }), description: "View all of Wynem's commands" })

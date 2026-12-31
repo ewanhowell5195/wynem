@@ -1,0 +1,93 @@
+{
+  "intro": [
+    "Some commands ask for a length of time, such as [timeout](/commands/timeout) and [slowmode](/commands/slowmode). They all accept the same formats."
+  ],
+  "sections": [
+    {
+      "id": "writing",
+      "name": "Writing a duration",
+      "content": [
+        "Write a number followed by a unit, without a space. Put several together for an exact length, such as `1h30m` for an hour and a half.",
+        {
+          "type": "embed",
+          "data": {
+            "command": {
+              "user": "Ewan",
+              "colour": "#D14949",
+              "image": "/assets/images/logo/ewan.webp",
+              "name": "/channel slowmode"
+            },
+            "title": "Slowmode set",
+            "description": "Set the slowmode of <#general> to `1 hour and 30 minutes`"
+          }
+        }
+      ]
+    },
+    {
+      "id": "units",
+      "name": "Units",
+      "content": [
+        {
+          "type": "list",
+          "layout": "narrow",
+          "items": [
+            ["`s`", "Seconds"],
+            ["`m`", "Minutes"],
+            ["`h`", "Hours"],
+            ["`d`", "Days"],
+            ["`w`", "Weeks"],
+            ["`mo`", "Months, which count as 31 days"],
+            ["`y`", "Years, which count as 365 days"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "name": "Examples",
+      "content": [
+        {
+          "type": "list",
+          "layout": "narrow",
+          "items": [
+            ["`30s`", "30 seconds"],
+            ["`1.5h`", "1 hour and 30 minutes"],
+            ["`1d12h`", "1 day and 12 hours"],
+            ["`2w3d`", "2 weeks and 3 days"],
+            ["`6mo`", "6 months"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dates",
+      "name": "Using a date",
+      "content": [
+        "You can give a date instead, and Wynem will work out how long there is until then. Dates use GMT unless you add a timezone, and start at midnight unless you add a time.",
+        {
+          "type": "list",
+          "items": [
+            ["`2027/05/20`", "20 May 2027"],
+            ["`05/20/2027`", "20 May 2027, with the month first"],
+            ["`2027-05-20T18:30:00`", "20 May 2027 at 18:30"],
+            ["`2027-05-20T18:30:00+08:00`", "20 May 2027 at 18:30 in GMT+8"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "name": "Limits",
+      "content": [
+        "A duration can be up to 2 years long, unless the command has its own limit.",
+        {
+          "type": "list",
+          "items": [
+            ["Timeout", "Up to 28 days. It lasts 10 minutes if you do not give a duration."],
+            ["Slowmode", "Up to 6 hours. Use `off` to remove it."]
+          ]
+        }
+      ]
+    }
+  ]
+}

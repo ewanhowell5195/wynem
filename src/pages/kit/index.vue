@@ -11,6 +11,7 @@
   import TagInput from "../../kit/TagInput.vue"
   import NumberInput from "../../kit/NumberInput.vue"
   import DateInput from "../../kit/DateInput.vue"
+  import CodeBlock from "../../kit/CodeBlock.vue"
   import CodeInput from "../../kit/CodeInput.vue"
   import EmojiPicker from "../../kit/EmojiPicker.vue"
   import FilePicker from "../../kit/FilePicker.vue"
@@ -116,13 +117,13 @@
     confirm: false
   })
 
-  function read() {
   function colourText(value) {
     if (!value.startsWith("rgba(")) return value
     const [red, green, blue, opacity] = value.slice(5, -1).split(",").map(Number)
     return `#${[red, green, blue].map(part => part.toString(16).padStart(2, "0")).join("")} ${Math.round(opacity * 100)}%`
   }
 
+  function read() {
     const style = getComputedStyle(root.value)
     const names = colours.flatMap(group => group.swatches.map(swatch => swatch[0])).concat(radii.map(radius => radius[0]))
     for (const name of names) values[name] = colourText(style.getPropertyValue(`--ui-${name}`).trim())
@@ -325,6 +326,7 @@
             </div>
             <TextArea v-model="state.long" label="Long text" placeholder="Placeholder" help="Grows to fit, and shows a count close to its limit." :inserts="inserts" :maxlength="200" />
             <CodeInput v-model="state.code" label="Code" :maxlength="4000" />
+            <CodeBlock :code="state.code" />
           </div>
           <div class="group">
             <h3 class="ui-caption">Tags</h3>
@@ -534,8 +536,6 @@
             </div>
           </div>
           <div class="group">
-            <h3 class="ui-caption">Avatars</h3>
-          <div class="group">
             <h3 class="ui-caption">Icon tiles</h3>
             <div class="row">
               <IconTile icon="star" />
@@ -544,6 +544,8 @@
               <IconTile icon="star" colour="amber" />
             </div>
           </div>
+          <div class="group">
+            <h3 class="ui-caption">Avatars</h3>
             <p class="ui-small">Shows initials without a picture, or an icon without a name.</p>
             <div class="row">
               <Avatar :src="pictures[0]" :size="72" />

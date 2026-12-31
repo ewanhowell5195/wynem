@@ -1,22 +1,15 @@
 <script setup>
   import { computed } from "vue"
-  import { router } from "../router.js"
+  import { followLink } from "../lib/follow.js"
   import { formatText } from "./text.js"
 
   const props = defineProps({ text: String })
 
   const html = computed(() => formatText(props.text))
-
-  function onClick(e) {
-    const path = e.target.closest("a")?.getAttribute("href")
-    if (!path?.startsWith("/") || e.ctrlKey || e.metaKey || e.shiftKey) return
-    e.preventDefault()
-    router.push(path)
-  }
 </script>
 
 <template>
-  <div class="command-text" v-html="html" @click="onClick"></div>
+  <div class="command-text" v-html="html" @click="followLink"></div>
 </template>
 
 <style lang="stylus" scoped>

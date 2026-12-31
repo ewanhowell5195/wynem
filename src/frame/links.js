@@ -2,6 +2,7 @@ export const links = {
   home: { label: "Home", icon: "home", to: "/" },
   features: { label: "Features", icon: "star", to: "/features" },
   commands: { label: "Commands", icon: "slash", to: "/commands" },
+  guides: { label: "Guides", icon: "document", to: "/guides" },
   dashboard: { label: "Dashboard", icon: "settings", to: "/dashboard" },
   invite: { label: "Invite Wynem", icon: "invite", href: "https://invite.wynem.com/", outside: true, invite: true },
   discord: { label: "Discord server", icon: "discord", href: "https://discord.wynem.com/", outside: true },
@@ -14,7 +15,7 @@ export const links = {
   terms: { label: "Terms", to: "/terms" }
 }
 
-export const main = [links.features, links.commands, links.dashboard]
+export const main = [links.features, links.commands, links.guides, links.dashboard]
 export const extras = [links.developer, links.twitter, links.bluesky]
 export const socials = [links.discord, links.twitter, links.bluesky]
 

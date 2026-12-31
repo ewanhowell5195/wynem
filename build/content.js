@@ -1,0 +1,66 @@
+import fs from "node:fs"
+import path from "node:path"
+import { escape } from "../src/lib/messages.js"
+
+const messages = ["embed", "components", "message", "modal"]
+const layouts = [undefined, "narrow", "stacked", "grid"]
+
+const formatText = text => escape(text).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((\S+?)\)/g, (_, code, bold, label, url) => {
+  if (code) return `<code class="ui-code">${code}</code>`
+  if (bold) return `<strong>${bold}</strong>`
+  return url.startsWith("/") ? `<a href="${url}">${label}</a>` : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
+})
+
+function buildBlock(block) {
+  if (typeof block === "string") return { type: "text", html: formatText(block) }
+  if (messages.includes(block.type)) return block
+  if (block.type === "heading") return { type: "heading", html: formatText(block.text) }
+  if (block.type === "code") return { type: "code", code: block.code.join("\n") }
+  if (block.type === "list") {
+    if (!layouts.includes(block.layout)) throw new Error(`Unknown list layout "${block.layout}"`)
+    return Object.assign({}, block, { items: block.items.map(item => item.map(formatText)) })
+  }
+  throw new Error(`Unknown block type "${block.type}"`)
+}
+
+const buildGuide = ({ intro, sections }) => ({
+  intro: intro.map(buildBlock),
+  sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
+})
+
+function buildGuideList(guides) {
+  return guides.map(({ preview, ...guide }) => {
+    const file = path.resolve(`content/guides/${guide.id}.json`)
+    this.addWatchFile(file)
+    const { sections } = JSON.parse(fs.readFileSync(file, "utf-8"))
+    return Object.assign(guide, { preview: preview.map(buildBlock), sections: sections.map(({ id, name }) => ({ id, name })) })
+  })
+}
+
+const builders = { "guides.json": buildGuideList, guides: buildGuide }
+
+function checkIndex(name) {
+  const ids = JSON.parse(fs.readFileSync(`content/${name}.json`, "utf-8")).map(({ id }) => id)
+  const files = fs.readdirSync(`content/${name}`).map(file => path.basename(file, ".json"))
+  const missing = ids.filter(id => !files.includes(id))
+  const unlisted = files.filter(file => !ids.includes(file))
+  if (missing.length) throw new Error(`content/${name}.json lists pages without a file: ${missing.join(", ")}`)
+  if (unlisted.length) throw new Error(`content/${name}.json does not list: ${unlisted.join(", ")}`)
+}
+
+export default function content() {
+  return {
+    name: "content",
+    enforce: "pre",
+    buildStart() {
+      checkIndex("guides")
+    },
+    transform: {
+      filter: { id: /\/content\/(guides\.json|guides\/[^/]+\.json)$/ },
+      handler(text, id) {
+        const build = builders[path.basename(id)] ?? builders[path.basename(path.dirname(id))]
+        return { code: JSON.stringify(build.call(this, JSON.parse(text))), map: null }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { nextTick, ref } from "vue"
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
+import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
 import { analytics } from "./lib/visits.js"
 
@@ -12,6 +13,8 @@ function homeRedirect(query) {
   if ("cem" in query) return { path: "/cem" }
   if ("cem_animation_doc" in query) return { path: "/cemanimation" }
 }
+
+const contentPages = (entries, pathTo, load) => entries.map(entry => ({ path: pathTo(entry.id), component: () => load(entry), meta: { title: `${entry.name} - Wynem`, frame: true } }))
 
 const pages = [
   {
@@ -49,8 +52,13 @@ const pages = [
     path: "/terms",
     component: () => import("./pages/terms.vue"),
     meta: { title: "Terms of Service - Wynem", frame: true }
+  },
+  {
+    path: "/guides",
+    component: () => import("./pages/guides.vue"),
+    meta: { title: "Guides - Wynem", frame: true }
   }
-]
+].concat(contentPages(guides, pathToGuide, loadGuide))
 
 const kit = import.meta.env.DEV ? [
   { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Wynem" } },

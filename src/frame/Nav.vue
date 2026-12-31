@@ -237,7 +237,7 @@
     right: 8px
     color: var(--nav-text-on)
 
-  @media (max-width: 900px)
+  @media (max-width: 960px)
     .discord
       display: none
 
