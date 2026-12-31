@@ -6,7 +6,7 @@
     {
       "type": "components",
       "data": {
-        "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "voice tts" },
+        "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "voice tts", "options": [["message", "My microphone is broken, so I am going to type instead"]] },
         "components": [
           {
             "type": "container",
@@ -21,7 +21,7 @@
     {
       "type": "components",
       "data": {
-        "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "voice tts" },
+        "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "voice tts", "options": [["message", "Can everyone meet at the castle? I found a dragon"]] },
         "components": [
           {
             "type": "container",
@@ -36,7 +36,7 @@
     {
       "type": "components",
       "data": {
-        "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "voice tts" },
+        "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "voice tts", "options": [["message", "brb, getting my sword"]] },
         "components": [
           {
             "type": "container",
@@ -78,7 +78,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig autotts set" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig autotts set", "options": [["channel", "#voice-chat"]] },
             "title": "AutoTTS channel set",
             "description": "The AutoTTS channel has been set to <#voice-chat>"
           }
@@ -103,7 +103,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "voice setttslanguage" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "voice setttslanguage", "options": [["language", "en-au"]] },
                     "title": "TTS language set",
                     "description": "Set your TTS language to `en-au`"
                   }
@@ -119,7 +119,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "voice tts" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "voice tts", "options": [["message", "The dragon has been defeated"]] },
                     "components": [
                       {
                         "type": "file",

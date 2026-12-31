@@ -1,5 +1,6 @@
 <script setup>
   import "./tokens.styl"
+  import EasyTooltip from "easy-tooltips-vue"
   import Icon from "./Icon.js"
   import Markdown from "./Markdown.vue"
 
@@ -20,7 +21,12 @@
       <img :src="data.command.image">
       <div :style="{ color: data.command.colour }">{{ data.command.user }}</div>
       <span>used</span>
-      <span class="command-name"><Icon name="apps" />{{ data.command.name }}</span>
+      <EasyTooltip :disabled="data.command.context" tooltip-class="command-tooltip">
+        <span class="command-name"><Icon name="apps" />{{ data.command.name }}</span>
+        <template #tooltip>
+          <div>/{{ data.command.name }}<template v-for="[name, value] in data.command.options" :key="name">{{ ` ${name}: ` }}<span>{{ value }}</span></template></div>
+        </template>
+      </EasyTooltip>
     </div>
     <div>
       <div class="pfp-container">
@@ -205,4 +211,27 @@
 
     .name-row
       display: none
+</style>
+
+<style lang="stylus">
+  .command-tooltip
+    --easy-tooltip-background-color: var(--dc-popout)
+    --easy-tooltip-border-color: var(--dc-border)
+    --easy-tooltip-text-color: var(--dc-text)
+    --easy-tooltip-border-radius: 5px
+    --easy-tooltip-padding: 8px 12px
+    --easy-tooltip-max-width: 350px
+    --easy-tooltip-distance: 8px
+    --easy-tooltip-arrow-size: 10px 5px
+    font: 400 16px/20px var(--ui-font)
+
+    .easy-tooltip-bg
+      filter: drop-shadow(var(--dc-shadow-tooltip))
+
+    .easy-tooltip-text
+      text-align: left
+      overflow-wrap: anywhere
+
+    span
+      color: var(--dc-text-strong)
 </style>

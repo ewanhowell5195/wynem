@@ -4,7 +4,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "minecraft titlegenerator" },
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "minecraft titlegenerator", "options": [["top-text", "Cherry"], ["top-texture", "cherry_blossom"], ["bottom-text", "Valley"]] },
       "components": [
         {
           "type": "container",
@@ -76,7 +76,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraft titlegenerator" },
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "minecraft titlegenerator", "options": [["top-text", "Skyblock"], ["top-texture", "#8BE0FF, #3A6DF0"], ["bottom-text", "Islands"], ["bottom-texture", "#FFE07A, #F08A3A"]] },
             "components": [
               {
                 "type": "container",

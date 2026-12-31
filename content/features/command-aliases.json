@@ -38,7 +38,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig commandaliases add" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig commandaliases add", "options": [["command", "bottomcaption"], ["alias", "caption"]] },
             "title": "Command alias added",
             "description": "You can now use `e!caption` to run `e!bottomcaption`"
           }

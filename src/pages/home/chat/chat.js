@@ -16,7 +16,7 @@ export function useChat() {
 
   const post = step => add({ author: step.member, text: step.text })
 
-  const answer = (step, reply) => add(Object.assign(step.text ? { reply: { image: step.member.avatar, name: step.member.name, message: step.text.replace(/{{(.+?)}}/g, "@$1") } } : { command: { image: step.member.avatar, user: step.member.name, name: step.command } }, reply))
+  const answer = (step, reply) => add(Object.assign(step.text ? { reply: { image: step.member.avatar, name: step.member.name, message: step.text.replace(/{{(.+?)}}/g, "@$1") } } : { command: { image: step.member.avatar, user: step.member.name, name: step.command, options: step.options } }, reply))
 
   function show(step) {
     if (step.text) post(step)

@@ -195,6 +195,17 @@ export const groups = [
       },
       title: "Reply",
       description: "A bot reply to a user message"
+    } },
+    { type: "embed", data: {
+      command: {
+        user: "Ewan",
+        colour: "#D14949",
+        image: "/assets/images/logo/ewan.webp",
+        name: "command",
+        options: [["option", "Value"], ["option2", "Value"]]
+      },
+      title: "Slash command",
+      description: "A bot reply to a slash command"
     } }
   ] },
   { title: "Server invite", blocks: [

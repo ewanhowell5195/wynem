@@ -80,7 +80,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig embedcolour" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "botconfig embedcolour", "options": [["colour", "#FE612C"]] },
                     "colour": "#FE612C",
                     "avatar": "/assets/images/features/customisation/avatar.webp",
                     "title": "Embed colour set",

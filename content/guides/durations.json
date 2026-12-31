@@ -15,7 +15,8 @@
               "user": "Ewan",
               "colour": "#D14949",
               "image": "/assets/images/logo/ewan.webp",
-              "name": "/channel slowmode"
+              "name": "channel slowmode",
+              "options": [["length", "1h30m"]]
             },
             "title": "Slowmode set",
             "description": "Set the slowmode of <#general> to `1 hour and 30 minutes`"

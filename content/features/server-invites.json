@@ -38,7 +38,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server invites" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server invites", "options": [["name", "Ewan's Server"]] },
             "content": "https://discord.com/invite/pkRxtGw",
             "invite": {
               "name": "Ewan's Server",

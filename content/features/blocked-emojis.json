@@ -152,7 +152,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig blockedemojis block" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig blockedemojis block", "options": [["emoji", "toxicity"]] },
                     "title": "Preset blocked",
                     "description": "The `toxicity` preset emojis will now be removed from reactions",
                     "fields": [

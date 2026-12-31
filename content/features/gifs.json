@@ -4,7 +4,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "gif transition" },
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "gif transition", "options": [["type", "circleopen"], ["image-file", "canyon.jpg"], ["image2-file", "aurora.jpg"]] },
       "components": [
         {
           "type": "container",
@@ -84,7 +84,7 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imageutility slidecompare" },
+            "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imageutility slidecompare", "options": [["left-image-file", "castle.jpg"], ["right-image-file", "gradient_mapped.png"]] },
             "components": [
               {
                 "type": "container",

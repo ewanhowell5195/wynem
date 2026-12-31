@@ -5,7 +5,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "faq" },
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "faq", "options": [["category", "Resource Packs"], ["id", "emissive"]] },
       "author": ["FAQ", "/assets/images/icons/faq.webp"],
       "title": "Resource Packs: Emissive",
       "description": "Emissive textures are the parts of a mob that glow in the dark, such as the eyes on an enderman. You need [OptiFine](https://optifine.net) to see them.\n\n**1.** Make a copy of the mob's texture, and add `_e` to the end of its name\n**2.** Erase everything except the parts that should glow\n**3.** Save the copy next to the original texture\n**4.** Put this in `optifine/emissive.properties`:\n`suffix.emissive=_e`"
@@ -90,7 +90,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq", "options": [["category", "Minecraft"], ["id", "title"]] },
                     "author": ["FAQ", "/assets/images/icons/faq.webp"],
                     "title": "Minecraft: Title",
                     "description": "You can make text that looks like the Minecraft title with `/minecraft titlegenerator`",
@@ -108,7 +108,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq", "options": [["category", "Minecraft"], ["id", "server"]] },
                     "content": "The Minecraft server is `play.ewanhowell.com`, and it always runs the latest version."
                   }
                 }

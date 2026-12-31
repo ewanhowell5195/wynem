@@ -149,7 +149,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig addautomod" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "serverconfig addautomod", "options": [["type", "all"]] },
             "title": "AutoMod rules added",
             "description": "The following AutoMod rules have been added to the server:\n`discordlinks` `disguisedservers` `markdownlinks` `invites` `markdowntitles` `letterspam`\n\nYou can customise them further from the server's AutoMod settings page"
           }

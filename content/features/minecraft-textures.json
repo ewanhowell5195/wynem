@@ -5,7 +5,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft resourcepacks texture" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft resourcepacks texture", "options": [["texture", "steve"], ["version", "1.20.4"]] },
       "title": "steve.png",
       "fields": [
         ["Version", "`1.20.4`", true],

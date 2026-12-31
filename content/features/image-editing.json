@@ -4,7 +4,7 @@
   "demo": {
     "type": "components",
     "data": {
-      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imagefilter gradientmap" },
+      "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imagefilter gradientmap", "options": [["colour1", "#1B1040"], ["colour2", "#E0457B"], ["colour3", "#FFD27A"], ["image-file", "castle.jpg"]] },
       "components": [
         {
           "type": "container",

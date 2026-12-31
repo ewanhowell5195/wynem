@@ -55,7 +55,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft setaccount" },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft setaccount", "options": [["minecraft-username", "EwanHowell"]] },
                     "title": "Account set",
                     "description": "Set `EwanHowell` as your Minecraft account"
                   }

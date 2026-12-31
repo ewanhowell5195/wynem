@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "utility colour" },
+      "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "utility colour", "options": [["colour", "#FF6600"]] },
       "colour": "#FF6600",
       "author": ["Colour preview", "/assets/images/icons/palette.webp"],
       "thumbnail": "/assets/images/features/colours/colour.webp",
@@ -48,7 +48,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "imageutility palette" },
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "imageutility palette", "options": [["image-file", "coast.png"]] },
                     "author": ["Colour palette", "/assets/images/icons/palette.webp"],
                     "fields": [
                       ["Colour count", "14"]
@@ -78,7 +78,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imageutility averagecolour" },
+                    "command": { "user": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "name": "imageutility averagecolour", "options": [["image-file", "coast.png"]] },
                     "colour": "#539BAD",
                     "author": ["Colour preview", "/assets/images/icons/palette.webp"],
                     "thumbnail": "/assets/images/features/colours/average.webp",
@@ -115,7 +115,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "imageutility commoncolour" },
+                    "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "imageutility commoncolour", "options": [["image-file", "coast.png"]] },
                     "colour": "#84C6DA",
                     "author": ["Colour preview", "/assets/images/icons/palette.webp"],
                     "thumbnail": "/assets/images/features/colours/common.webp",
@@ -206,7 +206,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "image creation palette" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "image creation palette", "options": [["colour", "#E0457B"]] },
             "author": ["Colour palette", "/assets/images/icons/palette.webp"],
             "fields": [
               ["Colour count", "9"]

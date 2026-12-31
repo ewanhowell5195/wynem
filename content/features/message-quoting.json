@@ -151,7 +151,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "Quote Message" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "Quote Message", "context": true },
             "author": ["Message sent by TheAnnoying", "/assets/images/icons/quote.webp", "/"],
             "thumbnail": "/assets/images/avatars/theannoying.webp",
             "description": "I bet you 10 cookies that I can finish the whole castle before the end of the week",

@@ -35,7 +35,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "eval" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "eval", "options": [["code", "const sides = 6; const roll = Math.ceil(Math.random() * sides); console.log(roll); roll === sides"]] },
             "author": ["Evaluated code output", "/assets/images/icons/success.webp"],
             "description": "```js\n5\nfalse\n```"
           }
@@ -44,7 +44,7 @@
         {
           "type": "embed",
           "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "eval" },
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "eval", "options": [["code", "Math.cel(Math.random() * 6)"]] },
             "colour": "#DD2E44",
             "author": ["Evaluated code output", "/assets/images/icons/error.webp"],
             "description": "```\nError: Math.cel is not a function\n```"

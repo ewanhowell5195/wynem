@@ -16,7 +16,8 @@
               "user": "Ewan",
               "colour": "#D14949",
               "image": "/assets/images/logo/ewan.webp",
-              "name": "/timeout"
+              "name": "timeout",
+              "options": [["member", "@TheAnnoying"], ["duration", "1h"]]
             },
             "colour": "#DD2E44",
             "author": ["Error", "/assets/images/emojis/error.webp"],
