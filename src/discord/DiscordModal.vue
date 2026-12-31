@@ -9,7 +9,7 @@
 
   const props = defineProps({ data: Object })
 
-  const toOption = option => {
+  function toOption(option) {
     const [label, description, checked] = [option].flat()
     return { label, description, checked: !!checked }
   }

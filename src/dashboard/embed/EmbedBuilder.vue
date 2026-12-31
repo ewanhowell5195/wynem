@@ -50,12 +50,14 @@
     change("fields", fields)
   }
 
-  const fieldActions = (field, index) => [
-    { label: "Inline", title: parts.value.inline.description, checked: !!field.inline, keepOpen: true, run: () => setField(index, "inline", !field.inline) },
-    { label: "Move earlier", disabled: !index, run: () => moveField(index, -1) },
-    { label: "Move later", disabled: index === props.values.fields.length - 1, run: () => moveField(index, 1) },
-    { label: "Remove", danger: true, run: () => removeField(index) }
-  ]
+  function fieldActions(field, index) {
+    return [
+      { label: "Inline", title: parts.value.inline.description, checked: !!field.inline, keepOpen: true, run: () => setField(index, "inline", !field.inline) },
+      { label: "Move earlier", disabled: !index, run: () => moveField(index, -1) },
+      { label: "Move later", disabled: index === props.values.fields.length - 1, run: () => moveField(index, 1) },
+      { label: "Remove", danger: true, run: () => removeField(index) }
+    ]
+  }
 
   function openColour() {
     // the click that opened the popover would close the picker again once it reaches document

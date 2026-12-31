@@ -57,7 +57,7 @@
 
   .popover-panel
     position: absolute
-    top: calc(100% + 8px)
+    top: calc(100% + var(--ui-space-2))
     left: 0
     z-index: 20
     display: flex
@@ -84,5 +84,5 @@
 
   .upwards
     top: auto
-    bottom: calc(100% + 8px)
+    bottom: calc(100% + var(--ui-space-2))
 </style>

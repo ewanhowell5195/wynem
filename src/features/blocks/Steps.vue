@@ -53,7 +53,7 @@
     flex: none
     width: 28px
     height: 28px
-    margin-bottom: 32px
+    margin-bottom: var(--ui-space-7)
     fill: var(--ui-blue-text)
 
   @media (max-width: 767px)

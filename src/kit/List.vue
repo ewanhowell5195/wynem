@@ -26,13 +26,15 @@
     if (props.selectable) selected.value = to
   }
 
-  const handle = i => ({
-    onPointerdown: e => e.button || start(e, i),
-    onPointermove: move,
-    onPointerup: drop,
-    onPointercancel: cancel,
-    onKeydown: e => onKey(e, i)
-  })
+  function handle(i) {
+    return {
+      onPointerdown: e => e.button || start(e, i),
+      onPointermove: move,
+      onPointerup: drop,
+      onPointercancel: cancel,
+      onKeydown: e => onKey(e, i)
+    }
+  }
 
   function press(e, i) {
     if (!e.button) selected.value = i

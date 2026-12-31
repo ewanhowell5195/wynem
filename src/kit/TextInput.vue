@@ -51,7 +51,7 @@
     inline-button()
     flex: none
     margin-right: -6px
-    padding: 4px
+    padding: var(--ui-space-1)
 
     svg
       fill: currentColor

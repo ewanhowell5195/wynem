@@ -46,7 +46,7 @@
     const { area, corners } = shape
     if (isDistorted(area)) return corners.map(([x, y], i) => ({ x, y, cursor: "move", action: (dx, dy) => moveCorner(drag.area, i, dx, dy, props.size), reset: () => resetCorner(area, i, props.size) }))
     const box = toBox(area)
-    const place = (dx, dy) => {
+    function place(dx, dy) {
       const [x, y] = rotate(dx, dy, box.r)
       const [cx, cy] = toView([box.x, box.y])
       return { x: cx + x, y: cy + y }

@@ -48,6 +48,7 @@
     appearance: none
     background: none
     cursor: pointer
+    user-select: none
 
     &::-webkit-slider-runnable-track
       track()

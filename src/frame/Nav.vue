@@ -223,8 +223,8 @@
   .nav .burger
     --burger-hover: var(--nav-hover)
     position: absolute
-    top: 8px
-    right: 8px
+    top: var(--ui-space-2)
+    right: var(--ui-space-2)
     color: var(--nav-text-on)
 
   @media (max-width: 960px)

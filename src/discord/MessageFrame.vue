@@ -61,14 +61,9 @@
       display: flex
       gap: 16px
 
-  .embed-container :deep(code:not(.codeblock code))
+  .embed-container :deep(.inline-code)
     padding: 0 .2em
     margin: -.2em 0
-    font-family: var(--ui-font-code)
-    font-size: .85em
-    border-radius: 4px
-    border: 1px solid var(--dc-border-strong)
-    background-color: var(--dc-code-bg)
 
   .reply-container
     display: flex

@@ -1,17 +1,20 @@
 import fs from "node:fs"
 import path from "node:path"
 import { escape } from "../src/lib/messages.js"
+import { readJSON } from "./json.js"
 
 const messages = ["embed", "components", "message", "modal"]
 const layouts = [undefined, "narrow", "stacked", "grid"]
 const groups = ["columns", "tabs"]
 const pictures = ["compare", "pictures", "steps"]
 
-const formatText = text => escape(text).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((\S+?)\)/g, (_, code, bold, label, url) => {
-  if (code) return `<code class="ui-code">${code}</code>`
-  if (bold) return `<strong>${bold}</strong>`
-  return url.startsWith("/") ? `<a href="${url}">${label}</a>` : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
-})
+function formatText(text) {
+  return escape(text).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((\S+?)\)/g, (_, code, bold, label, url) => {
+    if (code) return `<code class="ui-code">${code}</code>`
+    if (bold) return `<strong>${bold}</strong>`
+    return url.startsWith("/") ? `<a href="${url}">${label}</a>` : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
+  })
+}
 
 function buildBlock(block) {
   if (typeof block === "string") return { type: "text", html: formatText(block) }
@@ -28,10 +31,12 @@ function buildBlock(block) {
 
 const buildSection = ({ text, content, ...section }) => Object.assign(section, { text: text.map(buildBlock), content: content.map(buildBlock) })
 
-const buildGuide = ({ intro, sections }) => ({
-  intro: intro.map(buildBlock),
-  sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
-})
+function buildGuide({ intro, sections }) {
+  return {
+    intro: intro.map(buildBlock),
+    sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
+  }
+}
 
 const buildFeature = ({ demo, sections, ...feature }) => Object.assign(feature, { demo: [].concat(demo), sections: sections.map(buildSection) })
 
@@ -39,7 +44,7 @@ function buildGuideList(guides) {
   return guides.map(({ preview, ...guide }) => {
     const file = path.resolve(`content/guides/${guide.id}.json`)
     this.addWatchFile(file)
-    const { sections } = JSON.parse(fs.readFileSync(file, "utf-8"))
+    const { sections } = readJSON(file)
     return Object.assign(guide, { preview: preview.map(buildBlock), sections: sections.map(({ id, name }) => ({ id, name })) })
   })
 }
@@ -47,7 +52,7 @@ function buildGuideList(guides) {
 const builders = { "guides.json": buildGuideList, guides: buildGuide, features: buildFeature }
 
 function checkIndex(name) {
-  const ids = JSON.parse(fs.readFileSync(`content/${name}.json`, "utf-8")).map(({ id }) => id)
+  const ids = readJSON(`content/${name}.json`).map(({ id }) => id)
   const files = fs.readdirSync(`content/${name}`).map(file => path.basename(file, ".json"))
   const missing = ids.filter(id => !files.includes(id))
   const unlisted = files.filter(file => !ids.includes(file))
@@ -56,9 +61,9 @@ function checkIndex(name) {
 }
 
 function checkCommands() {
-  const { commands } = JSON.parse(fs.readFileSync("public/assets/json/commands.json", "utf-8"))
+  const { commands } = readJSON("public/assets/json/commands.json")
   for (const file of fs.readdirSync("content/features")) {
-    const { commandList } = JSON.parse(fs.readFileSync(`content/features/${file}`, "utf-8"))
+    const { commandList } = readJSON(`content/features/${file}`)
     const unknown = commandList.commands.filter(id => !Object.hasOwn(commands, id))
     if (unknown.length) throw new Error(`content/features/${file} lists unknown commands: ${unknown.join(", ")}`)
   }

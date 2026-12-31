@@ -3,7 +3,7 @@
   import ContentBlocks from "../../components/ContentBlocks.vue"
   import ChoiceBar from "../../kit/ChoiceBar.vue"
 
-  const props = defineProps({ block: Object, label: String })
+  const props = defineProps({ block: Object })
 
   const names = props.block.items.map(item => item.name)
   const active = ref(names[0])
@@ -11,7 +11,7 @@
 
 <template>
   <div class="tabbed">
-    <ChoiceBar v-model="active" :options="names" :label="label" />
+    <ChoiceBar v-model="active" :options="names" />
     <div class="panels">
       <div v-for="item in block.items" :key="item.name" class="panel" :class="{ active: item.name === active }" :inert="item.name !== active">
         <ContentBlocks class="text" :blocks="item.text" />
@@ -22,6 +22,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../text.styl"
+
   .panels
     display: grid
     margin-top: var(--ui-space-7)
@@ -44,10 +46,8 @@
     max-width: 560px
 
     :deep(p)
+      feature-text()
       margin: 0
-      color: var(--ui-text-soft)
-      font: var(--ui-type-large)
-      text-wrap: pretty
 
       + p
         margin-top: var(--ui-space-3)

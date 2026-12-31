@@ -1,6 +1,7 @@
 <script setup>
   import Icon from "../../../components/Icon.js"
   import Link from "../../../components/Link.vue"
+  import AreaText from "../AreaText.vue"
   import SectionHead from "../SectionHead.vue"
   import { categories, images } from "../data.js"
 
@@ -25,11 +26,7 @@
       <SectionHead title="What Wynem does" text="Its commands and features cover six areas, from moderation to Minecraft." />
       <div class="bento">
         <Link class="tile wide moderation ui-level-2" :to="area.moderation.to">
-          <div class="text">
-            <Icon class="badge" :name="area.moderation.icon" />
-            <h3 class="ui-heading">{{ area.moderation.name }}<Icon class="go" name="arrow_up_right" /></h3>
-            <p>{{ area.moderation.text }}</p>
-          </div>
+          <AreaText class="text" :area="area.moderation" />
           <ul class="records ui-level-3" aria-hidden="true">
             <li v-for="record in records" :key="record.id" :class="record.icon">
               <Icon :name="record.icon" />
@@ -42,11 +39,7 @@
           </ul>
         </Link>
         <Link class="tile tall images ui-level-2" :to="area.images.to">
-          <div class="text">
-            <Icon class="badge" :name="area.images.icon" />
-            <h3 class="ui-heading">{{ area.images.name }}<Icon class="go" name="arrow_up_right" /></h3>
-            <p>{{ area.images.text }}</p>
-          </div>
+          <AreaText class="text" :area="area.images" />
           <div class="picture">
             <img :src="images.fjord" alt="A fjord seen from a cliff" loading="lazy">
             <img class="after" :src="images.fjordGreyscale" alt="The same photo after the greyscale command" loading="lazy">
@@ -54,11 +47,7 @@
           </div>
         </Link>
         <Link class="tile wide server ui-level-2" :to="area.server.to">
-          <div class="text">
-            <Icon class="badge" :name="area.server.icon" />
-            <h3 class="ui-heading">{{ area.server.name }}<Icon class="go" name="arrow_up_right" /></h3>
-            <p>{{ area.server.text }}</p>
-          </div>
+          <AreaText class="text" :area="area.server" />
           <ul class="switches ui-level-3" aria-hidden="true">
             <li v-for="item in switches" :key="item.name">
               <Icon :name="item.icon" />
@@ -68,25 +57,13 @@
           </ul>
         </Link>
         <Link class="tile utility ui-level-2" :to="area.utility.to">
-          <div class="text">
-            <Icon class="badge" :name="area.utility.icon" />
-            <h3 class="ui-heading">{{ area.utility.name }}<Icon class="go" name="arrow_up_right" /></h3>
-            <p>{{ area.utility.text }}</p>
-          </div>
+          <AreaText class="text" :area="area.utility" />
         </Link>
         <Link class="tile fun ui-level-2" :to="area.fun.to">
-          <div class="text">
-            <Icon class="badge" :name="area.fun.icon" />
-            <h3 class="ui-heading">{{ area.fun.name }}<Icon class="go" name="arrow_up_right" /></h3>
-            <p>{{ area.fun.text }}</p>
-          </div>
+          <AreaText class="text" :area="area.fun" />
         </Link>
         <Link class="tile minecraft ui-level-2" :to="area.minecraft.to">
-          <div class="text">
-            <Icon class="badge" :name="area.minecraft.icon" />
-            <h3 class="ui-heading">{{ area.minecraft.name }}<Icon class="go" name="arrow_up_right" /></h3>
-            <p>{{ area.minecraft.text }}</p>
-          </div>
+          <AreaText class="text" :area="area.minecraft" />
           <i class="head" :style="{ backgroundImage: `url(${images.skin})` }"></i>
         </Link>
       </div>
@@ -136,7 +113,7 @@
     &:hover
       border-color: var(--ui-line-control)
 
-      .go
+      :deep(.go)
         fill: var(--ui-blue-text)
 
     &:focus-visible
@@ -146,34 +123,6 @@
   .text
     flex: 1
     min-width: 0
-
-  .badge
-    display: block
-    width: 40px
-    height: 40px
-    padding: var(--ui-space-2)
-    border-radius: var(--ui-radius)
-    background-color: var(--ui-blue-tint)
-    fill: var(--ui-blue-text)
-
-  h3
-    display: flex
-    align-items: center
-    gap: var(--ui-space-2)
-    margin: var(--ui-space-4) 0 0
-
-  p
-    margin: var(--ui-space-2) 0 0
-    color: var(--ui-text-muted)
-    font: var(--ui-type-body)
-    line-height: 1.55
-
-  .go
-    flex: none
-    width: 18px
-    height: 18px
-    fill: var(--ui-text-faint)
-    transition: fill var(--ui-speed)
 
   .wide
     align-items: center

@@ -4,13 +4,13 @@ import { plainText } from "../src/commands/text.js"
 import { featureColour, linkLabel, pathToFeature } from "../src/features/names.js"
 import { links } from "../src/frame/links.js"
 import { data, findCategory, findPage, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
+import { escape } from "../src/lib/messages.js"
+import { readJSON } from "./json.js"
 
 const origin = "https://wynem.com"
 const logo = "logo/logo.webp"
 const metaBlock = /<title>[^]*?<meta name="theme-color"[^>]*>/
 
-const readJSON = file => JSON.parse(fs.readFileSync(file, "utf-8"))
-const escape = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 const button = ({ label, href, to }, name = label) => ({ label: name, url: href ?? to })
 
 const colours = Object.fromEntries(Array.from(fs.readFileSync("src/kit/tokens.styl", "utf-8").matchAll(/--ui-(\w+): (#[0-9A-F]{6})$/gm), ([, name, hex]) => [name, hex]))

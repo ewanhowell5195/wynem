@@ -86,38 +86,26 @@
     margin: 0 12px -3px 0
     height: 1.15em
 
-  :deep(.heading1)
-    font-size: 24px
-    font-weight: 600
-    line-height: 33px
-    margin: 16px 0 8px
+  :deep(.heading1), :deep(.heading2), :deep(.heading3)
     display: block
+    margin: 16px 0 8px
+    font-weight: 600
     color: var(--dc-text)
 
     &:first-child:not(.spaced)
       margin-top: 0
+
+  :deep(.heading1)
+    font-size: 24px
+    line-height: 33px
 
   :deep(.heading2)
     font-size: 20px
-    font-weight: 600
     line-height: 27.5px
-    margin: 16px 0 8px
-    display: block
-    color: var(--dc-text)
-
-    &:first-child:not(.spaced)
-      margin-top: 0
 
   :deep(.heading3)
     font-size: 16px
-    font-weight: 600
     line-height: 22px
-    margin: 16px 0 8px
-    display: block
-    color: var(--dc-text)
-
-    &:first-child:not(.spaced)
-      margin-top: 0
 
   :deep(.small)
     display: block

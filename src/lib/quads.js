@@ -65,7 +65,7 @@ export function scaleArea(area, sx, sy) {
 
 export function moveArea(area, dx, dy, { width, height }) {
   const moved = isDistorted(area) ? area.coords.length : 2
-  const allowed = (delta, axis, size) => {
+  function allowed(delta, axis, size) {
     const values = area.coords.slice(0, moved).filter((e, i) => i % 2 === axis)
     return clamp(Math.round(delta), -size - Math.min(...values), size * 2 - Math.max(...values))
   }

@@ -15,6 +15,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../text.styl"
+
   .columns
     display: grid
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr))
@@ -33,10 +35,8 @@
     margin: 0
 
   .text :deep(p)
+    feature-text()
     margin: var(--ui-space-2) 0 0
-    color: var(--ui-text-soft)
-    font: var(--ui-type-large)
-    text-wrap: pretty
 
   @media (max-width: 1150px)
     .columns

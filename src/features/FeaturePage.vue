@@ -58,6 +58,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "./text.styl"
+
   .hero, .section
     display: grid
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
@@ -82,10 +84,9 @@
   h1
     margin: 0
 
-  p
+  .hero p, .text :deep(p)
+    feature-text()
     margin: var(--ui-space-3) 0 0
-    color: var(--ui-text-soft)
-    text-wrap: pretty
 
   .buttons
     display: flex
@@ -118,12 +119,6 @@
 
   h2
     margin: 0
-
-  .text :deep(p)
-    margin: var(--ui-space-3) 0 0
-    color: var(--ui-text-soft)
-    font: var(--ui-type-large)
-    text-wrap: pretty
 
   .example > :deep(h3)
     margin: var(--ui-space-8) 0 0

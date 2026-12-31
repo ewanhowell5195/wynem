@@ -96,7 +96,7 @@
     text-overflow: ellipsis
 
   .hint
-    margin-top: 8px
+    margin-top: var(--ui-space-2)
     color: var(--dc-text-faint)
     font: var(--ui-type-small)
 </style>

@@ -1,7 +1,5 @@
 export function parseString(str) {
-  return str.replace(/<command:(.+?)\|(.+?)>/g, '<code class="command prefix">e!$1</code><code class="command slash">/$2</code>')
-            .replace(/<commandlink:(.+?)\|.+?\|(.+?)>/g, '<a href="/commands/$1">$2</a>')
-            .replace(/```(?:[a-z]*\n)?((?:.|\n)+?)```\n?/g, (_, code) => `<div class="codeblock">${code.replace(/`/g, "´").replaceAll("[", "&#91;").trim()}</div>`)
+  return str.replace(/```(?:[a-z]*\n)?((?:.|\n)+?)```\n?/g, (_, code) => `<div class="codeblock">${code.replace(/`/g, "´").replaceAll("[", "&#91;").trim()}</div>`)
             .replace(/`((?:.|\n)+?)`/g, (_, code) => `<code class="inline-code">${code.replaceAll("[", "&#91;")}</code>`)
             .replace(/´/g, "`")
             .replace(/<@&(.+?)>/g, '<span class="ping role">@$1</span>')

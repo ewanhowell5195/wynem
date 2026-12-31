@@ -36,8 +36,8 @@
     flex-direction: column
     gap: 2px
     min-height: 0
-    margin: -4px calc(var(--ui-space-3) * -1)
-    padding: 4px var(--ui-space-3) var(--ui-space-6)
+    margin: calc(var(--ui-space-1) * -1) calc(var(--ui-space-3) * -1)
+    padding: var(--ui-space-1) var(--ui-space-3) var(--ui-space-6)
     overflow: hidden auto
     scrollbar-width: thin
 
