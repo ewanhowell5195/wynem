@@ -11,7 +11,7 @@
         ["Ends", "<t:31 January>", true],
         ["Prize", "<@&Builder>", true]
       ],
-      "image": "/assets/images/home/fjord.webp",
+      "image": "/assets/images/features/custom-embeds/title.webp",
       "buttons": [
         { "label": "Read the rules", "url": "https://ewanhowell.com/" }
       ]

@@ -102,7 +102,7 @@
       "wide": true,
       "band": true,
       "text": [
-        "Any image works. This one is a photo of a canyon."
+        "Any image works. This one is a carved pumpkin."
       ],
       "content": [
         {
@@ -110,7 +110,7 @@
           "contain": true,
           "items": [
             {
-              "image": "/assets/images/home/canyon.webp",
+              "image": "/assets/images/features/minecraft-skins/skinify_image.webp",
               "name": "Your image"
             },
             {

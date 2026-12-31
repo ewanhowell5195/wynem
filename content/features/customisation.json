@@ -8,7 +8,7 @@
       "colour": "#FE612C",
       "title": "Welcome to Ewan's Server!",
       "description": "Read the <#rules>, then choose your roles in <#roles>. If you need any help, use `w!help`.",
-      "image": "/assets/images/home/canyon.webp",
+      "image": "/assets/images/logo/ewan_banner.webp",
       "footer": ["This is what Wynem could look like in your server"]
     }
   },

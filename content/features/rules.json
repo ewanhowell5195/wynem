@@ -68,7 +68,7 @@
                     "author": ["Rules", "/assets/images/icons/logs.webp"],
                     "title": "Minecraft server rules",
                     "description": "## 1: No griefing\nLeave other people's builds alone.\n## 2: Ask before you borrow\nIf it is in someone else's chest, it is not yours.",
-                    "image": "/assets/images/home/canyon.webp",
+                    "image": "/assets/images/features/rules/title.webp",
                     "buttons": [
                       { "label": "Live map", "url": "https://ewanhowell.com/" }
                     ]
