@@ -19,15 +19,11 @@
 </template>
 
 <style lang="stylus" scoped>
-  .text
-    max-width: 100%
-    line-height: 22px
-    white-space: pre-wrap
-    overflow-wrap: anywhere
+  @import "../../discord/message.styl"
 
-    :deep(.emoji)
-      width: 22px
-      height: 22px
+  .text
+    message-text()
+    max-width: 100%
 
   .media
     max-width: 100%

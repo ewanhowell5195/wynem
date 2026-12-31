@@ -43,6 +43,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "./message.styl"
+
   .embed-container
     max-width: calc(100vw - 80px)
     margin-bottom: 24px
@@ -190,13 +192,7 @@
 
   .text-content
     margin-top: 0
-    line-height: 22px
-    white-space: pre-wrap
-    overflow-wrap: anywhere
-
-    :deep(.emoji)
-      width: 22px
-      height: 22px
+    message-text()
 
   .userless
     margin-top: -24px

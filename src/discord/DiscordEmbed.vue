@@ -27,6 +27,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "./message.styl"
+
   .embed-selects
     display: flex
     flex-direction: column
@@ -34,9 +36,5 @@
     max-width: 100%
 
   .embed-buttons
-    display: flex
-    max-width: 100%
-    margin-top: 8px
-    gap: 8px
-    flex-wrap: wrap
+    button-row()
 </style>

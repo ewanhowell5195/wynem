@@ -12,10 +12,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../../discord/message.styl"
+
   .row
-    display: flex
-    flex-wrap: wrap
-    gap: 8px
-    max-width: 100%
-    margin-top: 8px
+    button-row()
 </style>
