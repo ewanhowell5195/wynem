@@ -196,6 +196,24 @@ export const groups = [
       title: "Reply",
       description: "A bot reply to a user message"
     } }
+  ] },
+  { title: "Server invite", blocks: [
+    { type: "embed", data: {
+      content: "https://discord.com/invite/example",
+      invite: {
+        name: "Server name",
+        icon: "/assets/images/logo/logo.webp",
+        banner: "/assets/images/logo/wynem_banner.webp",
+        community: true,
+        online: "12",
+        members: "345",
+        established: "Jan 2025",
+        description: "The server's description"
+      }
+    } },
+    { type: "embed", data: {
+      invite: { name: "No banner, badge, or description", icon: "/assets/images/logo/ewan_large.webp", online: "12", members: "345", established: "Jan 2025" }
+    } }
   ] }
 ]
 

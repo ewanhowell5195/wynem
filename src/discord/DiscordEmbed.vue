@@ -2,6 +2,7 @@
   import { computed } from "vue"
   import MessageFrame from "./MessageFrame.vue"
   import EmbedCard from "./EmbedCard.vue"
+  import InviteCard from "./InviteCard.vue"
   import DiscordButton from "./DiscordButton.vue"
   import DiscordSelect from "./DiscordSelect.vue"
 
@@ -16,6 +17,7 @@
 
 <template>
   <MessageFrame :data="data" :outline="outline">
+    <InviteCard v-if="data.invite" :data="data.invite" />
     <EmbedCard v-for="embed of embeds" :data="embed" />
     <div v-if="selects.length" class="embed-selects">
       <DiscordSelect v-for="select of selects" :data="select" />

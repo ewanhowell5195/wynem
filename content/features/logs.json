@@ -139,12 +139,12 @@
                     "thumbnail": "/assets/images/home/chat/lianecx.webp",
                     "fields": [
                       ["Creator", "<@Lianecx>"],
-                      ["Link", "https://discord.gg/wynem"],
+                      ["Link", "https://discord.gg/pkRxtGw"],
                       ["Channel", "<#general>"],
                       ["Length", "7 days"],
                       ["Max uses", "10"]
                     ],
-                    "footer": ["wynem"],
+                    "footer": ["pkRxtGw"],
                     "timestamp": "Today at 12:34"
                   }
                 }

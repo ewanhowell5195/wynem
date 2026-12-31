@@ -6,7 +6,7 @@
     "data": {
       "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "server invites" },
       "author": ["Server invites", "/assets/images/icons/discord.webp"],
-      "description": "[Blockbench](https://discord.gg/blockbench)\n[Building Team](/)\n[Dokustash](https://discord.gg/dokustash)\n[Event Server](/)\n[Mapmakers](/)\n[Minecraft Server](/)\n[Mod Testing](/)\n[Pack Development](/)\n[Photography Club](/)\n[Wynem](https://discord.gg/wynem)"
+      "description": "[Blockbench](https://discord.gg/blockbench)\n[Building Team](/)\n[Dokustash](https://discord.gg/dokustash)\n[Event Server](/)\n[Ewan's Server](https://discord.gg/pkRxtGw)\n[Mapmakers](/)\n[Minecraft Server](/)\n[Mod Testing](/)\n[Photography Club](/)\n[Resource Pack Development](https://discord.gg/BBRcuWgEvR)"
     }
   },
   "sections": [
@@ -38,7 +38,17 @@
           "type": "embed",
           "data": {
             "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server invites" },
-            "content": "https://discord.com/invite/blockbench"
+            "content": "https://discord.com/invite/pkRxtGw",
+            "invite": {
+              "name": "Ewan's Server",
+              "icon": "/assets/images/logo/ewan_large.webp",
+              "banner": "/assets/images/logo/ewan_banner.webp",
+              "community": true,
+              "online": "1,036",
+              "members": "5,117",
+              "established": "Jul 2020",
+              "description": "This server is for the resource packs by Ewan Howell, as well as the Wynem Discord bot."
+            }
           }
         }
       ],
