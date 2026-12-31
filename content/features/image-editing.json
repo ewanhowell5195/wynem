@@ -1,5 +1,4 @@
 {
-  "images": ["features/image-editing/gradientmap.webp", "features/image-editing/neon.webp", "features/image-editing/waaw.webp", "features/image-editing/radialblur.webp"],
   "link": { "label": "View the commands", "to": "/commands/images" },
   "demo": {
     "type": "components",

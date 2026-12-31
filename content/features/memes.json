@@ -1,5 +1,4 @@
 {
-  "images": ["features/memes/birthday.webp", "features/memes/changemymind.webp", "features/memes/sneak.webp", "features/memes/certified.webp"],
   "link": { "label": "View the commands", "to": "/commands/images/imagefun" },
   "demo": {
     "type": "components",

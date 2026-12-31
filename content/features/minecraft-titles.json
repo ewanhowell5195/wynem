@@ -1,5 +1,4 @@
 {
-  "images": ["features/minecraft-titles/cherry.webp"],
   "link": { "label": "View the command", "to": "/commands/minecrafttitlegenerator" },
   "demo": {
     "type": "components",

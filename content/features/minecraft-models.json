@@ -1,5 +1,4 @@
 {
-  "images": ["features/minecraft-models/panda.webp", "features/minecraft-models/bee.webp", "features/minecraft-models/chest.webp", "features/minecraft-models/allay.webp"],
   "link": { "label": "View the command", "to": "/commands/rendermodel" },
   "demo": {
     "type": "components",

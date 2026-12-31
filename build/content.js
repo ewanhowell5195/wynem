@@ -33,7 +33,7 @@ const buildGuide = ({ intro, sections }) => ({
   sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
 })
 
-const buildFeature = ({ demo, images, sections, ...feature }) => Object.assign(feature, { demo: [].concat(demo), sections: sections.map(buildSection) })
+const buildFeature = ({ demo, sections, ...feature }) => Object.assign(feature, { demo: [].concat(demo), sections: sections.map(buildSection) })
 
 function buildGuideList(guides) {
   return guides.map(({ preview, ...guide }) => {

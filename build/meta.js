@@ -27,7 +27,7 @@ const pages = {
     title: "Features",
     description: "See what Wynem can do in your server",
     icon: "star",
-    images: ["embeds/features.webp"]
+    image: "embeds/features.webp"
   },
   "/guides": { title: "Guides", description: "Learn more about using Wynem", icon: "document" },
   "/dashboard": { title: "Dashboard", description: "Manage Wynem in your servers", icon: "settings" },
@@ -40,13 +40,13 @@ const pages = {
 function featurePage(id) {
   const feature = readJSON("content/features.json").find(feature => feature.id === id)
   if (!feature) return
-  const { images, link } = readJSON(`content/features/${id}.json`)
+  const { link } = readJSON(`content/features/${id}.json`)
   return {
     title: feature.name,
     description: feature.description,
     icon: feature.icon,
     colour: featureColour(feature),
-    images,
+    image: `embeds/features/${id}.webp`,
     buttons: [{ label: "Open", url: pathToFeature(id) }, { label: linkLabel(link), url: link.to }]
   }
 }
@@ -83,7 +83,7 @@ export function resolvePage(pathname) {
   const page = pages[pathname] ?? (type === "features" ? featurePage(id) : type === "guides" ? guidePage(id) : /^\/commands(\/|$)/.test(pathname) ? commandsPage(pathname) : undefined)
   if (!page) return
   const thumbnail = page.icon ? `embeds/${page.colour ?? "blue"}_${page.icon}.webp` : logo
-  for (const image of [thumbnail].concat(page.images ?? [])) {
+  for (const image of [thumbnail].concat(page.image ?? [])) {
     if (!fs.existsSync(`public/assets/images/${image}`)) throw new Error(`The embed for ${pathname} needs public/assets/images/${image}`)
   }
   return Object.assign({ pageTitle: pathname === "/" ? page.title : `${page.title} - Wynem`, buttons: [{ label: "Open", url: pathname }] }, page, {
@@ -102,11 +102,11 @@ export function listPages() {
   return Object.keys(pages).concat(content, "/commands", contextCommands.path, listCategories(data.value.categories), Object.keys(data.value.commands).map(pathToCommand))
 }
 
-function componentEmbed({ title, description, note, thumbnail, images, buttons, colour }, base) {
-  const image = file => ({ media: { url: `${base}/assets/images/${file}` } })
+function componentEmbed({ title, description, note, thumbnail, image, buttons, colour }, base) {
+  const media = file => ({ media: { url: `${base}/assets/images/${file}` } })
   const text = [`## ${title}\n${description}`].concat(note ?? []).map(content => ({ type: 10, content }))
-  const components = [{ type: 9, components: text, accessory: Object.assign({ type: 11 }, image(thumbnail)) }]
-  if (images) components.push({ type: 12, items: images.map(image) })
+  const components = [{ type: 9, components: text, accessory: Object.assign({ type: 11 }, media(thumbnail)) }]
+  if (image) components.push({ type: 12, items: [media(image)] })
   components.push({ type: 1, components: buttons.map(({ label, url }) => ({ type: 2, style: 5, label, url: url.startsWith("/") ? base + url : url })) })
   const json = JSON.stringify({ component: { type: 17, accent_color: parseInt(colour.slice(1), 16), components } }).replace(/</g, "\\u003c")
   if (Buffer.byteLength(json) > 3000) throw new Error(`The embed for "${title}" is ${Buffer.byteLength(json)} bytes, over Discord's 3000 byte limit`)
@@ -115,7 +115,7 @@ function componentEmbed({ title, description, note, thumbnail, images, buttons, 
 
 export function renderPage(template, page, base = origin) {
   if (!metaBlock.test(template)) throw new Error("index.html has no title and theme-color tags to replace")
-  const image = `${base}/assets/images/${page.images?.[0] ?? page.thumbnail}`
+  const image = `${base}/assets/images/${page.image ?? page.thumbnail}`
   const description = escape(plainText(page.description).replace(/\n/g, " "))
   const tags = [
     `<title>${escape(page.pageTitle)}</title>`,
@@ -128,7 +128,7 @@ export function renderPage(template, page, base = origin) {
     `<meta property="og:title" content="${escape(page.pageTitle)}">`,
     `<meta property="og:description" content="${description}">`,
     `<meta property="og:image" content="${image}">`,
-    `<meta name="twitter:card" content="${page.images ? "summary_large_image" : "summary"}">`,
+    `<meta name="twitter:card" content="${page.image ? "summary_large_image" : "summary"}">`,
     `<meta name="theme-color" content="${page.colour}">`,
     `<script id="discord:component-embed" type="application/json">${componentEmbed(page, base)}</script>`
   ]
