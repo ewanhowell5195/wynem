@@ -28,7 +28,7 @@
       </div>
       <div class="embed-content">
         <div class="name-row">
-          <div class="name" :style="{ color: data.colour }">{{ data.username ?? "Wynem" }}</div>
+          <div class="name" :style="{ color: data.nameColour }">{{ data.username ?? "Wynem" }}</div>
           <div v-if="data.tag !== false" class="tag">
             <Icon v-if="!data.tag" name="check-bold" />
             <div>{{ data.tag ?? "APP" }}</div>

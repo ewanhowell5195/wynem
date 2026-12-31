@@ -1,4 +1,5 @@
 <script setup>
+  import Markdown from "./Markdown.vue"
   import MessageFrame from "./MessageFrame.vue"
 
   defineProps({
@@ -8,8 +9,8 @@
 </script>
 
 <template>
-  <MessageFrame class="message-container" :data="{ username: data.name, avatar: data.image, colour: data.colour, tag: false, time: data.time, reply: data.reply }" :outline="outline">
-    <div class="message">{{ data.message }}</div>
+  <MessageFrame class="message-container" :data="{ username: data.name, avatar: data.image, nameColour: data.colour, tag: false, time: data.time, reply: data.reply }" :outline="outline">
+    <Markdown class="message" :text="data.message" />
   </MessageFrame>
 </template>
 

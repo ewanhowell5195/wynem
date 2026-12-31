@@ -17,7 +17,7 @@
 </script>
 
 <template>
-  <MessagePanel :data="{ username: current.name, colour: nameColour }">
+  <MessagePanel :data="{ username: current.name, nameColour }">
     <template #avatar><WynemAvatar class="avatar" :avatar="avatar" /></template>
     <EmbedCard :data="{ title: 'Hello!', description: 'This is how I look in this server. The bar down the side is the embed colour.', colour }" />
   </MessagePanel>

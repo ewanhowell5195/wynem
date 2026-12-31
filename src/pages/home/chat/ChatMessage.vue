@@ -13,7 +13,7 @@
 </script>
 
 <template>
-  <MessageFrame v-if="entry.author" class="entry" :data="{ username: entry.author.name, avatar: entry.author.avatar, colour: 'var(--dc-text)', tag: false, time: entry.time }">
+  <MessageFrame v-if="entry.author" class="entry" :data="{ username: entry.author.name, avatar: entry.author.avatar, nameColour: 'var(--dc-text)', tag: false, time: entry.time }">
     <Markdown class="text" untrusted :text="entry.text" :placeholders="placeholders" />
   </MessageFrame>
   <DiscordComponents v-else-if="entry.components" class="entry" :data="{ topLevel: true, components: entry.components, time: entry.time, command: entry.command, reply: entry.reply }" />

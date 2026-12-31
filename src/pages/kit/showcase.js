@@ -167,6 +167,7 @@ export const groups = [
   { title: "Identities", blocks: [
     { type: "embed", data: {
       username: "Wynem - Server logs",
+      nameColour: "var(--dc-text)",
       tag: "APP",
       description: "A webhook message, plain APP tag with no verified tick"
     } },
