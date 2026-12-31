@@ -1,0 +1,90 @@
+{
+  "link": { "to": "/dashboard/messages" },
+  "commands": "/commands/toggleghostpingnotices",
+  "demo": [
+    {
+      "type": "message",
+      "data": {
+        "name": "Ewan",
+        "colour": "#D14949",
+        "image": "/assets/images/logo/ewan.webp",
+        "message": "Did somebody just ping me?"
+      }
+    },
+    {
+      "type": "embed",
+      "data": {
+        "colour": "#DD2E44",
+        "author": ["Ghost ping!", "/assets/images/icons/warning_red.webp"],
+        "description": "A wild ghost ping appeared! <@Ewan> was pinged by <@Lianecx>"
+      }
+    },
+    {
+      "type": "message",
+      "data": {
+        "name": "Lianecx",
+        "colour": "#4F9CF0",
+        "image": "/assets/images/home/chat/lianecx.webp",
+        "message": "Oh no, it told on me"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "When it tells you",
+      "wide": true,
+      "text": [],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Deleted messages", "When a message is deleted up to 10 minutes after it pinged you"],
+            ["Edited messages", "When your name is taken out of a message that pinged you"],
+            ["Not for moderators", "They can ping someone and delete it, or delete other people's messages, without setting it off"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Everyone is included",
+      "text": [
+        "If a message pinged several people or a role, one notice covers all of them."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#DD2E44",
+            "author": ["Ghost ping!", "/assets/images/icons/warning_red.webp"],
+            "description": "A ping ninja strikes again! <@Ewan>, <@Lianecx>, and <@CCCode> were pinged by <@unmoo>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Keep a record of it",
+      "text": [
+        "Turn on the ghost ping [log](/features/logs) to find out who keeps doing it. It works even if the notices are turned off."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "username": "Wynem - Server logs",
+            "nameColour": "var(--dc-text)",
+            "tag": "APP",
+            "colour": "#DD2E44",
+            "author": ["Ghost ping detected", "/assets/images/icons/warning_red.webp"],
+            "fields": [
+              ["Channel", "<#general>"],
+              ["Pinger", "<@unmoo>"],
+              ["Pinged", "<@Ewan>, <@Lianecx>, <@CCCode>"]
+            ],
+            "timestamp": "Today at 12:34"
+          }
+        }
+      ]
+    }
+  ]
+}

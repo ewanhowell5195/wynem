@@ -28,6 +28,8 @@ const buildGuide = ({ intro, sections }) => ({
   sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
 })
 
+const buildFeature = ({ sections = [], ...feature }) => Object.assign(feature, { sections: sections.map(({ name, wide, text, content }) => ({ name, wide, text: text.map(buildBlock), content: content.map(buildBlock) })) })
+
 function buildGuideList(guides) {
   return guides.map(({ preview, ...guide }) => {
     const file = path.resolve(`content/guides/${guide.id}.json`)
@@ -37,7 +39,7 @@ function buildGuideList(guides) {
   })
 }
 
-const builders = { "guides.json": buildGuideList, guides: buildGuide }
+const builders = { "guides.json": buildGuideList, guides: buildGuide, features: buildFeature }
 
 function checkIndex(name) {
   const ids = JSON.parse(fs.readFileSync(`content/${name}.json`, "utf-8")).map(({ id }) => id)
@@ -54,9 +56,10 @@ export default function content() {
     enforce: "pre",
     buildStart() {
       checkIndex("guides")
+      checkIndex("features")
     },
     transform: {
-      filter: { id: /\/content\/(guides\.json|guides\/[^/]+\.json)$/ },
+      filter: { id: /\/content\/(guides\.json|(guides|features)\/[^/]+\.json)$/ },
       handler(text, id) {
         const build = builders[path.basename(id)] ?? builders[path.basename(path.dirname(id))]
         return { code: JSON.stringify(build.call(this, JSON.parse(text))), map: null }

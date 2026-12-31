@@ -1,0 +1,77 @@
+{
+  "link": { "to": "/dashboard/community" },
+  "commands": "/commands/server/artchives",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "content": "By <@Ewan>",
+      "author": ["ewan - Click here to open", "/assets/images/logo/ewan.webp", "/"],
+      "description": "My GLaDOS model!",
+      "image": "/assets/images/features/glados.webp",
+      "footer": ["Submit your own using /server artchive submit"],
+      "buttons": [
+        { "emoji": "bin", "style": "red" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Show off what your members make",
+      "wide": true,
+      "text": [
+        "Collect art, photos, builds, or screenshots, without conversations getting in the way."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Up to 4 images", "They are kept together in one post"],
+            ["A description", "Members can say what it is and how they made it"],
+            ["A delete button", "It works for your moderators, and for the member who posted it"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Submit from any channel",
+      "text": [
+        "Members do not have to be able to talk in the Artchive. Wynem posts it there for them."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server artchive submit" },
+            "title": "Image submitted",
+            "description": "The image was successfully added to the Artchive",
+            "buttons": [
+              { "label": "Jump to submission", "url": "/" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "It does not have to be art",
+      "text": [
+        "The name is only a suggestion. It works just as well for a photography or building server."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "content": "By <@Lianecx>",
+            "author": ["lianecx - Click here to open", "/assets/images/home/chat/lianecx.webp", "/"],
+            "description": "I nearly dropped my phone in this waterfall",
+            "image": "/assets/images/home/waterfall.webp",
+            "footer": ["Submit your own using /server artchive submit"],
+            "buttons": [
+              { "emoji": "bin", "style": "red" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

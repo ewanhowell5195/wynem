@@ -1,0 +1,95 @@
+{
+  "link": {
+    "to": "/dashboard/join-messages"
+  },
+  "commands": "/commands/server/joinmessages",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "author": ["Member joined", "/assets/images/logo/logo.webp"],
+      "description": "<@Ewan> joined the server!",
+      "fields": [
+        ["Account creation date", "<t:18 May 2025>", true]
+      ],
+      "image": "/assets/images/features/join-messages/join.webp"
+    }
+  },
+  "sections": [
+    {
+      "name": "Write your own message",
+      "wide": true,
+      "text": [
+        "Use placeholders to put the member's name, the server's name, and more in the message. They work in join messages, leave messages, and DMs."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["`{{user}}`", "Ping the user"],
+            ["`{{username}}`", "The user's username"],
+            ["`{{name}}`", "The user's display name"],
+            ["`{{server}}`", "The server name"],
+            ["`{{owner}}`", "Ping the server owner"],
+            ["`{{bot}}`", "Ping Wynem"],
+            ["`{{time}}`", "The current time"],
+            ["`{{date}}`", "The current date"],
+            ["`{{banappeal}}`", "The server's ban appeal link"],
+            ["`{{prefix}}`", "Wynem's prefix in the server"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Use your own background",
+      "text": [
+        "Add any image, and Wynem puts the message and the member's avatar on top of it. The ring around the avatar matches their status when they join."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "author": ["Member joined", "/assets/images/logo/logo.webp"],
+            "description": "<@Ewan> joined the server!",
+            "fields": [
+              ["Account creation date", "<t:18 May 2025>", true]
+            ],
+            "image": "/assets/images/features/join-messages/join_custom.webp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Say goodbye when someone leaves",
+      "text": [
+        "Leave messages have their own channel, message, and background, so they do not have to match your join messages."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "author": ["Member left", "/assets/images/logo/logo.webp"],
+            "description": "<@Ewan> left the server!",
+            "image": "/assets/images/features/join-messages/leave.webp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Send new members a DM",
+      "text": [
+        "Tell people where to start as soon as they join. A DM has room for up to 1,024 characters, so you can point them to your rules, roles, and channels."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "title": "Welcome to Ewan's Server",
+            "description": "Hi Ewan, thanks for joining!\n\nPlease read the <#rules> before you start chatting, then choose your roles in <#roles>. If you get stuck, ask in <#help> and somebody will give you a hand.",
+            "thumbnail": "/assets/images/home/chat/ewan.webp"
+          }
+        }
+      ]
+    }
+  ]
+}

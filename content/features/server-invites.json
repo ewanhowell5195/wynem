@@ -1,0 +1,47 @@
+{
+  "link": { "to": "/dashboard/invites" },
+  "commands": "/commands/server/serverinvites",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/server invites" },
+      "author": ["Server invites", "/assets/images/icons/discord.webp"],
+      "description": "[Blockbench](https://discord.gg/blockbench)\n[Building Team](/)\n[Dokustash](https://discord.gg/dokustash)\n[Event Server](/)\n[Mapmakers](/)\n[Minecraft Server](/)\n[Mod Testing](/)\n[Pack Development](/)\n[Photography Club](/)\n[Wynem](https://discord.gg/wynem)"
+    }
+  },
+  "sections": [
+    {
+      "name": "Always have the right link",
+      "wide": true,
+      "text": [
+        "Save up to 15 invites, for your partners, your other servers, or your friends."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Checked when you add it", "Wynem makes sure that the invite works before it is saved"],
+            ["Easy to remember", "Members ask for a server by the name you give it"],
+            ["Open to everyone", "Any member can use the list, and only your team can change it"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Send one by its name",
+      "text": [
+        "Discord shows the invite in full, with the server's icon and a button to join."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server invites" },
+            "content": "https://discord.com/invite/blockbench"
+          }
+        }
+      ]
+    }
+  ]
+}

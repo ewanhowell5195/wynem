@@ -1,0 +1,95 @@
+{
+  "link": { "label": "View the command", "to": "/commands/minecrafttexture" },
+  "commands": "/commands/minecraft/resourcepacks",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft resourcepacks texture" },
+      "title": "steve.png",
+      "fields": [
+        ["Version", "`1.20.4`", true],
+        ["Resolution", "`64x64`", true]
+      ],
+      "image": "/assets/images/home/steve_large.webp",
+      "thumbnail": "/assets/images/home/steve.webp"
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose where it comes from",
+      "wide": true,
+      "text": [
+        "Use any version from the Minecraft launcher, or the name of a resource pack."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["`1.20.4`", "A version number"],
+            ["`latest`", "The newest release"],
+            ["`snapshot`", "The newest snapshot"],
+            ["`bedrock`", "The newest Bedrock release"],
+            ["`preview`", "The newest Bedrock preview"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Use them in image commands",
+      "text": [
+        "Write `texture:diamond_ore` where an image command asks for an image. Add a version to the end, such as `texture:steve:1.20.4`, to choose which one."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/imagecompositing gallery" },
+            "topLevel": true,
+            "components": [
+              {
+                "type": "image",
+                "url": "/assets/images/features/minecraft-textures/gallery.webp"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Look inside resource packs",
+      "text": [
+        "Wynem keeps the packs up to date by itself. If yours is missing, you can [submit it on GitHub](https://github.com/ewanhowell5195/WynemResourcePacks)."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "stacked",
+          "items": [
+            ["Faithful", "`faithful_32x` `faithful_64x`"],
+            ["Dokucraft", "`dokucraft_light` `dokucraft_dark` `dokucraft_high` `dokucraft_dwarven`"],
+            ["Smaller than normal", "`f8thful` `4thful`"],
+            ["Something different", "`barely_default` `mspainted` `ice_cream` `faithless`"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get more than textures",
+      "text": [
+        "These use the same versions and resource packs."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "stacked",
+          "items": [
+            ["[Blocks](/commands/minecraftblock)", "See any block as a 3D render"],
+            ["[Items](/commands/minecraftitem)", "See an item the way it looks in your inventory"],
+            ["[Game files](/commands/minecraftassets)", "Download all of the files for a version"]
+          ]
+        }
+      ]
+    }
+  ]
+}

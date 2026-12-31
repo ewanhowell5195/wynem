@@ -1,6 +1,7 @@
 import { nextTick, ref } from "vue"
 import { createRouter, createWebHistory } from "vue-router"
 import * as legacy from "./legacy/router.js"
+import { features, loadFeature, pathToFeature } from "./features/features.js"
 import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
 import { analytics } from "./lib/visits.js"
@@ -54,11 +55,16 @@ const pages = [
     meta: { title: "Terms of Service - Wynem", frame: true }
   },
   {
+    path: "/features",
+    component: () => import("./pages/features.vue"),
+    meta: { title: "Features - Wynem", frame: true }
+  },
+  {
     path: "/guides",
     component: () => import("./pages/guides.vue"),
     meta: { title: "Guides - Wynem", frame: true }
   }
-].concat(contentPages(guides, pathToGuide, loadGuide))
+].concat(contentPages(features, pathToFeature, loadFeature), contentPages(guides, pathToGuide, loadGuide))
 
 const kit = import.meta.env.DEV ? [
   { path: "/kit", component: () => import("./pages/kit/index.vue"), meta: { title: "UI kit - Wynem" } },

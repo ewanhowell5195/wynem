@@ -1,0 +1,100 @@
+{
+  "link": { "to": "/dashboard/button-roles" },
+  "commands": "/commands/server/roles",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "title": "Button roles!",
+      "fields": [
+        ["Wynem Notices", "For updates and notices about Wynem"],
+        ["Pack Announcements", "For whenever I update or release a resource pack"],
+        ["Events", "For building competitions and movie nights"],
+        ["Beta Testers", "For early versions of my packs that need testing"]
+      ],
+      "footer": ["Use the buttons below to apply the roles to yourself"],
+      "buttons": [
+        { "label": "Wynem Notices", "emoji": "wynem", "style": "blue" },
+        { "label": "Pack Announcements", "emoji": "grass", "style": "green" },
+        { "label": "Events", "emoji": "star", "style": "blue" },
+        { "label": "Beta Testers", "emoji": "wrench" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Three types of button",
+      "wide": true,
+      "text": [
+        "Mix them however you like on the same message."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Normal", "Members can add and remove the role whenever they want"],
+            ["Binding", "Once a member has the role, they cannot remove it"],
+            ["Unique", "Members can only have one of the unique roles from the message"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Let members choose a colour",
+      "text": [
+        "Unique buttons are good for colour, team, or region roles. When a member chooses another one, the old one is removed."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "title": "Choose your colour",
+            "description": "You can come back and change it at any time.",
+            "buttons": [
+              { "label": "Red", "style": "red" },
+              { "label": "Green", "style": "green" },
+              { "label": "Blue", "style": "blue" },
+              { "label": "Grey" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Have members accept your rules",
+      "text": [
+        "Use a binding button to give access to the rest of the server."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#43B481",
+            "title": "One last thing",
+            "description": "Press the button once you have read the rules, and the rest of the server will open up.",
+            "buttons": [
+              { "label": "I have read the rules", "emoji": "checkbox", "style": "green" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Write the message yourself",
+      "text": [
+        "Wynem can make an embed that lists your roles, or you can write your own. You can also send the buttons with no embed at all."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "buttons": [
+              { "label": "Resource pack updates", "emoji": "grass", "style": "green" },
+              { "label": "Events", "emoji": "star", "style": "blue" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

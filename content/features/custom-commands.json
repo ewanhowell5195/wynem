@@ -1,0 +1,129 @@
+{
+  "link": { "to": "/dashboard/custom-commands" },
+  "commands": "/commands/bot/commands/customcommands",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/customcommand" },
+      "colour": "#43B481",
+      "title": "Join the Minecraft server",
+      "thumbnail": "/assets/images/emojis/grass.webp",
+      "description": "Everyone is welcome! You do not need to ask, but please read the rules before you start building.",
+      "fields": [
+        ["Address", "`play.example.com`", true],
+        ["Version", "`26.2`", true],
+        ["Bedrock port", "`19132`"],
+        ["Need help?", "Ask in <#minecraft>, or ping <@&Server Staff>"]
+      ],
+      "footer": ["The world is backed up every night"],
+      "buttons": [
+        { "label": "How to join", "url": "https://example.com" },
+        { "label": "Live map", "url": "https://example.com" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose what it does",
+      "wide": true,
+      "text": [
+        "Your server can have up to 25 custom commands, and each one can have up to 10 other names."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Send a message", "It can include the member's name, the date, and other placeholders"],
+            ["Send an embed", "Made with the same builder as [custom embeds](/features/custom-embeds)"],
+            ["Send link buttons", "Up to 25 in one message"],
+            ["Edit an image", "Put someone's image into your own template"],
+            ["Run your own code", "For anything that the other types cannot do"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Make your own image commands",
+      "text": [
+        "Choose a background, then where the image goes on it. You can rotate it, stretch it to fit a shape, or put it behind the background, and use up to 3 images at once."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
+            "topLevel": true,
+            "components": [
+              {
+                "type": "image",
+                "url": "/assets/images/features/custom-commands/wanted.webp"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Write your own code",
+      "text": [
+        "Write some JavaScript, and Wynem runs it when somebody uses the command. [The custom code guide](/guides/custom-code) shows you how."
+      ],
+      "content": [
+        {
+          "type": "code",
+          "code": [
+            "const answers = [\"Yes\", \"No\", \"Maybe\", \"Ask again later\"]",
+            "answers[Math.floor(Math.random() * answers.length)]"
+          ]
+        },
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
+            "components": [
+              "Ask again later"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Copy one that you like",
+      "text": [
+        "Take a custom command from another server or person, and change it however you want."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig customcommands steal" },
+            "components": [
+              "## Custom command stolen\nThe custom command `wanted` was successfully stolen from <@Lianecx>\n\nYou have `24` custom command slots remaining"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Keep some for yourself",
+      "text": [
+        "You can have 25 personal commands that only you can use, and they work in every server that Wynem is in."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/personalcommand run" },
+            "title": "My links",
+            "description": "Everything I make is in one place.",
+            "buttons": [
+              { "label": "Website", "url": "https://ewanhowell.com" },
+              { "label": "Resource packs", "url": "https://ewanhowell.com/resourcepacks/" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "link": { "to": "/dashboard/moderation" },
+  "commands": "/commands/setautoban",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "username": "Wynem - Server logs",
+      "nameColour": "var(--dc-text)",
+      "tag": "APP",
+      "colour": "#FEE75C",
+      "author": ["Compromised member removed", "/assets/images/icons/warning_yellow.webp"],
+      "thumbnail": "/assets/images/avatars/theannoying.webp",
+      "fields": [
+        ["Member", "<@TheAnnoying> - `theannoying`"],
+        ["Roles they had", "<@&Minecrafter>, <@&Member>"],
+        ["Source", "Auto-ban channel"],
+        ["Total warnings", "0", true],
+        ["Total timeouts", "0", true]
+      ],
+      "footer": ["524928454937626624"],
+      "timestamp": "Today at 12:34"
+    }
+  },
+  "sections": [
+    {
+      "name": "Two kinds of trap",
+      "wide": true,
+      "text": [
+        "Use one of them, or both. Moderators never set them off."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["A channel", "Anyone who sends a message in it is removed. Name it something like \"do-not-talk-here\", so your members know to stay away"],
+            ["A role", "Anyone who is given it is removed. Use it for an answer in your server's onboarding that no real person would choose"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scam bots give themselves away",
+      "text": [
+        "A hacked account usually sends the same message in every channel it can find, so it will find your trap too."
+      ],
+      "content": [
+        {
+          "type": "message",
+          "data": {
+            "name": "TheAnnoying",
+            "colour": "#E67E22",
+            "image": "/assets/images/avatars/theannoying.webp",
+            "message": "<@everyone> Free Nitro giveaway! Claim it quickly before it expires!"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Real people can come back",
+      "text": [
+        "Their messages from the last 8 hours are deleted, and they get a DM about their account. They are not left banned, so they can rejoin once it is secure."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#FEE75C",
+            "author": ["Account security alert", "/assets/images/icons/warning_yellow.webp"],
+            "title": "Potential compromise detected!",
+            "description": "You were removed from the server `Ewan's Server` because your account appears to be compromised. Please update your password immediately and review your connected applications for any suspicious activity."
+          }
+        }
+      ]
+    }
+  ]
+}

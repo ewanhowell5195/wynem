@@ -1,29 +1,25 @@
 <script setup>
-  import { computed } from "vue"
+  import Icon from "../../../components/Icon.js"
   import Link from "../../../components/Link.vue"
   import Button from "../../../kit/Button.vue"
+  import { featureColour, featureGroups, pathToFeature } from "../../../features/features.js"
   import SectionHead from "../SectionHead.vue"
-  import { useFeatures } from "../features.js"
-
-  const all = useFeatures()
-  const features = computed(() => all.value.filter(feature => feature.id !== "reminders"))
-  const groups = computed(() => Array.from(new Set(features.value.map(feature => feature.category))).map(name => ({ name, features: features.value.filter(feature => feature.category === name) })))
 </script>
 
 <template>
   <section class="home-section">
     <div class="frame-column">
       <div class="top">
-        <SectionHead title="And a lot more" text="Each feature has its own page that explains what it does and how to use it." />
+        <SectionHead title="And a lot more" text="Each feature has its own page that shows you what you can do with it." />
         <Button secondary to="/features">View all features</Button>
       </div>
       <div class="groups">
-        <div v-for="group in groups" :key="group.name" class="group">
+        <div v-for="group in featureGroups" :key="group.name" class="group">
           <h3><span>{{ group.name }}</span><i>{{ group.features.length }}</i></h3>
           <ul>
             <li v-for="feature in group.features" :key="feature.id">
-              <Link class="feature" :to="`/features/${feature.id}`">
-                <img :src="`/assets/images/${feature.icon}.webp`" alt="">
+              <Link class="feature" :to="pathToFeature(feature.id)">
+                <Icon :name="feature.icon" :style="{ fill: `var(--ui-${featureColour(feature)}-text)` }" />
                 <span>{{ feature.name }}</span>
               </Link>
             </li>
@@ -101,7 +97,7 @@
       outline: none
       box-shadow: 0 0 0 3px var(--ui-blue-ring)
 
-    img
+    svg
       flex: none
       width: 20px
       height: 20px

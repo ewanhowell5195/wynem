@@ -1,0 +1,69 @@
+{
+  "link": { "to": "/dashboard/moderation" },
+  "commands": "/commands/moderation/bans",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "author": ["Banned", "/assets/images/icons/ban.webp"],
+      "title": "You have been banned from `Wynem and friends`",
+      "fields": [
+        ["Reason", "Advertising your own server in DMs, after being asked to stop"]
+      ],
+      "footer": ["It is recommended to wait at least a week before making a ban appeal"],
+      "buttons": [
+        { "label": "Appeal ban", "url": "https://example.com/banappeal" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Where people can find the link",
+      "wide": true,
+      "text": [
+        "Use a form, your own website, or an invite to a server just for appeals."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["In their ban DM", "Members get an \"Appeal ban\" button when they are banned with Wynem"],
+            ["In your server", "Anyone can look it up and pass it on to a friend"],
+            ["In your own messages", "Write `{{banappeal}}` in a message, and Wynem swaps it for the link"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Let members look it up",
+      "text": [
+        "Banned people often ask a friend who is still in the server. This gives their friend an answer."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server banappeal" },
+            "author": ["Ban appeal link", "/assets/images/icons/ban.webp"],
+            "description": "Server ban appeal link: https://example.com/banappeal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add it to your own messages",
+      "text": [
+        "The placeholder works in embeds, join messages, and custom commands. If the link ever changes, you only have to change it once."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "title": "Before you go",
+            "description": "If you have been banned and think it was a mistake, you can appeal at https://example.com/banappeal\n\nAppeals are read every weekend, so please be patient."
+          }
+        }
+      ]
+    }
+  ]
+}

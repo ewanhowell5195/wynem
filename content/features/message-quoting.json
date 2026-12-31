@@ -1,0 +1,85 @@
+{
+  "link": { "to": "/dashboard/messages" },
+  "commands": "/commands/quotemessage",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/911224713169211412/1090728442059771904" },
+      "author": ["Message sent by Lianecx", "/assets/images/icons/quote.webp", "/"],
+      "thumbnail": "/assets/images/home/chat/lianecx.webp",
+      "description": "We walked for four hours to see this!",
+      "image": "/assets/images/home/waterfall.webp",
+      "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+      "timestamp": "Today at 12:34",
+      "buttons": [
+        { "label": "Jump", "url": "/" },
+        { "emoji": "bin", "style": "red" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "More than just text",
+      "wide": true,
+      "text": [
+        "Wynem can quote up to 10 links from the same message. Messages from NSFW channels are never shown in other channels."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Images", "The image is shown in full"],
+            ["Files", "You get a link to download them"],
+            ["Embeds", "They are copied under the quote"],
+            ["Stickers", "Their names are listed"],
+            ["Forum posts", "The title and first message are shown"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Quote from the right-click menu",
+      "text": [
+        "Right-click a message, then choose Apps and Quote Message. This also works in servers that Wynem is not in."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "Quote Message" },
+            "author": ["Message sent by TheAnnoying", "/assets/images/icons/quote.webp", "/"],
+            "thumbnail": "/assets/images/avatars/theannoying.webp",
+            "description": "I bet you 10 cookies that I can finish the whole castle before the end of the week",
+            "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+            "timestamp": "Today at 12:34"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Point people to a forum post",
+      "text": [
+        "Everyone can see what the post is about without having to open it."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/1090728442059771904" },
+            "author": ["Forum post by CCCode", "/assets/images/icons/quote.webp", "/"],
+            "title": "How do I make a texture glow?",
+            "thumbnail": "/assets/images/avatars/cccode.webp",
+            "description": "I want the eyes on my mob to glow in the dark, like the ones on an enderman. Is there a way to do that with a resource pack?",
+            "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+            "timestamp": "Today at 12:34",
+            "buttons": [
+              { "label": "Jump", "url": "/" },
+              { "emoji": "bin", "style": "red" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

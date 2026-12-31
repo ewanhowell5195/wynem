@@ -1,0 +1,162 @@
+{
+  "link": { "label": "Open in the dashboard", "to": "/dashboard/moderation-records" },
+  "commands": "/commands/moderation",
+  "demo": {
+    "type": "components",
+    "data": {
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation records" },
+      "topLevel": true,
+      "components": [
+        {
+          "type": "container",
+          "accent": true,
+          "components": [
+            {
+              "type": "section",
+              "text": "## Member records\n**Records for** <@TheAnnoying>\n\n**Total records:** 3\n**Total notes:** 1\n**Total warnings:** 1\n**Total timeouts:** 1",
+              "thumbnail": "/assets/images/avatars/theannoying.webp"
+            },
+            {
+              "type": "collapsible",
+              "items": [
+                {
+                  "label": "Note on 3 July 2025",
+                  "description": "Keep an eye on this member",
+                  "components": [
+                    {
+                      "type": "section",
+                      "text": "**Given by <@Ewan> on <t:3 July 2025>\nNote:**\n> Keep an eye on this member",
+                      "button": { "label": "Delete", "emoji": "bin", "style": "red" }
+                    }
+                  ]
+                },
+                {
+                  "label": "Timeout on 12 June 2025",
+                  "description": "Continued spamming",
+                  "components": [
+                    {
+                      "type": "section",
+                      "text": "**Given by <@Ewan> on <t:12 June 2025> for `3 days`\nReason:**\n> Continued spamming",
+                      "button": { "label": "Delete", "emoji": "bin", "style": "red" }
+                    }
+                  ],
+                  "expanded": true
+                },
+                {
+                  "label": "Warning on 18 May 2025",
+                  "description": "Spamming in chat",
+                  "components": [
+                    {
+                      "type": "section",
+                      "text": "**Given by <@Ewan> on <t:18 May 2025>\nReason:**\n> Spamming in chat",
+                      "button": { "label": "Delete", "emoji": "bin", "style": "red" }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "What gets saved",
+      "wide": true,
+      "text": [
+        "Each member can have up to 50 records in your server. You can look back at them in Discord or in the dashboard."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Warnings", "The reason, the date, and the moderator who gave it"],
+            ["Timeouts", "The same as a warning, along with how long it lasted"],
+            ["Notes", "Anything you want other moderators to know. Members are never told about their notes"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Give a warning",
+      "text": [
+        "The reason is saved with the warning, and you can see how many they have had before."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/warn" },
+            "author": ["Member warned", "/assets/images/icons/warning_red.webp"],
+            "description": "<@CCCode> has been warned",
+            "fields": [
+              ["Reason", "Posting memes in <#general> instead of <#memes>"],
+              ["Total warnings", "2"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leave notes for your team",
+      "text": [
+        "Add a note when something is worth remembering, but does not deserve a warning."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation addnote" },
+            "author": ["Note added", "/assets/images/icons/edit.webp"],
+            "description": "A note has been added for <@unmoo>",
+            "fields": [
+              ["Note", "Says they are friends with CCCode. They are not."]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tell members what they did wrong",
+      "text": [
+        "Members get a DM when they are warned, timed out, kicked, or banned, with the reason that you gave."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "author": ["Warned", "/assets/images/icons/warning_red.webp"],
+            "description": "You have been warned in `Ewan's Server`",
+            "fields": [
+              ["Reason", "Spamming in chat"],
+              ["Total warnings", "1"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Help people whose account was stolen",
+      "text": [
+        "Choose \"Compromised account\" instead of a normal ban. Wynem deletes their recent messages, warns them about their account, and lets them rejoin once they have it back."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/ban" },
+            "warning": true,
+            "description": "Are you sure you want to ban <@Lianecx>?",
+            "buttons": [
+              { "label": "Ban", "style": "red" },
+              { "label": "Cancel", "emoji": "cross" },
+              { "label": "Compromised account", "emoji": "warn", "style": "blue" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

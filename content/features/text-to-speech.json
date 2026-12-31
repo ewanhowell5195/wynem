@@ -1,0 +1,108 @@
+{
+  "link": { "to": "/dashboard/voice" },
+  "commands": "/commands/voice",
+  "demo": [
+    {
+      "type": "components",
+      "data": {
+        "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/voice tts" },
+        "components": [
+          "**<@unmoo>:** My microphone is broken, so I am going to type instead"
+        ]
+      }
+    },
+    {
+      "type": "components",
+      "data": {
+        "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/voice tts" },
+        "components": [
+          "**<@Lianecx>:** Can everyone meet at the castle? I found a dragon"
+        ]
+      }
+    },
+    {
+      "type": "components",
+      "data": {
+        "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/voice tts" },
+        "components": [
+          "**<@unmoo>:** brb, getting my sword"
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "It reads what you meant",
+      "wide": true,
+      "text": [
+        "Messages are tidied up first, so they sound more like something a person would say."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Short words", "`btw` is read as \"by the way\", and `brb` as \"be right back\""],
+            ["Mentions", "People, roles, and channels are read by their names"],
+            ["Links", "Only the name of the website is read"],
+            ["Long numbers", "They are skipped, so you do not have to listen to every digit"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Read a whole channel",
+      "text": [
+        "Choose an AutoTTS channel, and every message sent in it by people in the voice channel is read out. Nobody has to use a command."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig autotts set" },
+            "title": "AutoTTS channel set",
+            "description": "The AutoTTS channel has been set to <#voice-chat>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Choose your own language",
+      "text": [
+        "There are 51 languages and accents. Each member can set their own, and it is used for all of their messages."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice setttslanguage" },
+            "title": "TTS language set",
+            "description": "Set your TTS language to `en-au`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get it as a file",
+      "text": [
+        "If you are not in a voice channel, Wynem sends you an MP3 instead."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice tts" },
+            "topLevel": true,
+            "components": [
+              {
+                "type": "file",
+                "name": "tts.mp3",
+                "size": "14.2 KB"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

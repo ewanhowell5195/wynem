@@ -1,0 +1,71 @@
+{
+  "link": { "to": "/dashboard/messages" },
+  "commands": "/commands/toggleuserleftnotices",
+  "demo": [
+    {
+      "type": "message",
+      "data": {
+        "name": "CCCode",
+        "colour": "#A66BD4",
+        "image": "/assets/images/avatars/cccode.webp",
+        "message": "What is the best texture pack to use?"
+      }
+    },
+    {
+      "type": "message",
+      "data": {
+        "name": "Ewan",
+        "colour": "#D14949",
+        "image": "/assets/images/logo/ewan.webp",
+        "message": "I personally prefer F8thful, but there are a lot of good ones! What sort of style are you looking for?",
+        "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "What is the best texture pack to use?" }
+      }
+    },
+    {
+      "type": "embed",
+      "data": {
+        "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "I personally prefer F8thful, but there are a lot of good ones! What sort of style are you looking for?" },
+        "colour": "#DD2E44",
+        "author": ["User left", "/assets/images/icons/door_red.webp"],
+        "description": "The user you replied to (<@CCCode>) has left the server"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "Two ways to say it",
+      "wide": true,
+      "text": [
+        "Wynem only mentions each person once in a while, so it does not get in the way of a conversation."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Normal", "Says that the person has left the server"],
+            ["Rude", "Says the same thing, and makes fun of you for it"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "If your server can take it",
+      "text": [
+        "The rude version picks a different insult each time. This is one of the nicer ones."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "Do you want to join our Minecraft server?" },
+            "colour": "#DD2E44",
+            "author": ["Ghosted 💀", "/assets/images/icons/door_red.webp"],
+            "description": "Congratulations, you just replied to a ghost. 👻",
+            "footer": ["The user you replied to has left the server"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "link": { "to": "/dashboard/auto-responses" },
+  "commands": "/commands/bot/autoresponses",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "How do I install the pack?" },
+      "title": "Installing a resource pack",
+      "description": "**1.** Download the pack, and do not unzip it\n**2.** In Minecraft, open **Options**, then **Resource Packs**\n**3.** Drag the file into the window\n**4.** Move the pack to the right side, then press **Done**",
+      "fields": [
+        ["It does not show up?", "Check that it was made for your version of Minecraft"]
+      ],
+      "buttons": [
+        { "label": "Download the pack", "url": "https://example.com" },
+        { "label": "Full instructions", "url": "https://example.com" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Choose what sets it off",
+      "wide": true,
+      "text": [
+        "These would all reply to a different set of messages if you used the words `pack download`."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Full message", "Only when the message is exactly \"pack download\""],
+            ["Message contains", "When it has \"pack download\" anywhere in it"],
+            ["Words in order", "When it has both words in that order, such as \"is the pack free to download\""],
+            ["Words in any order", "When it has both words anywhere, such as \"where can I download the pack\""]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Answer questions for you",
+      "text": [
+        "Reply with a message, an embed, or link buttons. It can also react to the message with up to 5 emojis."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Where can I download the pack?" },
+            "buttons": [
+              { "label": "All resource pack downloads can be found here", "url": "https://ewanhowell.com/resourcepacks/" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Keep it to the right channels",
+      "text": [
+        "Choose up to 25 channels or categories. The auto-response can either work only in those, or everywhere except those."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "topLevel": true,
+            "components": [
+              {
+                "type": "container",
+                "accent": true,
+                "components": [
+                  "## Select auto-response channels\nWhich channels would you like the auto-response to respond in?",
+                  "### Allow mode\nOnly responds in the selected channels",
+                  "### Deny mode\nResponds everywhere except the selected channels"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Write your own code",
+      "text": [
+        "Read the message, then decide what to do about it. [The custom code guide](/guides/custom-code) shows you how."
+      ],
+      "content": [
+        {
+          "type": "code",
+          "code": [
+            "const words = message.content.split(\" \")",
+            "sendMessage(`That message was ${words.length} words long`)"
+          ]
+        }
+      ]
+    }
+  ]
+}

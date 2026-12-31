@@ -1,0 +1,77 @@
+{
+  "link": { "to": "/dashboard/personal/commands" },
+  "commands": "/commands/minecraft/skins",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft account" },
+      "title": "Minecraft account",
+      "url": "/",
+      "fields": [
+        ["Member", "<@Ewan>"],
+        ["Minecraft name", "`EwanHowell`"],
+        ["Account UUID", "`0c9151e48ba14969b5e0e68b17d0a582`"]
+      ],
+      "footer": ["Disclaimer: Wynem does not verify account ownership"]
+    }
+  },
+  "sections": [
+    {
+      "name": "Commands that use your account",
+      "wide": true,
+      "text": [
+        "Leave out the username, and they use yours."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["[Skin](/commands/skin)", "See the skin, and download it"],
+            ["[Cape](/commands/cape)", "See the cape and elytra"],
+            ["[Render](/commands/renderskin)", "Pose the skin in 3D"],
+            ["[Outfit](/commands/outfit)", "Dress the skin in something else"],
+            ["[Avatar](/commands/minecraftavatar)", "Make a profile picture"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Link it once",
+      "text": [
+        "Your account is linked to you and not to a server, so it works everywhere, including in DMs."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft setaccount" },
+            "title": "Account set",
+            "description": "Set `EwanHowell` as your Minecraft account"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Use someone else's",
+      "text": [
+        "Mention a member who has linked their account, instead of asking for their username."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraftskins render" },
+            "topLevel": true,
+            "components": [
+              {
+                "type": "image",
+                "url": "/assets/images/features/minecraft-accounts/render.webp"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

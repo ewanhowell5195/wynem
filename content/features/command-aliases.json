@@ -1,0 +1,48 @@
+{
+  "link": { "to": "/dashboard/aliases" },
+  "commands": "/commands/bot/commands/commandaliases",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig commandaliases view" },
+      "title": "Command aliases",
+      "description": "`e!bc` → `e!bottomcaption`\n`e!begone` → `e!kick`\n`e!freeze` → `e!lock`\n`e!hush` → `e!timeout`\n`e!oops` → `e!unban`\n`e!readout` → `e!tts`\n`e!recipe` → `e!minecraftwiki`\n`e!sweep` → `e!purge`\n`e!tex` → `e!minecrafttexture`\n`e!yeet` → `e!ban`"
+    }
+  },
+  "sections": [
+    {
+      "name": "Name them your way",
+      "wide": true,
+      "text": [
+        "Add up to 50 aliases for Wynem's prefix commands."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Something shorter", "`e!bc` is a lot quicker to type than `e!bottomcaption`"],
+            ["Something funnier", "`e!yeet` does the same thing as `e!ban`, but it feels better"],
+            ["Something you are used to", "Use the names from another bot, so your members do not have to learn new ones"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Replace one of Wynem's own names",
+      "text": [
+        "If you would rather a name ran a different command, your alias is used instead."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig commandaliases add" },
+            "title": "Command alias added",
+            "description": "You can now use `e!caption` to run `e!bottomcaption`"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "link": { "to": "/dashboard/voice" },
+  "commands": "/commands/togglevoicechatcleanup",
+  "demo": [
+    {
+      "type": "embed",
+      "data": {
+        "colour": "#DD2E44",
+        "author": ["Voice channel not in use", "/assets/images/icons/speaker_red.webp"],
+        "description": "Do not use this channel unless the voice chat is in use"
+      }
+    },
+    {
+      "type": "embed",
+      "data": {
+        "username": "Wynem - Server logs",
+        "nameColour": "var(--dc-text)",
+        "tag": "APP",
+        "colour": "#DD2E44",
+        "author": ["Message deleted", "/assets/images/icons/bin.webp"],
+        "description": "**Sent by <@unmoo> in <#Lounge>**",
+        "thumbnail": "/assets/images/home/chat/unmoo.webp",
+        "fields": [
+          ["Content", "@everyone I am giving away my old PC for free, DM me if you want it!"]
+        ],
+        "footer": ["418205936671490048 - 1090728442059771904"],
+        "timestamp": "Today at 12:34"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "Look after the chats that nobody checks",
+      "wide": true,
+      "text": [
+        "Every voice channel has its own text chat, and it is an easy place for scams to go unnoticed."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Messages are deleted straight away", "Wynem leaves a warning in their place, so people know why"],
+            ["Real conversations are left alone", "Members can use the chat as normal while someone is in the voice channel"],
+            ["Every voice channel is covered", "Turn it on once, and new channels are included too"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spammers are timed out",
+      "text": [
+        "Anyone who keeps sending messages in an empty voice channel is timed out for 20 minutes, and gets a DM that says why."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "author": ["Timed out", "/assets/images/icons/speaker_red.webp"],
+            "description": "You have been timed out in `Ewan's Server`",
+            "fields": [
+              ["Length", "00:20:00"],
+              ["Reason", "[VC-CLEANUP] Spamming in an empty voice channel chat"],
+              ["Total timeouts", "1"]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

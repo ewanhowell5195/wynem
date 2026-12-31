@@ -1,0 +1,205 @@
+[
+  {
+    "id": "logs",
+    "name": "Logs",
+    "icon": "list",
+    "category": "Moderation",
+    "description": "Get a message in a channel when members join, messages are deleted, roles change, and more."
+  },
+  {
+    "id": "moderation-records",
+    "name": "Moderation records",
+    "icon": "document",
+    "category": "Moderation",
+    "description": "Warnings, timeouts, and notes are saved, so you can look back at what a member has done."
+  },
+  {
+    "id": "automod",
+    "name": "AutoMod rules",
+    "icon": "shield",
+    "category": "Moderation",
+    "description": "Add ready-made rules to Discord's AutoMod that block links, invites, and spam."
+  },
+  {
+    "id": "blocked-emojis",
+    "name": "Blocked emojis",
+    "icon": "block",
+    "category": "Moderation",
+    "description": "Choose emojis that nobody can react with, and Wynem removes them as soon as they are used."
+  },
+  {
+    "id": "auto-ban",
+    "name": "Auto-ban",
+    "icon": "lock",
+    "category": "Moderation",
+    "description": "Set a trap that only scam bots and hacked accounts fall for, and Wynem removes them straight away."
+  },
+  {
+    "id": "voice-chat-cleanup",
+    "name": "Voice chat cleanup",
+    "icon": "volume",
+    "category": "Moderation",
+    "description": "Wynem deletes messages in a voice channel's chat while nobody is in the channel."
+  },
+  {
+    "id": "ban-appeals",
+    "name": "Ban appeals",
+    "icon": "link",
+    "category": "Moderation",
+    "description": "Give banned members a link where they can ask to be let back in."
+  },
+  {
+    "id": "mod-pings",
+    "name": "Mod pings",
+    "icon": "bell",
+    "category": "Moderation",
+    "description": "Members can get help from a moderator without having to ping all of them."
+  },
+  {
+    "id": "tickets",
+    "name": "Tickets",
+    "icon": "ticket",
+    "category": "Server setup",
+    "description": "Members press a button to open a private thread with your support team."
+  },
+  {
+    "id": "join-messages",
+    "name": "Join messages",
+    "icon": "door",
+    "category": "Server setup",
+    "description": "Welcome new members with a message and an image that has their avatar on it."
+  },
+  {
+    "id": "join-roles",
+    "name": "Join roles",
+    "icon": "invite",
+    "category": "Server setup",
+    "description": "New members are given the roles you choose as soon as they join."
+  },
+  {
+    "id": "button-roles",
+    "name": "Button roles",
+    "icon": "role",
+    "category": "Server setup",
+    "description": "Let members give themselves roles by pressing a button."
+  },
+  {
+    "id": "rules",
+    "name": "Rules",
+    "icon": "check-bold",
+    "category": "Server setup",
+    "description": "Save your server's rules, and bring one up in chat when somebody breaks it."
+  },
+  {
+    "id": "faqs",
+    "name": "FAQs",
+    "icon": "faq",
+    "category": "Server setup",
+    "description": "Save the answers to common questions, so nobody has to type them out again."
+  },
+  {
+    "id": "server-invites",
+    "name": "Server invites",
+    "icon": "people",
+    "category": "Server setup",
+    "description": "Keep the invites to your partner servers where any member can find them."
+  },
+  {
+    "id": "artchive",
+    "name": "Artchive",
+    "icon": "image",
+    "category": "Server setup",
+    "description": "Members submit their images, and Wynem collects them all in one channel."
+  },
+  {
+    "id": "issue-tracker",
+    "name": "Issue tracker",
+    "icon": "bug",
+    "category": "Server setup",
+    "description": "Send the number of a GitHub issue, and Wynem replies with its details."
+  },
+  {
+    "id": "customisation",
+    "name": "Customisation",
+    "icon": "palette",
+    "category": "Server setup",
+    "description": "Change how Wynem looks in your server, and the prefix you use for its commands."
+  },
+  {
+    "id": "command-aliases",
+    "name": "Command aliases",
+    "icon": "copy",
+    "category": "Server setup",
+    "description": "Give Wynem's commands extra names that only work in your server."
+  },
+  {
+    "id": "custom-commands",
+    "name": "Custom commands",
+    "icon": "slash",
+    "category": "Messages",
+    "description": "Make your own commands that reply with whatever you want."
+  },
+  {
+    "id": "auto-responses",
+    "name": "Auto-responses",
+    "icon": "reply",
+    "category": "Messages",
+    "description": "Wynem replies by itself when a message contains the words you choose."
+  },
+  {
+    "id": "custom-embeds",
+    "name": "Custom embeds",
+    "icon": "embed",
+    "category": "Messages",
+    "description": "Write a message that stands out, and have Wynem send it in the channel you choose."
+  },
+  {
+    "id": "starboards",
+    "name": "Starboards",
+    "icon": "star",
+    "category": "Messages",
+    "description": "Messages that get enough star reactions are posted in a channel of their own."
+  },
+  {
+    "id": "message-quoting",
+    "name": "Message quoting",
+    "icon": "message",
+    "category": "Messages",
+    "description": "When someone sends a link to a message, Wynem shows what the message says."
+  },
+  {
+    "id": "ghost-ping-notices",
+    "name": "Ghost ping notices",
+    "icon": "warning",
+    "category": "Messages",
+    "description": "Members are told who pinged them when the message has been deleted."
+  },
+  {
+    "id": "user-left-notices",
+    "name": "User left notices",
+    "icon": "person",
+    "category": "Messages",
+    "description": "Members are told when the person they are replying to has left the server."
+  },
+  {
+    "id": "text-to-speech",
+    "name": "Text to speech",
+    "icon": "volume",
+    "category": "Tools",
+    "description": "Wynem joins your voice channel and reads messages out loud."
+  },
+  {
+    "id": "minecraft-textures",
+    "name": "Minecraft textures",
+    "icon": "cube",
+    "category": "Tools",
+    "description": "Get any texture from any version of Minecraft, or from a resource pack."
+  },
+  {
+    "id": "minecraft-accounts",
+    "name": "Minecraft accounts",
+    "icon": "account",
+    "category": "Tools",
+    "description": "Link your Minecraft account, so you do not have to enter your username each time."
+  }
+]

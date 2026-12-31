@@ -1,0 +1,51 @@
+{
+  "link": { "to": "/dashboard/rules" },
+  "commands": "/commands/server/rules",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "author": ["Rules", "/assets/images/icons/logs.webp"],
+      "title": "Welcome to Ewan's Server!",
+      "thumbnail": "/assets/images/logo/ewan_large.webp",
+      "description": "## 1: Follow the Discord Terms of Service\nPlease follow the Discord Terms of Service in all regards within this server.\n## 2: Be respectful and mature\nKeep a respectful tone and be mature throughout conversation. If you have an issue with a member please take it to DMs.",
+      "buttons": [
+        { "label": "Discord Terms of Service", "url": "https://discord.com/terms" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Two ways to show them",
+      "wide": true,
+      "text": [
+        "Save up to 15 rules, each with a title and a description."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["One at a time", "Reply with the rule that somebody broke, so nobody has to go and find it"],
+            ["All together", "Send them to your rules channel, with your own title, message, image, and link buttons"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bring up the one that matters",
+      "text": [
+        "Anyone can show a rule in chat, so members can remind each other too."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/server rules" },
+            "author": ["Rules", "/assets/images/icons/logs.webp"],
+            "description": "## Rule 2: Be respectful and mature\nKeep a respectful tone and be mature throughout conversation. If you have an issue with a member please take it to DMs."
+          }
+        }
+      ]
+    }
+  ]
+}

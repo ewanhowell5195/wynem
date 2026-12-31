@@ -1,0 +1,68 @@
+{
+  "link": { "to": "/dashboard/members" },
+  "commands": "/commands/server/roles",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "username": "Wynem - Server logs",
+      "nameColour": "var(--dc-text)",
+      "tag": "APP",
+      "colour": "#43B481",
+      "author": ["Member joined", "/assets/images/icons/member_green.webp"],
+      "description": "<@unmoo>",
+      "thumbnail": "/assets/images/home/chat/unmoo.webp",
+      "fields": [
+        ["Total members", "1,234"]
+      ],
+      "footer": ["418205936671490048"],
+      "timestamp": "Today at 12:34",
+      "embeds": [
+        {
+          "colour": "#43B481",
+          "author": ["Role gained", "/assets/images/icons/medal_green.webp"],
+          "thumbnail": "/assets/images/home/chat/unmoo.webp",
+          "fields": [
+            ["Member", "<@unmoo>"],
+            ["Role", "<@&Member>"]
+          ],
+          "footer": ["418205936671490048"],
+          "timestamp": "Today at 12:34"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "What you can use them for",
+      "wide": true,
+      "text": [],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Open up your channels", "Hide your channels from everyone, and let the join role see them"],
+            ["Wait for your rules", "If new members have to accept your rules first, they get the role once they have"],
+            ["Turn on notifications", "Give everyone a role to ping for announcements, and let them remove it with a [button role](/features/button-roles)"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Give more than one",
+      "text": [
+        "Have up to 5 join roles, and new members get all of them."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/role joinrole" },
+            "title": "Join roles",
+            "description": "These roles are given to members when they join the server\n\n<@&Member>\n<@&Minecrafter>\n<@&Announcements>"
+          }
+        }
+      ]
+    }
+  ]
+}

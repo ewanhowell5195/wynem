@@ -1,0 +1,111 @@
+{
+  "link": { "label": "Create one in the dashboard", "to": "/dashboard/send-embed" },
+  "commands": "/commands/createembed",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "colour": "#43B481",
+      "title": "Building competition",
+      "description": "Build something **winter** themed, and post it in <#builds>.",
+      "fields": [
+        ["Ends", "<t:31 January>", true],
+        ["Prize", "<@&Builder>", true]
+      ],
+      "image": "/assets/images/home/fjord.webp",
+      "buttons": [
+        { "label": "Read the rules", "url": "https://example.com" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Everything an embed can have",
+      "wide": true,
+      "text": [
+        "The dashboard shows you the embed as you make it, so you can see how it looks before you send it."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Author", "A name at the top, with a small image and a link"],
+            ["Title", "It can be a link too"],
+            ["Description", "Up to 4,000 characters"],
+            ["Fields", "Up to 25, one under another or side by side"],
+            ["Images", "A large one at the bottom, and a small one in the corner"],
+            ["Footer", "Small text at the bottom, with an image and a date"],
+            ["Colour", "The bar down the side"],
+            ["Link buttons", "Up to 25 under the embed"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Post your updates",
+      "text": [
+        "Longer announcements are a lot easier to read when they are split up."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#F6A821",
+            "title": "Version 2.4 is out!",
+            "thumbnail": "/assets/images/logo/ewan.webp",
+            "description": "This update adds the new mobs, and fixes a lot of bugs.",
+            "fields": [
+              ["Added", "• Textures for all of the new mobs\n• A 3D model for the bow"],
+              ["Fixed", "• The missing texture on signs\n• Water looking too dark"]
+            ],
+            "buttons": [
+              { "label": "Download", "url": "https://example.com" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Introduce your team",
+      "text": [
+        "Put fields next to each other to fit more in."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "colour": "#9B59B6",
+            "title": "Meet the team",
+            "description": "If you need help, any of us can answer your questions.",
+            "fields": [
+              ["Admins", "<@Ewan>\n<@CCCode>", true],
+              ["Moderators", "<@TheAnnoying>\n<@unmoo>", true],
+              ["Helpers", "<@Lianecx>", true]
+            ],
+            "footer": ["Please do not DM us. Open a ticket instead."]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Use it in other features",
+      "text": [
+        "The same builder is used for [custom commands](/features/custom-commands), [auto-responses](/features/auto-responses), [button roles](/features/button-roles), and [rules](/features/rules)."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "When is the next event?" },
+            "colour": "#43B481",
+            "title": "Upcoming events",
+            "fields": [
+              ["Building competition", "<t:31 January>", true],
+              ["Movie night", "<t:14 February>", true]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

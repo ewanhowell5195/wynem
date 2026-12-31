@@ -1,0 +1,109 @@
+{
+  "link": { "to": "/dashboard/faqs" },
+  "commands": "/commands/server/faqs",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/faq" },
+      "author": ["FAQ", "/assets/images/icons/faq.webp"],
+      "title": "Resource Packs: Emissive",
+      "description": "Emissive textures are the parts of a mob that glow in the dark, such as the eyes on an enderman. You need [OptiFine](https://optifine.net) to see them.\n\n**1.** Make a copy of the mob's texture, and add `_e` to the end of its name\n**2.** Erase everything except the parts that should glow\n**3.** Save the copy next to the original texture\n**4.** Put this in `optifine/emissive.properties`:\n`suffix.emissive=_e`"
+    }
+  },
+  "sections": [
+    {
+      "name": "Find the right answer quickly",
+      "wide": true,
+      "text": [],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Spelling does not matter", "Asking for `downlaod` still brings up `download`"],
+            ["More than one name", "Give an answer up to 10 other names, for the different ways people ask"],
+            ["Sorted into categories", "Have up to 25 categories, and 100 answers between them"],
+            ["Room to explain", "Each answer can have up to 4,000 characters and an image"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "See every answer in one place",
+      "text": [
+        "Members can look through the categories themselves if they do not know what to ask for."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
+            "topLevel": true,
+            "components": [
+              {
+                "type": "container",
+                "accent": true,
+                "components": [
+                  "## FAQ\nUse the command `/faq` to view a specific FAQ entry",
+                  {
+                    "type": "collapsible",
+                    "items": [
+                      {
+                        "label": "Getting Started",
+                        "description": "2 FAQs",
+                        "expanded": true,
+                        "components": [
+                          "`download`, `install`"
+                        ]
+                      },
+                      {
+                        "label": "Resource Packs",
+                        "description": "2 FAQs",
+                        "components": [
+                          "`cem`, `emissive`"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Show it with an image",
+      "text": [
+        "Some things are easier to show than to describe."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
+            "author": ["FAQ", "/assets/images/icons/faq.webp"],
+            "title": "Minecraft: Title",
+            "description": "You can make text that looks like the Minecraft title with `/minecraft titlegenerator`",
+            "image": "/assets/images/home/chat/title.webp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leave out the embed",
+      "text": [
+        "Short answers can be sent as a normal message instead."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
+            "content": "The Minecraft server is `play.example.com`, and it always runs the latest version."
+          }
+        }
+      ]
+    }
+  ]
+}

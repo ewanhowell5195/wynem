@@ -1,0 +1,58 @@
+{
+  "link": { "to": "/dashboard/automod" },
+  "commands": "/commands/addautomod",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig addautomod" },
+      "title": "AutoMod types",
+      "fields": [
+        ["discordlinks", "Block users hiding Discord links inside a markdown disguised link"],
+        ["disguisedservers", "Block users hiding server invite links inside markdown disguised links"],
+        ["markdownlinks", "Block users from using any markdown disguised links"],
+        ["invites", "Block users sending Discord invite links"],
+        ["markdowntitles", "Block users sending large text using markdown"],
+        ["letterspam", "Block messages containing a continuous line of 35 or more characters"]
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Members are told what they did wrong",
+      "wide": true,
+      "text": [
+        "Discord blocks the message before anyone else sees it, then shows the member a reason that matches the rule."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Disguised Discord links", "\"Please do not disguise Discord links\""],
+            ["Disguised invites", "\"Please do not disguise server invite links\""],
+            ["All disguised links", "\"Please do not use disguised links\""],
+            ["Invites", "\"Please do not send Discord invites\""],
+            ["Large text", "\"Please do not use markdown titles\""],
+            ["Letter spam", "\"Please do not spam letters\""]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Add every rule in one go",
+      "text": [
+        "They are normal AutoMod rules, so you can change them or choose who they apply to in your server's settings."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig addautomod" },
+            "title": "AutoMod rules added",
+            "description": "The following AutoMod rules have been added to the server:\n`discordlinks` `disguisedservers` `markdownlinks` `invites` `markdowntitles` `letterspam`\n\nYou can customise them further from the server's AutoMod settings page"
+          }
+        }
+      ]
+    }
+  ]
+}

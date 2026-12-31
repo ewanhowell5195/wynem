@@ -1,0 +1,77 @@
+{
+  "link": { "to": "/dashboard/community" },
+  "commands": "/commands/server/issuetracker",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Does anyone know if #456 has been fixed yet?" },
+      "author": ["Wynem Issue Tracker", "/assets/images/icons/github.webp"],
+      "fields": [
+        ["Issue #456", "[Some emojis do not work in image commands when they are next to each other](https://youtu.be/dQw4w9WgXcQ)"],
+        ["Created", "<t:22 April 2023>", true],
+        ["Status", "Open", true]
+      ],
+      "buttons": [
+        { "emoji": "bin", "style": "red" }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "name": "Made for project servers",
+      "wide": true,
+      "text": [
+        "Set it to any public GitHub repository, and your members can check on a bug without leaving the chat."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Replies by itself", "Wynem looks for issue numbers such as `#123` in messages"],
+            ["Or only when asked", "Turn off the replies, and members can use a command instead"],
+            ["Always up to date", "The details come from GitHub each time"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Find out if it has been fixed",
+      "text": [
+        "Closed issues show when they were closed."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server issuetracker issue" },
+            "author": ["Wynem Issue tracker", "/assets/images/icons/github.webp"],
+            "fields": [
+              ["Issue #123", "[The issue tracker does not reply to issue numbers correctly](https://youtu.be/dQw4w9WgXcQ)"],
+              ["Created", "<t:20 April 2023>", true],
+              ["Closed", "<t:1 month ago>", true],
+              ["Status", "Closed", true]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Send people to the right place",
+      "text": [
+        "Members can get the link to your repository when they find a new bug."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server issuetracker repo" },
+            "author": ["Wynem Issue Tracker", "/assets/images/icons/github.webp"],
+            "description": "https://github.com/example/wynem/issues/",
+            "footer": ["You can view individual issues by sending the issue number in chat. Example: #123"]
+          }
+        }
+      ]
+    }
+  ]
+}

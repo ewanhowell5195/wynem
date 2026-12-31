@@ -1,0 +1,76 @@
+{
+  "link": { "to": "/dashboard/starboards" },
+  "commands": "/commands/server/channel/starboards",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "content": "<:star:> 5",
+      "author": ["Ewan", "/assets/images/logo/ewan.webp"],
+      "description": "My GLaDOS model!",
+      "fields": [
+        ["Original message", "<a href=\"/\">Jump to message!</a>"]
+      ],
+      "image": "/assets/images/features/glados.webp",
+      "footer": ["Starboard • Today at 12:34"]
+    }
+  },
+  "sections": [
+    {
+      "name": "Set it up for your server",
+      "wide": true,
+      "text": [],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Any emoji", "Use a star, or any other emoji you want"],
+            ["3 to 100 reactions", "Choose a number that suits the size of your server"],
+            ["Up to 3 starboards", "Each one has its own channel, emoji, and number of reactions"],
+            ["Ignored channels", "Leave out up to 50 channels or categories"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Collect more than one kind of post",
+      "text": [
+        "Have one starboard for your members' best work, and another for the funniest things they say."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "content": "😂 12",
+            "author": ["unmoo", "/assets/images/home/chat/unmoo.webp"],
+            "description": "I have been mining for two hours and I just realised I am in creative mode",
+            "fields": [
+              ["Original message", "[Jump to message!](/)"]
+            ],
+            "footer": ["Funniest messages • Today at 12:34"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Keep it to recent messages",
+      "text": [
+        "A message has a week to get enough reactions, so nobody can fill your starboard with old posts. Messages from NSFW channels are never sent to a normal one."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server starboardinfo" },
+            "author": ["Starboard info", "/assets/images/icons/star.webp"],
+            "fields": [
+              ["Channel", "<#starboard>"],
+              ["Emoji", "<:star:>", true],
+              ["Reaction count", "8", true]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

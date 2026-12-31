@@ -1,0 +1,108 @@
+{
+  "link": { "to": "/dashboard/appearance" },
+  "commands": "/commands/bot",
+  "demo": {
+    "type": "embed",
+    "data": {
+      "avatar": "/assets/images/features/customisation/avatar.webp",
+      "colour": "#FE612C",
+      "title": "Welcome to Ewan's Server!",
+      "description": "Read the <#rules>, then choose your roles in <#roles>. If you need any help, use `w!help`.",
+      "image": "/assets/images/home/canyon.webp",
+      "footer": ["This is what Wynem could look like in your server"]
+    }
+  },
+  "sections": [
+    {
+      "name": "Make an avatar that matches your server",
+      "wide": true,
+      "text": [
+        "Choose one colour and Wynem works out the rest, or set each part yourself. You can also use an image."
+      ],
+      "content": [
+        {
+          "type": "list",
+          "layout": "grid",
+          "items": [
+            ["Vertical bars", "The bars that go up and down"],
+            ["Horizontal bars", "The bars that go across"],
+            ["Background", "What the logo sits on"],
+            ["Shadow", "The shading where the bars meet"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Try out some colours",
+      "text": [
+        "The dashboard shows you the avatar as you change it. You can also set one with a command."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig avatar" },
+            "avatar": "/assets/images/features/customisation/avatar.webp",
+            "title": "Avatar set",
+            "description": "Set Wynem's avatar for this server",
+            "thumbnail": "/assets/images/features/customisation/avatar.webp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Use your server's colour",
+      "text": [
+        "The colour is used for every embed that Wynem sends in your server."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig embedcolour" },
+            "colour": "#FE612C",
+            "avatar": "/assets/images/features/customisation/avatar.webp",
+            "title": "Embed colour set",
+            "description": "Set the embed colour to `#FE612C`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Choose your own prefix",
+      "text": [
+        "Have a main prefix and up to 8 extra ones. If somebody forgets them, they can mention Wynem to find out."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "<@Wynem>" },
+            "components": [
+              {
+                "type": "section",
+                "text": "## Wynem\nMy default prefix is `e!`, but in this server it is set to `w!`\n\nUse `w!help` to view the commands that are available\n\nAlternative prefixes you can use in this server: `;`",
+                "thumbnail": "/assets/images/logo/logo.webp"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leave out the prefix in DMs",
+      "text": [
+        "There is nobody else to talk to in a DM with Wynem, so you can turn the prefix off there."
+      ],
+      "content": [
+        {
+          "type": "embed",
+          "data": {
+            "title": "Prefixless mode enabled",
+            "description": "Commands in direct messages no longer require a prefix"
+          }
+        }
+      ]
+    }
+  ]
+}

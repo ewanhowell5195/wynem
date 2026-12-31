@@ -4,12 +4,10 @@ import routes from "../src/legacy/routes.js"
 import { pageTitle, categoryName, firstLine } from "../src/commands/names.js"
 import { plainText } from "../src/commands/text.js"
 import { data, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
-import { toTitleCase } from "../src/lib/titles.js"
 
 const template = fs.readFileSync("dist/index.html", "utf-8")
 
 const escape = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
-const readJSON = name => JSON.parse(fs.readFileSync(`public/assets/json/${name}.json`, "utf-8"))
 
 function writePage(dir, { title, description }) {
   const values = {
@@ -40,7 +38,10 @@ writePage("colours", { title: "Colours - Wynem", description: "View a colour pal
 writePage("privacy", { title: "Privacy Policy - Wynem", description: "View the Privacy Policy for Wynem" })
 writePage("terms", { title: "Terms of Service - Wynem", description: "View the Terms of Service for Wynem" })
 writePage("guides", { title: "Guides - Wynem", description: "Learn more about using Wynem" })
-for (const { id, name, description } of JSON.parse(fs.readFileSync("content/guides.json", "utf-8"))) writePage(`guides/${id}`, { title: `${name} - Wynem`, description })
+writePage("features", { title: "Features - Wynem", description: "Everything you can set up in your server with Wynem" })
+for (const folder of ["features", "guides"]) {
+  for (const { id, name, description } of JSON.parse(fs.readFileSync(`content/${folder}.json`, "utf-8"))) writePage(`${folder}/${id}`, { title: `${name} - Wynem`, description })
+}
 
 data.value = parseCommands(fs.readFileSync("public/assets/json/commands.json", "utf-8"))
 writePage("commands", { title: pageTitle({ type: "home" }), description: "View all of Wynem's commands" })
@@ -48,15 +49,6 @@ writePage("commands/context", { title: pageTitle({ type: "context" }), descripti
 for (const [id, category] of Object.entries(data.value.categories)) writeCategory([id], category)
 for (const [id, command] of Object.entries(data.value.commands)) {
   writePage(pathToCommand(id), { title: pageTitle({ type: "command", id }), description: plainText(firstLine(command.description)) })
-}
-
-const features = readJSON("features")
-for (const file of fs.readdirSync("public/assets/json/features")) {
-  const id = path.basename(file, ".json")
-  writePage(`features/${id}`, {
-    title: `${readJSON(`features/${id}`).title ?? toTitleCase(id.replace(/-/g, " "))} - Wynem`,
-    description: features.find(e => e.id === id).description
-  })
 }
 
 console.log("Generated open graph")
