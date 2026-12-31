@@ -6,8 +6,9 @@ import { cleanText, textProblem } from "./validate.js"
 
 const FRESH_FOR = 2000
 
+export const pages = ref()
+
 const cache = reactive({})
-const pages = ref()
 const loadedAt = new Map()
 const loading = new Map()
 const saves = new Map()

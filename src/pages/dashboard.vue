@@ -11,7 +11,7 @@
   import SignIn from "../dashboard/SignIn.vue"
   import Loading from "../kit/Loading.vue"
   import { account, user, servers, serversLoaded, loadAccount, loadServers } from "../lib/account.js"
-  import { findPage, loadPages } from "../lib/settings.js"
+  import { findPage, loadPages, pages } from "../lib/settings.js"
   import { notFound, view } from "../router.js"
 
   const props = defineProps({ id: String, section: String, action: String, name: String, command: String })
@@ -21,7 +21,6 @@
 
   const failed = ref(false)
   const serversFailed = ref(false)
-  const pagesReady = ref(false)
   const pagesFailed = ref(false)
 
   const sorted = computed(() => servers.value.toSorted((a, b) => a.name.localeCompare(b.name)))
@@ -32,7 +31,7 @@
   const linked = computed(() => !props.id && !!props.section)
   const linkedPage = computed(() => findPage(props.section))
   const linkPath = computed(() => props.section ? route.path.slice((props.id ? pathTo(props.id) : root).length) : "")
-  const loading = computed(() => !failed.value && !account.value || waiting.value && !serversFailed.value || !!account.value?.user && linked.value && !pagesReady.value && !pagesFailed.value)
+  const loading = computed(() => !failed.value && !account.value || waiting.value && !serversFailed.value || !!account.value?.user && linked.value && !pages.value && !pagesFailed.value)
 
   function isPage() {
     if (!props.section) return !props.action && !props.name
@@ -70,14 +69,14 @@
 
   function checkPage() {
     if (!account.value?.user || waiting.value) return
-    if (!isPage() || linked.value && pagesReady.value && !linkedPage.value) return notFound(route)
+    if (!isPage() || linked.value && pages.value && !linkedPage.value) return notFound(route)
     if (linked.value && linkedPage.value?.scopes.includes("server") === false) router.replace(pathTo("personal") + linkPath.value)
   }
 
   async function getPages() {
-    if (!account.value?.user || !linked.value || pagesReady.value) return
+    if (!account.value?.user || !linked.value || pages.value) return
     try {
-      pagesReady.value = !!await loadPages()
+      await loadPages()
     } catch (err) {
       console.error(err)
       pagesFailed.value = true
@@ -88,7 +87,7 @@
     if (account.value?.user) load()
   }
 
-  watch([view, account, servers, serversLoaded, pagesReady], checkPage, { immediate: true })
+  watch([view, account, servers, serversLoaded, pages], checkPage, { immediate: true })
   watch([account, linked], getPages, { immediate: true })
 
   load()
