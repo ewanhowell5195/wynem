@@ -1,9 +1,16 @@
 <script setup>
   import DiscordMock from "../discord/DiscordMock.vue"
+  import Columns from "../features/blocks/Columns.vue"
+  import Compare from "../features/blocks/Compare.vue"
+  import Pictures from "../features/blocks/Pictures.vue"
+  import Steps from "../features/blocks/Steps.vue"
+  import TabbedExamples from "../features/blocks/TabbedExamples.vue"
   import CodeBlock from "../kit/CodeBlock.vue"
   import { followLink } from "../lib/follow.js"
 
   defineProps({ blocks: Array })
+
+  const parts = { columns: Columns, compare: Compare, pictures: Pictures, steps: Steps, tabs: TabbedExamples }
 
   function gridColumns({ layout, items }) {
     if (layout !== "grid") return
@@ -24,6 +31,7 @@
           <dd v-html="text"></dd>
         </div>
       </dl>
+      <component :is="parts[block.type]" v-else-if="parts[block.type]" :block="block" />
       <DiscordMock v-else :block="block" />
     </template>
   </div>
@@ -32,7 +40,7 @@
 <style lang="stylus" scoped>
   @import "../kit/links.styl"
 
-  .code-block, .dc, dl
+  .code-block, .dc, dl, .columns, .compare, .pictures, .steps, .tabbed
     margin: var(--ui-space-5) 0 0
 
   dl

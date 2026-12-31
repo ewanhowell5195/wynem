@@ -10,6 +10,11 @@
 
   const props = defineProps({ feature: Object, content: Object })
 
+  const sections = computed(() => {
+    let rows = 0
+    return props.content.sections.map(section => Object.assign({ flip: !section.wide && rows++ % 2 === 0 }, section))
+  })
+
   const more = computed(() => {
     const index = features.indexOf(props.feature)
     return features.slice(index + 1).concat(features.slice(0, index)).slice(0, 4)
@@ -32,14 +37,16 @@
         <div class="demo"><DiscordMock v-for="(block, i) in content.demo" :key="i" :block="block" /></div>
       </div>
     </PageBanner>
-    <div class="frame-column sections">
-      <section v-for="section in content.sections" :key="section.name" class="section" :class="{ wide: section.wide }">
-        <div class="text">
-          <h2 class="ui-title">{{ section.name }}</h2>
-          <ContentBlocks :blocks="section.text" />
-        </div>
-        <ContentBlocks class="example" :blocks="section.content" />
-      </section>
+    <div class="sections">
+      <div v-for="section in sections" :key="section.name" :class="{ 'band ui-navy': section.band }">
+        <section class="frame-column section" :class="{ wide: section.wide, flip: section.flip }">
+          <div class="text">
+            <h2 class="ui-title">{{ section.name }}</h2>
+            <ContentBlocks :blocks="section.text" />
+          </div>
+          <ContentBlocks class="example" :blocks="section.content" />
+        </section>
+      </div>
     </div>
     <div class="frame-column more">
       <FeatureTiles name="More features" :features="more" />
@@ -87,14 +94,17 @@
     padding-top: var(--ui-space-7)
     padding-bottom: var(--ui-space-9)
 
-  .section:nth-child(even) .text
+  .band
+    padding: var(--ui-section) 0
+    background-color: var(--ui-surface)
+
+  .section.flip .text
     order: 1
 
   .section.wide
     grid-template-columns: minmax(0, 1fr)
 
     .text
-      order: 0
       max-width: 640px
 
   .text
@@ -108,6 +118,9 @@
     color: var(--ui-text-soft)
     font: var(--ui-type-large)
     text-wrap: pretty
+
+  .example > :deep(h3)
+    margin: var(--ui-space-8) 0 0
 
   .example > :deep(:first-child)
     margin-top: 0
@@ -124,6 +137,6 @@
     .section
       grid-template-columns: minmax(0, 1fr)
 
-    .section:nth-child(even) .text
+    .section.flip .text
       order: 0
 </style>

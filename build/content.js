@@ -4,6 +4,8 @@ import { escape } from "../src/lib/messages.js"
 
 const messages = ["embed", "components", "message", "modal"]
 const layouts = [undefined, "narrow", "stacked", "grid"]
+const groups = ["columns", "tabs"]
+const pictures = ["compare", "pictures", "steps"]
 
 const formatText = text => escape(text).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((\S+?)\)/g, (_, code, bold, label, url) => {
   if (code) return `<code class="ui-code">${code}</code>`
@@ -13,7 +15,8 @@ const formatText = text => escape(text).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]
 
 function buildBlock(block) {
   if (typeof block === "string") return { type: "text", html: formatText(block) }
-  if (messages.includes(block.type)) return block
+  if (messages.includes(block.type) || pictures.includes(block.type)) return block
+  if (groups.includes(block.type)) return Object.assign({}, block, { items: block.items.map(buildSection) })
   if (block.type === "heading") return { type: "heading", html: formatText(block.text) }
   if (block.type === "code") return { type: "code", code: block.code.join("\n") }
   if (block.type === "list") {
@@ -23,12 +26,14 @@ function buildBlock(block) {
   throw new Error(`Unknown block type "${block.type}"`)
 }
 
+const buildSection = ({ text, content, ...section }) => Object.assign(section, { text: text.map(buildBlock), content: content.map(buildBlock) })
+
 const buildGuide = ({ intro, sections }) => ({
   intro: intro.map(buildBlock),
   sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
 })
 
-const buildFeature = ({ demo, sections, ...feature }) => Object.assign(feature, { demo: [].concat(demo), sections: sections.map(({ name, wide, text, content }) => ({ name, wide, text: text.map(buildBlock), content: content.map(buildBlock) })) })
+const buildFeature = ({ demo, sections, ...feature }) => Object.assign(feature, { demo: [].concat(demo), sections: sections.map(buildSection) })
 
 function buildGuideList(guides) {
   return guides.map(({ preview, ...guide }) => {
