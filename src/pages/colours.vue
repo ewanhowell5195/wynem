@@ -1,5 +1,5 @@
 <script setup>
-  import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue"
+  import { computed, ref, shallowRef, watch } from "vue"
   import { useRoute } from "vue-router"
   import Swatch from "../colours/Swatch.vue"
   import { formatColour, formats, readColour, sortByHue, sorts } from "../colours/palette.js"
@@ -12,6 +12,7 @@
   import IconButton from "../kit/IconButton.vue"
   import Loading from "../kit/Loading.vue"
   import { API } from "../lib/api.js"
+  import { useCopy } from "../lib/copy.js"
 
   const step = 240
 
@@ -23,8 +24,7 @@
   const sort = ref("brightness")
   const reversed = ref(false)
   const limit = ref(step)
-  const copied = ref(false)
-  let timer
+  const { copied, copy } = useCopy()
 
   const sorted = computed(() => {
     const ordered = sort.value === "hue" ? sortByHue(colours.value) : colours.value
@@ -66,16 +66,9 @@
     }
   }
 
-  async function copyAll() {
-    await navigator.clipboard.writeText(sorted.value.map(colour => formatColour(colour, format.value)).join("\n"))
-    copied.value = true
-    clearTimeout(timer)
-    timer = setTimeout(() => copied.value = false, 1500)
-  }
+  const copyAll = () => copy(sorted.value.map(colour => formatColour(colour, format.value)).join("\n"))
 
   watch(() => [route.query.c, route.query.id], load, { immediate: true })
-
-  onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>

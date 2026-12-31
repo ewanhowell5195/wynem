@@ -1,6 +1,6 @@
 import { ref } from "vue"
 import { useRoute } from "vue-router"
-import { requestData } from "./account.js"
+import { jsonRequest, requestData } from "./account.js"
 import { errorsWithout } from "./fields.js"
 import { notFound } from "../router.js"
 
@@ -55,7 +55,7 @@ export function useSender(target, tool, empty) {
     failed.value = false
     sent.value = null
     try {
-      const result = await requestData(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(draft.value) })
+      const result = await requestData(path, jsonRequest("POST", draft.value))
       if (!result) return
       errors.value = result.errors ?? {}
       if (result.url) sent.value = { url: result.url, channel: details.value.channels.find(channel => channel.value === draft.value.channel)?.label }

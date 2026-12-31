@@ -3,6 +3,15 @@ import { onClickOutside } from "./outside.js"
 
 const MARGIN = 60
 
+export function scrollToOption(list, option, centre) {
+  if (!option) return
+  const { offsetTop, offsetHeight } = option
+  const { scrollTop, clientHeight } = list
+  if (centre) list.scrollTop = offsetTop - (clientHeight - offsetHeight) / 2
+  else if (offsetTop < scrollTop) list.scrollTop = offsetTop
+  else if (offsetTop + offsetHeight > scrollTop + clientHeight) list.scrollTop = offsetTop + offsetHeight - clientHeight
+}
+
 export function usePopout(container, button) {
   const open = ref(false)
   const upwards = ref(false)
@@ -22,7 +31,18 @@ export function usePopout(container, button) {
     button.value.focus({ preventScroll: true })
   }
 
+  function onEscape(e) {
+    if (!open.value) return
+    e.preventDefault()
+    e.stopPropagation()
+    close()
+  }
+
+  function onFocusOut(e) {
+    if (e.relatedTarget && !container.value.contains(e.relatedTarget)) open.value = false
+  }
+
   onClickOutside(container, () => open.value = false)
 
-  return { open, upwards, space, show, close }
+  return { open, upwards, space, show, close, onEscape, onFocusOut }
 }

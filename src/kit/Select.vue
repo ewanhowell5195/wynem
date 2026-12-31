@@ -1,7 +1,7 @@
 <script setup>
   import { ref, computed, watch, nextTick } from "vue"
   import Icon from "../components/Icon.js"
-  import { usePopout } from "../lib/popout.js"
+  import { scrollToOption, usePopout } from "../lib/popout.js"
   import Field from "./Field.vue"
   import { toItems } from "./options.js"
 
@@ -16,7 +16,7 @@
   const query = ref("")
   const active = ref(0)
 
-  const { open, upwards, space, show: openMenu, close } = usePopout(root, button)
+  const { open, upwards, space, show: openMenu, close, onFocusOut } = usePopout(root, button)
 
   const items = computed(() => toItems(props.options))
   const selected = computed(() => items.value.find(item => item.value === value.value))
@@ -39,7 +39,7 @@
     await nextTick()
     const target = filtered.value ? search.value : list.value
     target.focus({ preventScroll: true })
-    scrollToActive(true)
+    scrollToOption(list.value, list.value.children[active.value], true)
   }
 
   function pick(item) {
@@ -48,20 +48,10 @@
     close()
   }
 
-  function scrollToActive(centre) {
-    const element = list.value.children[active.value]
-    if (!element) return
-    const { offsetTop, offsetHeight } = element
-    const { scrollTop, clientHeight } = list.value
-    if (centre) list.value.scrollTop = offsetTop - (clientHeight - offsetHeight) / 2
-    else if (offsetTop < scrollTop) list.value.scrollTop = offsetTop
-    else if (offsetTop + offsetHeight > scrollTop + clientHeight) list.value.scrollTop = offsetTop + offsetHeight - clientHeight
-  }
-
   async function move(step) {
     active.value = Math.max(0, Math.min(active.value + step, shown.value.length - 1))
     await nextTick()
-    scrollToActive()
+    scrollToOption(list.value, list.value.children[active.value])
   }
 
   function onKey(e) {
@@ -77,10 +67,6 @@
     actions[e.key]()
   }
 
-  function onFocusOut(e) {
-    if (e.relatedTarget && !root.value.contains(e.relatedTarget)) open.value = false
-  }
-
   watch(filtered, () => open.value && show())
 </script>
 
@@ -91,7 +77,7 @@
         <span v-if="prefix" class="prefix">{{ prefix }}</span>
         <i v-if="selected?.colour" class="dot" :style="{ backgroundColor: selected.colour }"></i>
         <span class="value" :class="{ empty: !value }">{{ text }}</span>
-        <Icon name="chevron" />
+        <Icon class="chevron" name="chevron" />
       </button>
       <div v-if="open" class="menu ui-level-3" :class="{ above: upwards }" @keydown="onKey">
         <label v-if="filtered" class="filter">
@@ -122,31 +108,14 @@
     position: relative
 
   .control
-    cursor: pointer
-    user-select: none
-    text-align: left
-
-    svg
-      width: 16px
-      height: 16px
-      transition: transform var(--ui-speed)
-
-    &.open svg
-      transform: rotate(180deg)
+    menu-trigger()
 
   .prefix
     margin-right: calc(var(--ui-space-1) * -1)
     color: var(--ui-text-muted)
 
   .value
-    flex: 1
-    min-width: 0
-    overflow: hidden
-    text-overflow: ellipsis
-    white-space: nowrap
-
-    &.empty
-      color: var(--ui-text-faint)
+    menu-value()
 
   .menu
     popover()

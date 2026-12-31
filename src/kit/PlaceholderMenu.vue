@@ -12,7 +12,7 @@
   const menu = ref()
   const shift = ref(0)
 
-  const { open, upwards, space, show, close } = usePopout(root, button)
+  const { open, upwards, space, show, close, onEscape, onFocusOut } = usePopout(root, button)
 
   async function toggle() {
     if (open.value) return close()
@@ -25,17 +25,6 @@
   function insert(item) {
     open.value = false
     emit("insert", `{{${item.name}}}`)
-  }
-
-  function onEscape(e) {
-    if (!open.value) return
-    e.preventDefault()
-    e.stopPropagation()
-    close()
-  }
-
-  function onFocusOut(e) {
-    if (e.relatedTarget && !root.value.contains(e.relatedTarget)) open.value = false
   }
 </script>
 

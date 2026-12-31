@@ -20,6 +20,8 @@ function setAccount(value) {
   localStorage.setItem("user", JSON.stringify(value.user))
 }
 
+export const jsonRequest = (method, body) => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+
 export async function request(path = "", options) {
   const r = await fetch(`${API}/account${path}`, Object.assign({ credentials: "include" }, options))
   if (!r.ok) throw Object.assign(new Error(`/account${path} answered ${r.status}`), { status: r.status })
@@ -75,7 +77,7 @@ export function loadServers(first) {
 }
 
 export async function signOut() {
-  await request("/signout", { method: "POST", headers: { "Content-Type": "application/json" } })
+  await request("/signout", jsonRequest("POST"))
   setAccount({ user: null })
   servers.value = []
   serversLoaded.value = false

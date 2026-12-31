@@ -13,7 +13,7 @@
   const button = ref()
   const input = ref()
 
-  const { open, upwards, show, close } = usePopout(root, button)
+  const { open, upwards, show, close, onEscape, onFocusOut } = usePopout(root, button)
 
   const text = computed(() => date.value && new Date(date.value).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))
 
@@ -22,17 +22,6 @@
   function clear() {
     date.value = ""
     close()
-  }
-
-  function onEscape(e) {
-    if (!open.value) return
-    e.preventDefault()
-    e.stopPropagation()
-    close()
-  }
-
-  function onFocusOut(e) {
-    if (e.relatedTarget && !root.value.contains(e.relatedTarget)) open.value = false
   }
 
   function remove() {
@@ -84,27 +73,10 @@
     position: relative
 
   .control
-    cursor: pointer
-    user-select: none
-    text-align: left
-
-    .chevron
-      width: 16px
-      height: 16px
-      transition: transform var(--ui-speed)
-
-    &.open .chevron
-      transform: rotate(180deg)
+    menu-trigger()
 
   .value
-    flex: 1
-    min-width: 0
-    overflow: hidden
-    text-overflow: ellipsis
-    white-space: nowrap
-
-    &.empty
-      color: var(--ui-text-faint)
+    menu-value()
 
   .menu
     popover()

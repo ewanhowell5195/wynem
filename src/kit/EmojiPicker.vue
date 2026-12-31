@@ -2,7 +2,7 @@
   import { ref, computed, nextTick } from "vue"
   import Icon from "../components/Icon.js"
   import { customEmoji, emojiKey } from "../lib/choices.js"
-  import { usePopout } from "../lib/popout.js"
+  import { scrollToOption, usePopout } from "../lib/popout.js"
   import Emoji from "./Emoji.vue"
   import Field from "./Field.vue"
 
@@ -17,7 +17,7 @@
   const query = ref("")
   const active = ref(0)
 
-  const { open, upwards, space, show, close } = usePopout(root, button)
+  const { open, upwards, space, show, close, onFocusOut } = usePopout(root, button)
 
   const height = computed(() => Math.max(150, Math.min(280, space.value - 90)))
   const isFree = option => !props.taken.some(emoji => emojiKey(emoji) === emojiKey(option.value))
@@ -36,7 +36,7 @@
     show()
     await nextTick()
     search.value.focus({ preventScroll: true })
-    scrollToActive(true)
+    scrollToOption(list.value, cells()[active.value], true)
   }
 
   function pick(option) {
@@ -47,19 +47,9 @@
 
   const cells = () => Array.from(list.value.querySelectorAll(".choice"))
 
-  function scrollToActive(centre) {
-    const cell = cells()[active.value]
-    if (!cell) return
-    const { offsetTop, offsetHeight } = cell
-    const { scrollTop, clientHeight } = list.value
-    if (centre) list.value.scrollTop = offsetTop - (clientHeight - offsetHeight) / 2
-    else if (offsetTop < scrollTop) list.value.scrollTop = offsetTop
-    else if (offsetTop + offsetHeight > scrollTop + clientHeight) list.value.scrollTop = offsetTop + offsetHeight - clientHeight
-  }
-
   function move(step) {
     active.value = Math.max(0, Math.min(active.value + step, shown.value.length - 1))
-    scrollToActive()
+    scrollToOption(list.value, cells()[active.value])
   }
 
   function moveRow(direction) {
@@ -86,10 +76,6 @@
     e.stopPropagation()
     actions[e.key]()
   }
-
-  function onFocusOut(e) {
-    if (e.relatedTarget && !root.value.contains(e.relatedTarget)) open.value = false
-  }
 </script>
 
 <template>
@@ -98,7 +84,7 @@
       <button :id="id" ref="button" type="button" class="control" :class="{ open, invalid: invalid || error, disabled }" :disabled="disabled" aria-haspopup="listbox" :aria-expanded="open" :aria-label="ariaLabel && `${ariaLabel}: ${name}`" @click="open ? close() : start()">
         <Emoji v-if="selected" :emoji="selected" />
         <span class="value" :class="{ empty: !selected }">{{ name }}</span>
-        <Icon name="chevron" />
+        <Icon class="chevron" name="chevron" />
       </button>
       <div v-if="open" class="menu ui-level-3" :class="{ above: upwards }" @keydown="onKey">
         <label class="filter">
@@ -131,27 +117,10 @@
     position: relative
 
   .control
-    cursor: pointer
-    user-select: none
-    text-align: left
-
-    svg
-      width: 16px
-      height: 16px
-      transition: transform var(--ui-speed)
-
-    &.open svg
-      transform: rotate(180deg)
+    menu-trigger()
 
   .value
-    flex: 1
-    min-width: 0
-    overflow: hidden
-    text-overflow: ellipsis
-    white-space: nowrap
-
-    &.empty
-      color: var(--ui-text-faint)
+    menu-value()
 
   .menu
     popover()

@@ -3,7 +3,7 @@
   import Button from "../kit/Button.vue"
   import ConfirmModal from "../kit/ConfirmModal.vue"
   import SettingRow from "../kit/SettingRow.vue"
-  import { request } from "../lib/account.js"
+  import { jsonRequest, request } from "../lib/account.js"
   import { expireSettings, useSections } from "../lib/settings.js"
   import BotText from "./BotText.vue"
 
@@ -26,7 +26,7 @@
     busy.value = true
     failed.value = false
     try {
-      await request(`/reset/${props.target.id}`, { method: "POST", headers: { "Content-Type": "application/json" } })
+      await request(`/reset/${props.target.id}`, jsonRequest("POST"))
       asking.value = false
       done.value = true
     } catch (err) {

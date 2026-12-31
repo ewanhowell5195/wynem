@@ -30,7 +30,7 @@
       <button :id="id" type="button" class="control" :class="{ open, invalid: invalid || error, disabled }" :disabled="disabled" aria-haspopup="dialog" :aria-expanded="open" :aria-label="ariaLabel && `${ariaLabel}: ${colour ? `#${colour}` : placeholder}`" @click="toggle">
         <i class="swatch" :class="{ empty: !colour }" :style="{ backgroundColor: colour && `#${colour}` }"></i>
         <span class="value" :class="{ empty: !colour }">{{ colour ? `#${colour}` : placeholder }}</span>
-        <Icon name="chevron" />
+        <Icon class="chevron" name="chevron" />
       </button>
       <div v-show="open" class="popout ui-level-3" :class="{ above }" ref="popout" role="dialog" aria-label="Colour">
         <div class="area" tabindex="0" role="slider" aria-label="Saturation and brightness" :aria-valuetext="`#${inputText}`" :style="{ backgroundColor: `hsl(${hue}, 100%, 50%)` }" @pointerdown="drag($event, moveArea)" @pointermove="drag($event, moveArea)" @keydown.left.prevent="nudge(0, -.02, 0)" @keydown.right.prevent="nudge(0, .02, 0)" @keydown.up.prevent="nudge(0, 0, .02)" @keydown.down.prevent="nudge(0, 0, -.02)">
@@ -53,22 +53,13 @@
 
 <style lang="stylus" scoped>
   @import "./control.styl"
+  @import "./menu.styl"
 
   .colour-picker
     position: relative
 
   button.control
-    cursor: pointer
-    user-select: none
-    text-align: left
-
-    svg
-      width: 16px
-      height: 16px
-      transition: transform var(--ui-speed)
-
-    &.open svg
-      transform: rotate(180deg)
+    menu-trigger()
 
   .swatch
     flex: none

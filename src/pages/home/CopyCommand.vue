@@ -1,22 +1,14 @@
 <script setup>
-  import { ref } from "vue"
   import Icon from "../../components/Icon.js"
+  import { useCopy } from "../../lib/copy.js"
 
-  const props = defineProps({ command: String, plain: Boolean })
+  defineProps({ command: String, plain: Boolean })
 
-  const copied = ref(false)
-  let timer
-
-  async function copy() {
-    await navigator.clipboard.writeText(props.command)
-    copied.value = true
-    clearTimeout(timer)
-    timer = setTimeout(() => copied.value = false, 1500)
-  }
+  const { copied, copy } = useCopy()
 </script>
 
 <template>
-  <button type="button" class="copy-command" :class="{ copied, plain }" :aria-label="`Copy ${command}`" :title="copied ? 'Copied' : 'Copy'" @click="copy">
+  <button type="button" class="copy-command" :class="{ copied, plain }" :aria-label="`Copy ${command}`" :title="copied ? 'Copied' : 'Copy'" @click="copy(command)">
     <code>{{ command }}</code>
     <Icon :name="copied ? 'check-bold' : 'copy'" />
   </button>

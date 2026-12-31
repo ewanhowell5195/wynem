@@ -1,6 +1,6 @@
 import { ref } from "vue"
 import { useRoute } from "vue-router"
-import { requestData } from "./account.js"
+import { jsonRequest, requestData } from "./account.js"
 import { notFound } from "../router.js"
 
 export function useTool(target, tool) {
@@ -22,7 +22,7 @@ export function useTool(target, tool) {
   }
 
   const view = (name, params) => requestData(`${path}/${name}?${new URLSearchParams(params)}`)
-  const act = (action, body = {}) => requestData(`${path}/${action}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+  const act = (action, body = {}) => requestData(`${path}/${action}`, jsonRequest("POST", body))
 
   open()
 

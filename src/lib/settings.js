@@ -1,5 +1,5 @@
 import { ref, reactive, computed, toValue } from "vue"
-import { loadServers, requestData } from "./account.js"
+import { jsonRequest, loadServers, requestData } from "./account.js"
 import { same } from "./fields.js"
 import { isPicked, uploadImage } from "./images.js"
 import { cleanText, textProblem } from "./validate.js"
@@ -100,7 +100,7 @@ export function useSettings(target) {
       const problems = Object.fromEntries(prepared.filter(({ result }) => result.error).map(({ key, result }) => [key, { description: result.error }]))
       const ready = prepared.filter(({ result }) => !result.error).map(({ system, field, result }) => ({ system, field, value: result.value }))
       if (ready.length) {
-        const result = await send(target, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ changes: ready }) })
+        const result = await send(target, jsonRequest("POST", { changes: ready }))
         if (!result) return
         for (const error of result.errors) problems[`${error.system}.${error.field}`] = error
       }

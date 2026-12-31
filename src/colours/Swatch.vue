@@ -1,27 +1,18 @@
 <script setup>
-  import { computed, onBeforeUnmount, ref } from "vue"
+  import { computed } from "vue"
   import Icon from "../components/Icon.js"
+  import { useCopy } from "../lib/copy.js"
   import { formatColour } from "./palette.js"
 
   const props = defineProps({ colour: Object, format: String })
 
-  const copied = ref(false)
-  let timer
+  const { copied, copy } = useCopy()
 
   const code = computed(() => formatColour(props.colour, props.format))
-
-  async function copy() {
-    await navigator.clipboard.writeText(code.value)
-    copied.value = true
-    clearTimeout(timer)
-    timer = setTimeout(() => copied.value = false, 1500)
-  }
-
-  onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <button type="button" class="swatch ui-level-2" :class="{ copied }" :aria-label="`Copy ${code}`" @click="copy">
+  <button type="button" class="swatch ui-level-2" :class="{ copied }" :aria-label="`Copy ${code}`" @click="copy(code)">
     <i :class="{ clear: colour.alpha < 1 }" :style="{ '--colour': colour.hex }"></i>
     <span><code>{{ copied ? "Copied" : code }}</code><Icon :name="copied ? 'check-bold' : 'copy'" /></span>
   </button>

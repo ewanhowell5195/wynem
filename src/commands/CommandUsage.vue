@@ -1,12 +1,12 @@
 <script setup>
-  import { computed, ref } from "vue"
+  import { computed } from "vue"
   import Icon from "../components/Icon.js"
   import IconButton from "../kit/IconButton.vue"
+  import { useCopy } from "../lib/copy.js"
 
   const props = defineProps({ command: Object })
 
-  const copied = ref()
-  let timer
+  const { copied, copy } = useCopy()
 
   const ways = computed(() => {
     const { prefix, slash, arguments: options, slashArguments } = props.command
@@ -15,13 +15,6 @@
       prefix && { id: "prefix", name: "Prefix", text: `e!${prefix}`, options }
     ].filter(Boolean)
   })
-
-  async function copy(way) {
-    await navigator.clipboard.writeText(way.text)
-    copied.value = way.id
-    clearTimeout(timer)
-    timer = setTimeout(() => copied.value = undefined, 1500)
-  }
 </script>
 
 <template>
@@ -29,7 +22,7 @@
     <div v-for="way in ways" :key="way.id" class="way">
       <span class="name">{{ way.name }}</span>
       <code><b>{{ way.text }}</b><template v-for="option in way.options" :key="option.name">{{ " " }}<span :class="{ required: option.required }">[{{ option.name }}]</span></template></code>
-      <IconButton small :icon="copied === way.id ? 'check-bold' : 'copy'" :label="copied === way.id ? 'Copied' : `Copy ${way.text}`" @click="copy(way)" />
+      <IconButton small :icon="copied === way.text ? 'check-bold' : 'copy'" :label="copied === way.text ? 'Copied' : `Copy ${way.text}`" @click="copy(way.text)" />
     </div>
     <div v-if="command.context" class="way">
       <span class="name">Right-click</span>
