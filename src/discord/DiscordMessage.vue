@@ -22,4 +22,5 @@
     margin-top: 2px
     color: var(--dc-text)
     line-height: 22px
+    overflow-wrap: anywhere
 </style>
