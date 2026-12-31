@@ -12,7 +12,6 @@
   const markdown = computed(() => ({ untrusted: props.untrusted, placeholders: props.placeholders, roles: props.roles }))
 
   const fieldRows = computed(() => {
-    if (props.data.fieldRows) return props.data.fieldRows
     const rows = []
     for (const [i, field] of props.data.fields.entries()) {
       if (!field[2] || !props.data.fields[i - 1]?.[2] || rows.at(-1).length === 3) rows.push([])

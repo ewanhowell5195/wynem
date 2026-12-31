@@ -18,12 +18,6 @@ function board(move, description, style) {
 const lianecxsTurn = move => board(move, `{{${lianecx.name}}}'s turn!`, "green")
 const unmoosTurn = move => board(move, `{{${unmoo.name}}}'s turn!`, "red")
 
-const colourRows = [
-  [["Hex", "`#FF7F50`"], ["RGB", "`255, 127, 80`"], ["RGB Float", "`1, 0.498, 0.314`"]],
-  [["HSL", "`16.114, 100, 65.686`"], ["CMYK", "`0, 50.196, 68.627, 0`"], ["ANSI256", "`210`"]],
-  [["Name", "Coral"]]
-]
-
 const file = (name, details) => ({ components: [{ type: "container", components: [{ type: "image", url: `${folder}/${name}.webp` }, `-# ${details}`] }] })
 
 export const script = [
@@ -59,8 +53,15 @@ export const script = [
         author: ["Colour preview", "/assets/images/icons/palette.webp"],
         thumbnail: `${folder}/colour.webp`,
         colour: "#FF7F50",
-        fields: colourRows.flat(),
-        fieldRows: colourRows
+        fields: [
+          ["Hex", "`#FF7F50`", true],
+          ["RGB", "`255, 127, 80`", true],
+          ["RGB Float", "`1, 0.498, 0.314`", true],
+          ["HSL", "`16.114, 100, 65.686`", true],
+          ["CMYK", "`0, 50.196, 68.627, 0`", true],
+          ["ANSI256", "`210`", true],
+          ["Name", "Coral", true]
+        ]
       },
       rows: [{ type: "row", buttons: [{ label: "Change colour", emoji: "pencil" }] }]
     }

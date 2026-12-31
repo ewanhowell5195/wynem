@@ -15,12 +15,6 @@ const image = url => isImageUrl(url) ? toUrl(url) : undefined
 
 export function embedData(values) {
   const { title, url, description, colour, author, authorImage, authorUrl, footer, footerImage, timestamp } = values
-  const fields = values.fields ?? []
-  const fieldRows = []
-  for (const [i, { name, value, inline }] of fields.entries()) {
-    if (!inline || !fields[i - 1]?.inline || fieldRows.at(-1).length === 3) fieldRows.push([])
-    fieldRows.at(-1).push([name, value, inline])
-  }
   return {
     title,
     url: url && toUrl(url),
@@ -31,8 +25,7 @@ export function embedData(values) {
     timestamp: timestamp && new Date(timestamp).toLocaleString([], { dateStyle: "short", timeStyle: "short" }),
     image: image(values.image),
     thumbnail: image(values.thumbnail),
-    fields: fieldRows.length ? fieldRows.flat() : undefined,
-    fieldRows
+    fields: values.fields?.length ? values.fields.map(({ name, value, inline }) => [name, value, inline]) : undefined
   }
 }
 
