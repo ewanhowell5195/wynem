@@ -60,7 +60,7 @@
                   "data": {
                     "colour": "#F6A821",
                     "title": "Version 2.4 is out!",
-                    "thumbnail": "/assets/images/logo/ewan.webp",
+                    "thumbnail": "/assets/images/logo/ewan_large.webp",
                     "description": "This update adds the new mobs, and fixes a lot of bugs.",
                     "fields": [
                       ["Added", "• Textures for all of the new mobs\n• A 3D model for the bow"],
@@ -107,7 +107,7 @@
                     "colour": "#3A8DFF",
                     "title": "Useful links",
                     "description": "Everything you need is here. If something is missing, tell us in <#suggestions>.",
-                    "thumbnail": "/assets/images/logo/ewan.webp",
+                    "thumbnail": "/assets/images/logo/ewan_large.webp",
                     "buttons": [
                       { "label": "Website", "url": "https://ewanhowell.com/" },
                       { "label": "Downloads", "url": "https://ewanhowell.com/resourcepacks/" },

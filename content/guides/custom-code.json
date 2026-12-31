@@ -279,7 +279,7 @@
           "type": "embed",
           "data": {
             "title": "Ewan",
-            "thumbnail": "/assets/images/logo/ewan.webp",
+            "thumbnail": "/assets/images/logo/ewan_large.webp",
             "fields": [
               ["Account created", "<t:28 October 2016>", true],
               ["Joined the server", "<t:2 January 2024>", true]
