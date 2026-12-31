@@ -26,62 +26,103 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "columns",
           "items": [
-            ["One at a time", "Three moderators, 60 seconds apart, starting with the ones who are online"],
-            ["Then the whole role", "If none of them answer, everyone with the role is pinged"],
-            ["Then the next role", "The same happens with up to two more roles"]
+            {
+              "name": "One at a time",
+              "text": [
+                "Three moderators, 60 seconds apart, starting with the ones who are online."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "Moderator ping - <@CCCode>",
+                    "author": ["Moderator ping", "/assets/images/icons/warning_blue.webp"],
+                    "footer": ["Started by unmoo\nTrying again in 60 seconds…", "/assets/images/home/chat/unmoo.webp"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Then the whole role",
+              "text": [
+                "If none of them answer, everyone with the role is pinged. The same happens with up to two more roles."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "Moderator ping - <@&Moderator>",
+                    "author": ["Moderator ping", "/assets/images/icons/warning_blue.webp"],
+                    "footer": ["Started by unmoo\nTrying again in 60 seconds…", "/assets/images/home/chat/unmoo.webp"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Until someone answers",
+              "text": [
+                "A moderator can press Resolve, or just start talking in the channel."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Resolved", "/assets/images/icons/success.webp"],
+                    "description": "Resolved by <@Lianecx>",
+                    "footer": ["Started by unmoo", "/assets/images/home/chat/unmoo.webp"]
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "name": "It stops when someone answers",
-      "text": [
-        "A moderator can press Resolve, or just start talking in the channel."
-      ],
+      "name": "Make it easy to use",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "author": ["Resolved", "/assets/images/icons/success.webp"],
-            "description": "Resolved by <@Lianecx>",
-            "footer": ["Started by unmoo", "/assets/images/home/chat/unmoo.webp"]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Start one with a ping",
-      "text": [
-        "Make a role called Modping that nobody has. When a member pings it, Wynem starts a mod ping."
-      ],
-      "content": [
-        {
-          "type": "message",
-          "data": {
-            "name": "CCCode",
-            "colour": "#A66BD4",
-            "image": "/assets/images/avatars/cccode.webp",
-            "message": "<@&Modping> somebody is spamming in <#general>"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Choose the roles yourself",
-      "text": [
-        "Wynem uses your three highest moderator roles unless you choose your own."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig modpingroles view" },
-            "title": "Moderator ping roles",
-            "description": "The moderator ping roles in order of priority:\n\n<@&Helper>\n<@&Moderator>\n<@&Admin>"
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Start one with a ping",
+              "text": [
+                "Make a role called Modping that nobody has. When a member pings it, Wynem starts a mod ping."
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "CCCode",
+                    "colour": "#A66BD4",
+                    "image": "/assets/images/avatars/cccode.webp",
+                    "message": "<@&Modping> somebody is spamming in <#general>"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Choose the roles yourself",
+              "text": [
+                "Wynem uses your three highest moderator roles unless you choose your own."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig modpingroles view" },
+                    "title": "Moderator ping roles",
+                    "description": "The moderator ping roles in order of priority:\n\n<@&Helper>\n<@&Moderator>\n<@&Admin>"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

@@ -38,73 +38,131 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Log it", "Keep a record of who used the emoji, and where"],
-            ["Time them out", "For 20 minutes, or any length up to 28 days"],
-            ["Kick them", "They get a DM with the emoji that they used"]
+            {
+              "name": "Log it",
+              "text": [
+                "Keep a record of who used the emoji, and where.",
+                "If they use another blocked emoji within 5 minutes, they are timed out anyway."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#DD2E44",
+                    "author": ["Blocked reaction removed", "/assets/images/icons/reaction.webp"],
+                    "description": "**Added by <@CCCode> in <#memes>**\n[Jump to message…](/)",
+                    "thumbnail": "/assets/images/avatars/cccode.webp",
+                    "fields": [
+                      ["Emoji", "🥱"],
+                      ["Action", "Reaction removed"]
+                    ],
+                    "footer": ["391847205518639104 - 1090728442059771904"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Time them out",
+              "text": [
+                "For 20 minutes, or any length up to 28 days.",
+                "They get a DM with the emoji that they used."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Timed out", "/assets/images/icons/speaker_red.webp"],
+                    "description": "You have been timed out in `Ewan's Server` for reacting with a blocked emoji",
+                    "fields": [
+                      ["Emoji", "🤡"],
+                      ["Length", "00:20:00"]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Kick them",
+              "text": [
+                "For the ones you really do not want to see.",
+                "They get a DM about it too."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Kicked", "/assets/images/icons/kick.webp"],
+                    "description": "You have been kicked from `Ewan's Server` for reacting with a blocked emoji",
+                    "fields": [
+                      ["Emoji", "💀"]
+                    ]
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "name": "Punish some emojis more than others",
+      "name": "Choose which emojis to block",
+      "wide": true,
+      "band": true,
       "text": [
-        "Each emoji has its own action and timeout length. Blocking an emoji blocks all of its skin tones too."
+        "Blocking an emoji blocks all of its skin tones too."
       ],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig blockedemojis view" },
-            "title": "Blocked emojis",
-            "fields": [
-              ["Log", "💩 🥱 🤏"],
-              ["Timeout", "🤡 `01:00:00`\n🖕 `00:20:00`"],
-              ["Kick", "💀"]
-            ],
-            "footer": ["6/50 blocked emojis"]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Block a whole group at once",
-      "text": [
-        "Use the toxicity preset to add the emojis that cause the most trouble, then remove any that you do not mind."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig blockedemojis block" },
-            "title": "Preset blocked",
-            "description": "The `toxicity` preset emojis will now be removed from reactions",
-            "fields": [
-              ["Emojis", "🤡 🤓 💀 🤮 🤢 💩 🖕 🥱 🤏"],
-              ["Action", "Log the reaction removal"]
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Stop people who keep doing it",
-      "text": [
-        "If a member uses another blocked emoji within 5 minutes, they are timed out, even if you only chose to log it."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "author": ["Timed out", "/assets/images/icons/speaker_red.webp"],
-            "description": "You have been timed out in `Ewan's Server` for reacting with a blocked emoji",
-            "fields": [
-              ["Emoji", "🤡"],
-              ["Length", "00:20:00"]
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Punish some more than others",
+              "text": [
+                "Each emoji has its own action and timeout length."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig blockedemojis view" },
+                    "title": "Blocked emojis",
+                    "fields": [
+                      ["Log", "💩 🥱 🤏"],
+                      ["Timeout", "🤡 `01:00:00`\n🖕 `00:20:00`"],
+                      ["Kick", "💀"]
+                    ],
+                    "footer": ["6/50 blocked emojis"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Block a whole group at once",
+              "text": [
+                "Use the toxicity preset to add the emojis that cause the most trouble, then remove any that you do not mind."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/serverconfig blockedemojis block" },
+                    "title": "Preset blocked",
+                    "description": "The `toxicity` preset emojis will now be removed from reactions",
+                    "fields": [
+                      ["Emojis", "🤡 🤓 💀 🤮 🤢 💩 🖕 🥱 🤏"],
+                      ["Action", "Log the reaction removal"]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

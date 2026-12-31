@@ -1,17 +1,15 @@
 {
-  "link": {
-    "to": "/dashboard/join-messages"
-  },
+  "link": { "to": "/dashboard/join-messages" },
   "commands": "/commands/server/joinmessages",
   "demo": {
     "type": "embed",
     "data": {
       "author": ["Member joined", "/assets/images/logo/logo.webp"],
-      "description": "<@Ewan> joined the server!",
+      "description": "<@unmoo> joined the server!",
       "fields": [
         ["Account creation date", "<t:18 May 2025>", true]
       ],
-      "image": "/assets/images/features/join-messages/join.webp"
+      "image": "/assets/images/features/join-messages/welcome.webp"
     }
   },
   "sections": [
@@ -19,7 +17,7 @@
       "name": "Write your own message",
       "wide": true,
       "text": [
-        "Use placeholders to put the member's name, the server's name, and more in the message. They work in join messages, leave messages, and DMs."
+        "Use placeholders to put the member's name, the server's name, and more in the message. They work in join messages, leave messages, and DMs. [Read the placeholders guide](/guides/placeholders)"
       ],
       "content": [
         {
@@ -50,9 +48,9 @@
           "type": "embed",
           "data": {
             "author": ["Member joined", "/assets/images/logo/logo.webp"],
-            "description": "<@Ewan> joined the server!",
+            "description": "<@Lianecx> joined the server!",
             "fields": [
-              ["Account creation date", "<t:18 May 2025>", true]
+              ["Account creation date", "<t:3 October 2021>", true]
             ],
             "image": "/assets/images/features/join-messages/join_custom.webp"
           }
@@ -60,34 +58,47 @@
       ]
     },
     {
-      "name": "Say goodbye when someone leaves",
-      "text": [
-        "Leave messages have their own channel, message, and background, so they do not have to match your join messages."
-      ],
+      "name": "For more than new arrivals",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "author": ["Member left", "/assets/images/logo/logo.webp"],
-            "description": "<@Ewan> left the server!",
-            "image": "/assets/images/features/join-messages/leave.webp"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Send new members a DM",
-      "text": [
-        "Tell people where to start as soon as they join. A DM has room for up to 1,024 characters, so you can point them to your rules, roles, and channels."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "title": "Welcome to Ewan's Server",
-            "description": "Hi Ewan, thanks for joining!\n\nPlease read the <#rules> before you start chatting, then choose your roles in <#roles>. If you get stuck, ask in <#help> and somebody will give you a hand.",
-            "thumbnail": "/assets/images/home/chat/ewan.webp"
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Say goodbye when someone leaves",
+              "text": [
+                "Leave messages have their own channel, message, and background, so they do not have to match your join messages."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Member left", "/assets/images/logo/logo.webp"],
+                    "description": "<@CCCode> left the server!",
+                    "image": "/assets/images/features/join-messages/leave.webp"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Send new members a DM",
+              "text": [
+                "Tell people where to start as soon as they join. A DM has room for up to 1,024 characters, so you can point them to your rules, roles, and channels."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "title": "Welcome to Ewan's Server",
+                    "description": "Hi TheAnnoying, thanks for joining!\n\nPlease read the <#rules> before you start chatting, then choose your roles in <#roles>. If you get stuck, ask in <#help> and somebody will give you a hand.",
+                    "thumbnail": "/assets/images/home/chat/ewan.webp"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

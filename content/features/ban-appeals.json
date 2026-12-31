@@ -35,33 +35,46 @@
       ]
     },
     {
-      "name": "Let members look it up",
-      "text": [
-        "Banned people often ask a friend who is still in the server. This gives their friend an answer."
-      ],
+      "name": "Share it with everyone",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server banappeal" },
-            "author": ["Ban appeal link", "/assets/images/icons/ban.webp"],
-            "description": "Server ban appeal link: https://example.com/banappeal"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Add it to your own messages",
-      "text": [
-        "The placeholder works in embeds, join messages, and custom commands. If the link ever changes, you only have to change it once."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "title": "Before you go",
-            "description": "If you have been banned and think it was a mistake, you can appeal at https://example.com/banappeal\n\nAppeals are read every weekend, so please be patient."
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Let members look it up",
+              "text": [
+                "Banned people often ask a friend who is still in the server. This gives their friend an answer."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/server banappeal" },
+                    "author": ["Ban appeal link", "/assets/images/icons/ban.webp"],
+                    "description": "Server ban appeal link: https://example.com/banappeal"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Add it to your own messages",
+              "text": [
+                "The [placeholder](/guides/placeholders) works in embeds, join messages, and custom commands. If the link ever changes, you only have to change it once."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "title": "Before you go",
+                    "description": "If you have been banned and think it was a mistake, you can appeal at https://example.com/banappeal\n\nAppeals are read every weekend, so please be patient."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

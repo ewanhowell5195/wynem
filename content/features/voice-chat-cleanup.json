@@ -41,29 +41,67 @@
           "layout": "grid",
           "items": [
             ["Messages are deleted straight away", "Wynem leaves a warning in their place, so people know why"],
-            ["Real conversations are left alone", "Members can use the chat as normal while someone is in the voice channel"],
             ["Every voice channel is covered", "Turn it on once, and new channels are included too"]
           ]
         }
       ]
     },
     {
-      "name": "Spammers are timed out",
-      "text": [
-        "Anyone who keeps sending messages in an empty voice channel is timed out for 20 minutes, and gets a DM that says why."
-      ],
+      "name": "It knows who to stop",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "author": ["Timed out", "/assets/images/icons/speaker_red.webp"],
-            "description": "You have been timed out in `Ewan's Server`",
-            "fields": [
-              ["Length", "00:20:00"],
-              ["Reason", "[VC-CLEANUP] Spamming in an empty voice channel chat"],
-              ["Total timeouts", "1"]
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Real conversations are left alone",
+              "text": [
+                "Members can use the chat as normal while someone is in the voice channel."
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "CCCode",
+                    "colour": "#A66BD4",
+                    "image": "/assets/images/avatars/cccode.webp",
+                    "message": "My microphone is broken, so I will type instead"
+                  }
+                },
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "Lianecx",
+                    "colour": "#4F9CF0",
+                    "image": "/assets/images/home/chat/lianecx.webp",
+                    "message": "That is what you said last week"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Spammers are timed out",
+              "text": [
+                "Anyone who keeps sending messages in an empty voice channel is timed out for 20 minutes, and gets a DM that says why."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Timed out", "/assets/images/icons/speaker_red.webp"],
+                    "description": "You have been timed out in `Ewan's Server`",
+                    "fields": [
+                      ["Length", "00:20:00"],
+                      ["Reason", "[VC-CLEANUP] Spamming in an empty voice channel chat"],
+                      ["Total timeouts", "1"]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

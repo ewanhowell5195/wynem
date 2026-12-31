@@ -72,35 +72,48 @@
       ]
     },
     {
-      "name": "Show it with an image",
-      "text": [
-        "Some things are easier to show than to describe."
-      ],
+      "name": "Answer it your way",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
-            "author": ["FAQ", "/assets/images/icons/faq.webp"],
-            "title": "Minecraft: Title",
-            "description": "You can make text that looks like the Minecraft title with `/minecraft titlegenerator`",
-            "image": "/assets/images/home/chat/title.webp"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Leave out the embed",
-      "text": [
-        "Short answers can be sent as a normal message instead."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
-            "content": "The Minecraft server is `play.example.com`, and it always runs the latest version."
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Show it with an image",
+              "text": [
+                "Some things are easier to show than to describe."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
+                    "author": ["FAQ", "/assets/images/icons/faq.webp"],
+                    "title": "Minecraft: Title",
+                    "description": "You can make text that looks like the Minecraft title with `/minecraft titlegenerator`",
+                    "image": "/assets/images/home/chat/title.webp"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Leave out the embed",
+              "text": [
+                "Short answers can be sent as a normal message instead."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/faq" },
+                    "content": "The Minecraft server is `play.example.com`, and it always runs the latest version."
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

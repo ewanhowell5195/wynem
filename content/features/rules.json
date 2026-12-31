@@ -32,18 +32,51 @@
       ]
     },
     {
-      "name": "Bring up the one that matters",
-      "text": [
-        "Anyone can show a rule in chat, so members can remind each other too."
-      ],
+      "name": "Use them anywhere in your server",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/server rules" },
-            "author": ["Rules", "/assets/images/icons/logs.webp"],
-            "description": "## Rule 2: Be respectful and mature\nKeep a respectful tone and be mature throughout conversation. If you have an issue with a member please take it to DMs."
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Bring up the one that matters",
+              "text": [
+                "Anyone can show a rule in chat, so members can remind each other too."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/server rules" },
+                    "author": ["Rules", "/assets/images/icons/logs.webp"],
+                    "description": "## Rule 2: Be respectful and mature\nKeep a respectful tone and be mature throughout conversation. If you have an issue with a member please take it to DMs."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Make them look like yours",
+              "text": [
+                "Choose the title, the message, and the image, then add buttons for anything else that members should read."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Rules", "/assets/images/icons/logs.webp"],
+                    "title": "Minecraft server rules",
+                    "description": "## 1: No griefing\nLeave other people's builds alone.\n## 2: Ask before you borrow\nIf it is in someone else's chest, it is not yours.",
+                    "image": "/assets/images/home/canyon.webp",
+                    "buttons": [
+                      { "label": "Live map", "url": "https://example.com" }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

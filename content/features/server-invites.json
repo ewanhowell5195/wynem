@@ -41,7 +41,8 @@
             "content": "https://discord.com/invite/blockbench"
           }
         }
-      ]
+      ],
+      "band": true
     }
   ]
 }

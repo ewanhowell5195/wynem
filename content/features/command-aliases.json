@@ -42,7 +42,8 @@
             "description": "You can now use `e!caption` to run `e!bottomcaption`"
           }
         }
-      ]
+      ],
+      "band": true
     }
   ]
 }

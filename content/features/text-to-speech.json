@@ -85,39 +85,52 @@
       ]
     },
     {
-      "name": "Choose your own language",
-      "text": [
-        "There are 51 languages and accents. Each member can set their own, and it is used for all of their messages."
-      ],
+      "name": "Make it work for you",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice setttslanguage" },
-            "title": "TTS language set",
-            "description": "Set your TTS language to `en-au`"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Get it as a file",
-      "text": [
-        "If you are not in a voice channel, Wynem sends you an MP3 instead."
-      ],
-      "content": [
-        {
-          "type": "components",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice tts" },
-            "components": [
-              {
-                "type": "file",
-                "name": "tts.mp3",
-                "size": "14.2 KB"
-              }
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Choose your own language",
+              "text": [
+                "There are 51 languages and accents. Each member can set their own, and it is used for all of their messages."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice setttslanguage" },
+                    "title": "TTS language set",
+                    "description": "Set your TTS language to `en-au`"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Get it as a file",
+              "text": [
+                "If you are not in a voice channel, Wynem sends you an MP3 instead."
+              ],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/voice tts" },
+                    "components": [
+                      {
+                        "type": "file",
+                        "name": "tts.mp3",
+                        "size": "14.2 KB"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

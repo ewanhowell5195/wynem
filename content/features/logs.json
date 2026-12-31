@@ -40,119 +40,181 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Members", "Joins, leaves, nicknames, roles, server avatars, voice channels, and accounts that are new to Discord"],
-            ["Messages", "Edits, deletions, bulk deletions, ghost pings, and the first time a reaction is added"],
-            ["Moderation", "Warnings, timeouts, kicks, bans, unbans, notes, purges, and blocked reactions"],
-            ["Server invites", "When an invite is created or deleted"]
+            {
+              "name": "Members",
+              "text": [
+                "Joins, leaves, nicknames, roles, server avatars, voice channels, and accounts that are new to Discord."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#43B481",
+                    "author": ["Role gained", "/assets/images/icons/medal_green.webp"],
+                    "thumbnail": "/assets/images/home/chat/lianecx.webp",
+                    "fields": [
+                      ["Member", "<@Lianecx>"],
+                      ["Role", "<@&Minecrafter>"]
+                    ],
+                    "footer": ["462917380254113792"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Moderation",
+              "text": [
+                "Warnings, timeouts, kicks, bans, unbans, notes, purges, and blocked reactions.",
+                "They show the moderator, the reason, and how many times the member has been warned or timed out before."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#DD2E44",
+                    "author": ["Member timed out", "/assets/images/icons/speaker_red.webp"],
+                    "thumbnail": "/assets/images/avatars/theannoying.webp",
+                    "fields": [
+                      ["Member", "<@TheAnnoying>"],
+                      ["Moderator", "<@Ewan>"],
+                      ["Length", "3 days"],
+                      ["Reason", "Spamming in chat"],
+                      ["Total warnings", "1", true],
+                      ["Total timeouts", "1", true]
+                    ],
+                    "footer": ["524928454937626624"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Messages",
+              "text": [
+                "Edits, deletions, bulk deletions, ghost pings, and the first time a reaction is added."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#43B481",
+                    "author": ["New reaction added", "/assets/images/icons/reaction.webp"],
+                    "description": "**Added by <@unmoo> in <#general>**\n[Jump to message…](/)",
+                    "thumbnail": "/assets/images/home/chat/unmoo.webp",
+                    "fields": [
+                      ["Emoji", "🦀"]
+                    ],
+                    "footer": ["418205936671490048 - 1090728442059771904"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Server invites",
+              "text": [
+                "When an invite is created or deleted, and who made it."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#43B481",
+                    "author": ["Invite created", "/assets/images/icons/door_green.webp"],
+                    "thumbnail": "/assets/images/home/chat/lianecx.webp",
+                    "fields": [
+                      ["Creator", "<@Lianecx>"],
+                      ["Link", "https://discord.gg/wynem"],
+                      ["Channel", "<#general>"],
+                      ["Length", "7 days"],
+                      ["Max uses", "10"]
+                    ],
+                    "footer": ["wynem"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "name": "Read messages that were deleted",
-      "text": [
-        "See what the message said, who sent it, and which channel it was in."
-      ],
+      "name": "See what was said",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "username": "Wynem - Server logs",
-            "nameColour": "var(--dc-text)",
-            "tag": "APP",
-            "colour": "#DD2E44",
-            "author": ["Message deleted", "/assets/images/icons/bin.webp"],
-            "description": "**Sent by <@CCCode> in <#general>**",
-            "thumbnail": "/assets/images/avatars/cccode.webp",
-            "fields": [
-              ["Content", "F8thful is the worst texture pack ever made"]
-            ],
-            "footer": ["391847205518639104 - 1090728442059771904"],
-            "timestamp": "Today at 12:34"
-          }
-        }
-      ]
-    },
-    {
-      "name": "See what an edited message used to say",
-      "text": [
-        "The log shows the message before and after, with a link to where it was sent."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "username": "Wynem - Server logs",
-            "nameColour": "var(--dc-text)",
-            "tag": "APP",
-            "colour": "#6C80F6",
-            "author": ["Message edited", "/assets/images/icons/edit.webp"],
-            "description": "**Sent by <@unmoo> in <#general>**\n[Jump to message…](/)",
-            "thumbnail": "/assets/images/home/chat/unmoo.webp",
-            "fields": [
-              ["Before", "I have never used F8thful"],
-              ["After", "I have always used F8thful"]
-            ],
-            "footer": ["418205936671490048 - 1090728442059771904"],
-            "timestamp": "Today at 12:34"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Check who did what",
-      "text": [
-        "Moderation logs show the moderator, the reason, and how many times the member has been warned or timed out before."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "username": "Wynem - Server logs",
-            "nameColour": "var(--dc-text)",
-            "tag": "APP",
-            "colour": "#DD2E44",
-            "author": ["Member timed out", "/assets/images/icons/speaker_red.webp"],
-            "thumbnail": "/assets/images/avatars/theannoying.webp",
-            "fields": [
-              ["Member", "<@TheAnnoying>"],
-              ["Moderator", "<@Ewan>"],
-              ["Length", "3 days"],
-              ["Reason", "Spamming in chat"],
-              ["Total warnings", "1", true],
-              ["Total timeouts", "1", true]
-            ],
-            "footer": ["524928454937626624"],
-            "timestamp": "Today at 12:34"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Follow role changes",
-      "text": [
-        "Every role that a member gains or loses is logged, so you can tell if somebody was given one that they should not have."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "username": "Wynem - Server logs",
-            "nameColour": "var(--dc-text)",
-            "tag": "APP",
-            "colour": "#43B481",
-            "author": ["Role gained", "/assets/images/icons/medal_green.webp"],
-            "thumbnail": "/assets/images/home/chat/lianecx.webp",
-            "fields": [
-              ["Member", "<@Lianecx>"],
-              ["Role", "<@&Minecrafter>"]
-            ],
-            "footer": ["462917380254113792"],
-            "timestamp": "Today at 12:34"
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Deleted messages",
+              "text": [
+                "Who sent it, what it said, and which channel it was in."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#DD2E44",
+                    "author": ["Message deleted", "/assets/images/icons/bin.webp"],
+                    "description": "**Sent by <@CCCode> in <#general>**",
+                    "thumbnail": "/assets/images/avatars/cccode.webp",
+                    "fields": [
+                      ["Content", "F8thful is the worst texture pack ever made"]
+                    ],
+                    "footer": ["391847205518639104 - 1090728442059771904"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Edited messages",
+              "text": [
+                "The message before and after, with a link to where it was sent."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#6C80F6",
+                    "author": ["Message edited", "/assets/images/icons/edit.webp"],
+                    "description": "**Sent by <@unmoo> in <#general>**\n[Jump to message…](/)",
+                    "thumbnail": "/assets/images/home/chat/unmoo.webp",
+                    "fields": [
+                      ["Before", "I have never used F8thful"],
+                      ["After", "I have always used F8thful"]
+                    ],
+                    "footer": ["418205936671490048 - 1090728442059771904"],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

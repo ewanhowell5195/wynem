@@ -17,81 +17,105 @@
       "name": "Make an avatar that matches your server",
       "wide": true,
       "text": [
-        "Choose one colour and Wynem works out the rest, or set each part yourself. You can also use an image."
+        "Choose one colour and Wynem works out the rest. You can also set the bars, the background, and the shadow yourself, or use an image.",
+        "The dashboard shows you the avatar as you change it."
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "pictures",
+          "square": true,
           "items": [
-            ["Vertical bars", "The bars that go up and down"],
-            ["Horizontal bars", "The bars that go across"],
-            ["Background", "What the logo sits on"],
-            ["Shadow", "The shading where the bars meet"]
+            {
+              "image": "/assets/images/features/customisation/blue.webp",
+              "name": "Blue"
+            },
+            {
+              "image": "/assets/images/features/customisation/purple.webp",
+              "name": "Purple"
+            },
+            {
+              "image": "/assets/images/features/customisation/pink.webp",
+              "name": "Pink"
+            },
+            {
+              "image": "/assets/images/features/customisation/red.webp",
+              "name": "Red"
+            },
+            {
+              "image": "/assets/images/features/customisation/yellow.webp",
+              "name": "Yellow"
+            },
+            {
+              "image": "/assets/images/features/customisation/green.webp",
+              "name": "Green"
+            },
+            {
+              "image": "/assets/images/features/customisation/teal.webp",
+              "name": "Teal"
+            },
+            {
+              "image": "/assets/images/features/customisation/white.webp",
+              "name": "White"
+            }
           ]
         }
       ]
     },
     {
-      "name": "Try out some colours",
-      "text": [
-        "The dashboard shows you the avatar as you change it. You can also set one with a command."
-      ],
+      "name": "Make the rest match",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig avatar" },
-            "avatar": "/assets/images/features/customisation/avatar.webp",
-            "title": "Avatar set",
-            "description": "Set Wynem's avatar for this server",
-            "thumbnail": "/assets/images/features/customisation/avatar.webp"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Use your server's colour",
-      "text": [
-        "The colour is used for every embed that Wynem sends in your server."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig embedcolour" },
-            "colour": "#FE612C",
-            "avatar": "/assets/images/features/customisation/avatar.webp",
-            "title": "Embed colour set",
-            "description": "Set the embed colour to `#FE612C`"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Choose your own prefix",
-      "text": [
-        "Have a main prefix and up to 8 extra ones. If somebody forgets them, they can mention Wynem to find out."
-      ],
-      "content": [
-        {
-          "type": "components",
-          "data": {
-            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "<@Wynem>" },
-            "components": [
-              {
-                "type": "container",
-                "accent": true,
-                "components": [
-                  {
-                    "type": "section",
-                    "text": "## Wynem\nMy default prefix is `e!`, but in this server it is set to `w!`\n\nUse `w!help` to view the commands that are available\n\nAlternative prefixes you can use in this server: `;`",
-                    "thumbnail": "/assets/images/logo/logo.webp"
+          "type": "columns",
+          "items": [
+            {
+              "name": "Use your server's colour",
+              "text": [
+                "The colour is used for every embed that Wynem sends in your server."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/botconfig embedcolour" },
+                    "colour": "#FE612C",
+                    "avatar": "/assets/images/features/customisation/avatar.webp",
+                    "title": "Embed colour set",
+                    "description": "Set the embed colour to `#FE612C`"
                   }
-                ]
-              }
-            ]
-          }
+                }
+              ]
+            },
+            {
+              "name": "Choose your own prefix",
+              "text": [
+                "Have a main prefix and up to 8 extra ones. If somebody forgets them, they can mention Wynem to find out."
+              ],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "<@Wynem>" },
+                    "components": [
+                      {
+                        "type": "container",
+                        "accent": true,
+                        "components": [
+                          {
+                            "type": "section",
+                            "text": "## Wynem\nMy default prefix is `e!`, but in this server it is set to `w!`\n\nUse `w!help` to view the commands that are available\n\nAlternative prefixes you can use in this server: `;`",
+                            "thumbnail": "/assets/images/logo/logo.webp"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },

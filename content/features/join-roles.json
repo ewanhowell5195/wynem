@@ -49,18 +49,50 @@
       ]
     },
     {
-      "name": "Give more than one",
-      "text": [
-        "Have up to 5 join roles, and new members get all of them."
-      ],
+      "name": "Choose what everyone starts with",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/role joinrole" },
-            "title": "Join roles",
-            "description": "These roles are given to members when they join the server\n\n<@&Member>\n<@&Minecrafter>\n<@&Announcements>"
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Give more than one",
+              "text": [
+                "Have up to 5 join roles, and new members get all of them."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/role joinrole" },
+                    "title": "Join roles",
+                    "description": "These roles are given to members when they join the server\n\n<@&Member>\n<@&Minecrafter>\n<@&Announcements>"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Let them pick the rest",
+              "text": [
+                "Use [button roles](/features/button-roles) for anything that members should choose for themselves."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "title": "What do you want to hear about?",
+                    "description": "Press a button to get the role, and press it again to remove it.",
+                    "buttons": [
+                      { "label": "Events", "emoji": "star", "style": "blue" },
+                      { "label": "Resource packs", "emoji": "grass", "style": "green" }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

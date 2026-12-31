@@ -21,17 +21,72 @@
       "name": "Choose what sets it off",
       "wide": true,
       "text": [
-        "These would all reply to a different set of messages if you used the words `pack download`."
+        "These auto-responses all use the words `pack download`, but each one replies to different messages."
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Full message", "Only when the message is exactly \"pack download\""],
-            ["Message contains", "When it has \"pack download\" anywhere in it"],
-            ["Words in order", "When it has both words in that order, such as \"is the pack free to download\""],
-            ["Words in any order", "When it has both words anywhere, such as \"where can I download the pack\""]
+            {
+              "name": "Full message",
+              "text": [
+                "Only when the message is exactly those words."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "pack download" },
+                    "content": "You can get the pack at https://example.com"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Contains",
+              "text": [
+                "When the message has them together, anywhere in it."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Is there a new pack download yet?" },
+                    "content": "You can get the pack at https://example.com"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Words in order",
+              "text": [
+                "When the message has both words in that order, even if there are others between them."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Is the pack free to download?" },
+                    "content": "You can get the pack at https://example.com"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Words in any order",
+              "text": [
+                "When the message has both words, wherever they are."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "Where can I download the pack?" },
+                    "content": "You can get the pack at https://example.com"
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
@@ -90,7 +145,8 @@
             "sendMessage(`That message was ${words.length} words long`)"
           ]
         }
-      ]
+      ],
+      "band": true
     }
   ]
 }

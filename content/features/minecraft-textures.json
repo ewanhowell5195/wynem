@@ -36,6 +36,112 @@
       ]
     },
     {
+      "name": "Get more than textures",
+      "wide": true,
+      "text": [
+        "These use the same versions and resource packs."
+      ],
+      "content": [
+        {
+          "type": "tabs",
+          "items": [
+            {
+              "name": "Blocks",
+              "text": [
+                "See any [block](/commands/minecraftblock) as a 3D render. If the block is animated, the render is too."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/minecraft resourcepacks block" },
+                    "title": "Enchanting Table",
+                    "fields": [
+                      ["Version", "`26.3`", true],
+                      ["Block ID", "`enchanting_table`", true]
+                    ],
+                    "image": "/assets/images/features/minecraft-textures/enchanting_table.webp"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Items",
+              "text": [
+                "See an [item](/commands/minecraftitem) the way it looks in your inventory."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/minecraft resourcepacks item" },
+                    "title": "Crossbow",
+                    "fields": [
+                      ["Version", "`26.3`", true],
+                      ["Item ID", "`crossbow`", true]
+                    ],
+                    "image": "/assets/images/features/minecraft-textures/crossbow.webp"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Game files",
+              "text": [
+                "Download all of the [files](/commands/minecraftassets) for a version, or a whole resource pack."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraft resourcepacks assets" },
+                    "description": "[Minecraft **26.3** assets](/commands/minecraftassets)"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Look inside resource packs",
+      "wide": true,
+      "band": true,
+      "text": [
+        "Give the name of a pack to see its version of a texture. These are the carved pumpkin.",
+        "Wynem keeps the packs up to date by itself. If yours is missing, you can [submit it on GitHub](https://github.com/ewanhowell5195/WynemResourcePacks)."
+      ],
+      "content": [
+        {
+          "type": "pictures",
+          "square": true,
+          "items": [
+            {
+              "image": "/assets/images/features/minecraft-textures/faithful_32x.webp",
+              "name": "faithful_32x",
+              "to": "/commands/minecrafttexture"
+            },
+            {
+              "image": "/assets/images/features/minecraft-textures/dokucraft_light.webp",
+              "name": "dokucraft_light",
+              "to": "/commands/minecrafttexture"
+            },
+            {
+              "image": "/assets/images/features/minecraft-textures/f8thful.webp",
+              "name": "f8thful",
+              "to": "/commands/minecrafttexture"
+            },
+            {
+              "image": "/assets/images/features/minecraft-textures/mspainted.webp",
+              "name": "mspainted",
+              "to": "/commands/minecrafttexture"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Use them in image commands",
       "text": [
         "Write `texture:diamond_ore` where an image command asks for an image. Add a version to the end, such as `texture:steve:1.20.4`, to choose which one."
@@ -52,41 +158,6 @@
               }
             ]
           }
-        }
-      ]
-    },
-    {
-      "name": "Look inside resource packs",
-      "text": [
-        "Wynem keeps the packs up to date by itself. If yours is missing, you can [submit it on GitHub](https://github.com/ewanhowell5195/WynemResourcePacks)."
-      ],
-      "content": [
-        {
-          "type": "list",
-          "layout": "stacked",
-          "items": [
-            ["Faithful", "`faithful_32x` `faithful_64x`"],
-            ["Dokucraft", "`dokucraft_light` `dokucraft_dark` `dokucraft_high` `dokucraft_dwarven`"],
-            ["Smaller than normal", "`f8thful` `4thful`"],
-            ["Something different", "`barely_default` `mspainted` `ice_cream` `faithless`"]
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Get more than textures",
-      "text": [
-        "These use the same versions and resource packs."
-      ],
-      "content": [
-        {
-          "type": "list",
-          "layout": "stacked",
-          "items": [
-            ["[Blocks](/commands/minecraftblock)", "See any block as a 3D render"],
-            ["[Items](/commands/minecraftitem)", "See an item the way it looks in your inventory"],
-            ["[Game files](/commands/minecraftassets)", "Download all of the files for a version"]
-          ]
         }
       ]
     }

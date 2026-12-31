@@ -15,56 +15,133 @@
     {
       "name": "From a button to a private chat",
       "wide": true,
-      "text": [
-        "Make up to 25 types of ticket, for reports, ban appeals, partnerships, or anything else."
-      ],
+      "text": [],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "columns",
           "items": [
-            ["Choose a type", "Members pick what they need help with from a menu"],
-            ["Fill in a form", "Ask up to 5 questions, so you have the details before you reply"],
-            ["Talk in private", "Wynem opens a thread for the member and everyone with your support role"]
+            {
+              "name": "Press a button",
+              "text": [
+                "Put the buttons in any channel. Members pick what they need help with, then fill in a form."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Tickets", "/assets/images/icons/faq.webp"],
+                    "description": "Click below to create a new <#tickets> ticket!",
+                    "buttons": [
+                      { "label": "Create ticket", "emoji": "plus", "style": "green" },
+                      { "label": "Close ticket", "emoji": "door", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Talk in private",
+              "text": [
+                "Wynem opens a thread for the member and your support team, with their answers at the top."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "<@CCCode>, a member of <@&Support> (<@Ewan>) will be with you shortly!",
+                    "author": ["[Ban Appeal] CCCode's Ticket", "/assets/images/icons/faq.webp"],
+                    "fields": [
+                      ["Why were you banned?", "I said that F8thful was the worst texture pack ever made"],
+                      ["Why should you be unbanned?", "I have since tried F8thful, and I was wrong"]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Close it when you are done",
+              "text": [
+                "Closed tickets stay in the channel's list of threads, so you can read one again or reopen it."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "description": "Ticket closed by <@Ewan>"
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "name": "Open one from anywhere",
+      "name": "Make your own forms",
+      "wide": true,
+      "band": true,
       "text": [
-        "Put the buttons in any channel. Each type of ticket has its own form, and you choose which answers are required."
+        "Have up to 25 types of ticket. Each one can ask up to 5 questions, and you choose which answers are required."
       ],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "author": ["Tickets", "/assets/images/icons/faq.webp"],
-            "description": "Click below to create a new <#tickets> ticket!",
-            "buttons": [
-              { "label": "Create ticket", "emoji": "plus", "style": "green" },
-              { "label": "Close ticket", "emoji": "door", "style": "red" }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Start with everything you need",
-      "text": [
-        "The answers are at the top of the thread, and Wynem pings one member of your support team to handle it."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "content": "<@CCCode>, a member of <@&Support> (<@Ewan>) will be with you shortly!",
-            "author": ["[Ban Appeal] CCCode's Ticket", "/assets/images/icons/faq.webp"],
-            "fields": [
-              ["Why were you banned?", "I said that F8thful was the worst texture pack ever made"],
-              ["Why should you be unbanned?", "I have since tried F8thful, and I was wrong"]
-            ]
-          }
+          "type": "tabs",
+          "items": [
+            {
+              "name": "Report a member",
+              "text": [
+                "Find out what happened before you reply."
+              ],
+              "content": [
+                {
+                  "type": "modal",
+                  "data": {
+                    "title": "Ticket: Report",
+                    "rows": [
+                      ["Who are you reporting?", "Their username", true],
+                      ["What did they do?", "Tell us what happened, and where", true, 1000]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Partnerships",
+              "text": [
+                "Get the details of their server up front, so you do not have to ask for them."
+              ],
+              "content": [
+                {
+                  "type": "modal",
+                  "data": {
+                    "title": "Ticket: Partnership",
+                    "rows": [
+                      ["What is your server about?", "Describe it in a sentence or two", true, 1000],
+                      ["Server invite", "https://discord.gg/", true]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Technical support",
+              "text": [
+                "Ask for the things you always need to know."
+              ],
+              "content": [
+                {
+                  "type": "modal",
+                  "data": {
+                    "title": "Ticket: Support",
+                    "rows": [
+                      ["Which version are you using?", "26.3", true],
+                      ["What is going wrong?", "Include the error message if there is one", true, 1000]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -81,20 +158,6 @@
             "author": ["Your ticket could not be created", "/assets/images/icons/error.webp"],
             "title": "Moderator applications are closed",
             "description": "We are not looking for new moderators at the moment. We will post in <#announcements> when that changes."
-          }
-        }
-      ]
-    },
-    {
-      "name": "Close it when you are done",
-      "text": [
-        "Closed tickets stay in the channel's list of threads, so you can read one again or reopen it."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "description": "Ticket closed by <@Ewan>"
           }
         }
       ]

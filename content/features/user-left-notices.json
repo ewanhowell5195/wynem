@@ -40,11 +40,43 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "columns",
           "items": [
-            ["Normal", "Says that the person has left the server"],
-            ["Rude", "Says the same thing, and makes fun of you for it"]
+            {
+              "name": "Normal",
+              "text": [
+                "Says that the person has left the server."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Are you still selling that castle?" },
+                    "colour": "#DD2E44",
+                    "author": ["User left", "/assets/images/icons/door_red.webp"],
+                    "description": "The user you replied to (<@TheAnnoying>) has left the server"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Rude",
+              "text": [
+                "Says the same thing, and makes fun of you for it."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "Do you want to join our Minecraft server?" },
+                    "colour": "#DD2E44",
+                    "author": ["Ghosted 💀", "/assets/images/icons/door_red.webp"],
+                    "description": "Congratulations, you just replied to a ghost. 👻",
+                    "footer": ["The user you replied to has left the server"]
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
@@ -52,20 +84,31 @@
     {
       "name": "If your server can take it",
       "text": [
-        "The rude version picks a different insult each time. This is one of the nicer ones."
+        "The rude version picks a different insult each time. These are some of the nicer ones."
       ],
       "content": [
         {
           "type": "embed",
           "data": {
-            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "Do you want to join our Minecraft server?" },
+            "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "Can you send me that texture again?" },
             "colour": "#DD2E44",
-            "author": ["Ghosted 💀", "/assets/images/icons/door_red.webp"],
-            "description": "Congratulations, you just replied to a ghost. 👻",
+            "author": ["Vanished into the void", "/assets/images/icons/door_red.webp"],
+            "description": "They ran like it was a horror movie",
+            "footer": ["The user you replied to has left the server"]
+          }
+        },
+        {
+          "type": "embed",
+          "data": {
+            "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Same time tomorrow?" },
+            "colour": "#DD2E44",
+            "author": ["Took the L and left", "/assets/images/icons/door_red.webp"],
+            "description": "Left the server just to avoid you, tragic",
             "footer": ["The user you replied to has left the server"]
           }
         }
-      ]
+      ],
+      "band": true
     }
   ]
 }

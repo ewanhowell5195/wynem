@@ -47,42 +47,55 @@
       ]
     },
     {
-      "name": "Everyone is included",
-      "text": [
-        "If a message pinged several people or a role, one notice covers all of them."
-      ],
+      "name": "Nobody gets away with it",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "colour": "#DD2E44",
-            "author": ["Ghost ping!", "/assets/images/icons/warning_red.webp"],
-            "description": "A ping ninja strikes again! <@Ewan>, <@Lianecx>, and <@CCCode> were pinged by <@unmoo>"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Keep a record of it",
-      "text": [
-        "Turn on the ghost ping [log](/features/logs) to find out who keeps doing it. It works even if the notices are turned off."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "username": "Wynem - Server logs",
-            "nameColour": "var(--dc-text)",
-            "tag": "APP",
-            "colour": "#DD2E44",
-            "author": ["Ghost ping detected", "/assets/images/icons/warning_red.webp"],
-            "fields": [
-              ["Channel", "<#general>"],
-              ["Pinger", "<@unmoo>"],
-              ["Pinged", "<@Ewan>, <@Lianecx>, <@CCCode>"]
-            ],
-            "timestamp": "Today at 12:34"
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Everyone is included",
+              "text": [
+                "If a message pinged several people or a role, one notice covers all of them."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "colour": "#DD2E44",
+                    "author": ["Ghost ping!", "/assets/images/icons/warning_red.webp"],
+                    "description": "A ping ninja strikes again! <@Ewan>, <@Lianecx>, and <@CCCode> were pinged by <@unmoo>"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Keep a record of it",
+              "text": [
+                "Turn on the ghost ping [log](/features/logs) to find out who keeps doing it. It works even if the notices are turned off."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "username": "Wynem - Server logs",
+                    "nameColour": "var(--dc-text)",
+                    "tag": "APP",
+                    "colour": "#DD2E44",
+                    "author": ["Ghost ping detected", "/assets/images/icons/warning_red.webp"],
+                    "fields": [
+                      ["Channel", "<#general>"],
+                      ["Pinger", "<@unmoo>"],
+                      ["Pinged", "<@Ewan>, <@Lianecx>, <@CCCode>"]
+                    ],
+                    "timestamp": "Today at 12:34"
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

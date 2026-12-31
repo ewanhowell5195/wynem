@@ -68,71 +68,119 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Warnings", "The reason, the date, and the moderator who gave it"],
-            ["Timeouts", "The same as a warning, along with how long it lasted"],
-            ["Notes", "Anything you want other moderators to know. Members are never told about their notes"]
+            {
+              "name": "Warnings",
+              "text": [
+                "The reason, the date, and the moderator who gave it.",
+                "You can also see how many they have had before."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/warn" },
+                    "author": ["Member warned", "/assets/images/icons/warning_red.webp"],
+                    "description": "<@CCCode> has been warned",
+                    "fields": [
+                      ["Reason", "Posting memes in <#general> instead of <#memes>"],
+                      ["Total warnings", "2"]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Timeouts",
+              "text": [
+                "The same as a warning, along with how long it lasted."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/timeout" },
+                    "author": ["Member timed out", "/assets/images/icons/speaker_red.webp"],
+                    "description": "<@TheAnnoying> has been timed out",
+                    "fields": [
+                      ["Length", "3 days"],
+                      ["Reason", "Spamming in chat"],
+                      ["Total timeouts", "1"]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Notes",
+              "text": [
+                "Anything you want other moderators to know, but that does not deserve a warning.",
+                "Members are never told about their notes."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation addnote" },
+                    "author": ["Note added", "/assets/images/icons/edit.webp"],
+                    "description": "A note has been added for <@unmoo>",
+                    "fields": [
+                      ["Note", "Says they are friends with CCCode. They are not."]
+                    ]
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "name": "Give a warning",
-      "text": [
-        "The reason is saved with the warning, and you can see how many they have had before."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/warn" },
-            "author": ["Member warned", "/assets/images/icons/warning_red.webp"],
-            "description": "<@CCCode> has been warned",
-            "fields": [
-              ["Reason", "Posting memes in <#general> instead of <#memes>"],
-              ["Total warnings", "2"]
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Leave notes for your team",
-      "text": [
-        "Add a note when something is worth remembering, but does not deserve a warning."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/moderation addnote" },
-            "author": ["Note added", "/assets/images/icons/edit.webp"],
-            "description": "A note has been added for <@unmoo>",
-            "fields": [
-              ["Note", "Says they are friends with CCCode. They are not."]
-            ]
-          }
-        }
-      ]
-    },
-    {
       "name": "Tell members what they did wrong",
+      "wide": true,
+      "band": true,
       "text": [
         "Members get a DM when they are warned, timed out, kicked, or banned, with the reason that you gave."
       ],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "author": ["Warned", "/assets/images/icons/warning_red.webp"],
-            "description": "You have been warned in `Ewan's Server`",
-            "fields": [
-              ["Reason", "Spamming in chat"],
-              ["Total warnings", "1"]
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Warned",
+              "text": [],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Warned", "/assets/images/icons/warning_red.webp"],
+                    "description": "You have been warned in `Ewan's Server`",
+                    "fields": [
+                      ["Reason", "Spamming in chat"],
+                      ["Total warnings", "1"]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Kicked",
+              "text": [],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "author": ["Kicked", "/assets/images/icons/kick.webp"],
+                    "description": "You have been kicked from `Ewan's Server`",
+                    "fields": [
+                      ["Reason", "Using somebody else's artwork without asking"]
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },

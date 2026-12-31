@@ -42,48 +42,82 @@
       ]
     },
     {
-      "name": "Post your updates",
-      "text": [
-        "Longer announcements are a lot easier to read when they are split up."
-      ],
+      "name": "Use them for anything",
+      "wide": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "colour": "#F6A821",
-            "title": "Version 2.4 is out!",
-            "thumbnail": "/assets/images/logo/ewan.webp",
-            "description": "This update adds the new mobs, and fixes a lot of bugs.",
-            "fields": [
-              ["Added", "• Textures for all of the new mobs\n• A 3D model for the bow"],
-              ["Fixed", "• The missing texture on signs\n• Water looking too dark"]
-            ],
-            "buttons": [
-              { "label": "Download", "url": "https://example.com" }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Introduce your team",
-      "text": [
-        "Put fields next to each other to fit more in."
-      ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "colour": "#9B59B6",
-            "title": "Meet the team",
-            "description": "If you need help, any of us can answer your questions.",
-            "fields": [
-              ["Admins", "<@Ewan>\n<@CCCode>", true],
-              ["Moderators", "<@TheAnnoying>\n<@unmoo>", true],
-              ["Helpers", "<@Lianecx>", true]
-            ],
-            "footer": ["Please do not DM us. Open a ticket instead."]
-          }
+          "type": "tabs",
+          "items": [
+            {
+              "name": "Updates",
+              "text": [
+                "Longer announcements are a lot easier to read when they are split up."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "colour": "#F6A821",
+                    "title": "Version 2.4 is out!",
+                    "thumbnail": "/assets/images/logo/ewan.webp",
+                    "description": "This update adds the new mobs, and fixes a lot of bugs.",
+                    "fields": [
+                      ["Added", "• Textures for all of the new mobs\n• A 3D model for the bow"],
+                      ["Fixed", "• The missing texture on signs\n• Water looking too dark"]
+                    ],
+                    "buttons": [
+                      { "label": "Download", "url": "https://example.com" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Your team",
+              "text": [
+                "Put fields next to each other to fit more in."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "colour": "#9B59B6",
+                    "title": "Meet the team",
+                    "description": "If you need help, any of us can answer your questions.",
+                    "fields": [
+                      ["Admins", "<@Ewan>\n<@CCCode>", true],
+                      ["Moderators", "<@TheAnnoying>\n<@unmoo>", true],
+                      ["Helpers", "<@Lianecx>", true]
+                    ],
+                    "footer": ["Please do not DM us. Open a ticket instead."]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Useful links",
+              "text": [
+                "Keep everything your members look for in one place."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "colour": "#3A8DFF",
+                    "title": "Useful links",
+                    "description": "Everything you need is here. If something is missing, tell us in <#suggestions>.",
+                    "thumbnail": "/assets/images/logo/ewan.webp",
+                    "buttons": [
+                      { "label": "Website", "url": "https://example.com" },
+                      { "label": "Downloads", "url": "https://example.com" },
+                      { "label": "Support", "url": "https://example.com" }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -105,7 +139,8 @@
             ]
           }
         }
-      ]
+      ],
+      "band": true
     }
   ]
 }

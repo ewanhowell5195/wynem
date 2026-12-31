@@ -54,22 +54,54 @@
     },
     {
       "name": "It does not have to be art",
+      "wide": true,
+      "band": true,
       "text": [
-        "The name is only a suggestion. It works just as well for a photography or building server."
+        "The name is only a suggestion. It works just as well for photos, builds, or anything else your members make."
       ],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "content": "By <@Lianecx>",
-            "author": ["lianecx - Click here to open", "/assets/images/home/chat/lianecx.webp", "/"],
-            "description": "I nearly dropped my phone in this waterfall",
-            "image": "/assets/images/home/waterfall.webp",
-            "footer": ["Submit your own using /server artchive submit"],
-            "buttons": [
-              { "emoji": "bin", "style": "red" }
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Photos",
+              "text": [],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "By <@Lianecx>",
+                    "author": ["lianecx - Click here to open", "/assets/images/home/chat/lianecx.webp", "/"],
+                    "description": "I nearly dropped my phone in this waterfall",
+                    "image": "/assets/images/home/waterfall.webp",
+                    "footer": ["Submit your own using /server artchive submit"],
+                    "buttons": [
+                      { "emoji": "bin", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Logos",
+              "text": [],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "By <@unmoo>",
+                    "author": ["unmoo - Click here to open", "/assets/images/home/chat/unmoo.webp", "/"],
+                    "description": "The new title for our Minecraft server",
+                    "image": "/assets/images/features/minecraft-titles/cherry.webp",
+                    "footer": ["Submit your own using /server artchive submit"],
+                    "buttons": [
+                      { "emoji": "bin", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }

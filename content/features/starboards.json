@@ -34,21 +34,53 @@
     },
     {
       "name": "Collect more than one kind of post",
+      "wide": true,
+      "band": true,
       "text": [
         "Have one starboard for your members' best work, and another for the funniest things they say."
       ],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "content": "😂 12",
-            "author": ["unmoo", "/assets/images/home/chat/unmoo.webp"],
-            "description": "I have been mining for two hours and I just realised I am in creative mode",
-            "fields": [
-              ["Original message", "[Jump to message!](/)"]
-            ],
-            "footer": ["Funniest messages • Today at 12:34"]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "The best work",
+              "text": [],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "<:star:> 9",
+                    "author": ["Lianecx", "/assets/images/home/chat/lianecx.webp"],
+                    "description": "I got up at five in the morning for this",
+                    "fields": [
+                      ["Original message", "[Jump to message!](/)"]
+                    ],
+                    "image": "/assets/images/home/canyon.webp",
+                    "footer": ["Starboard • Today at 12:34"]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "The funniest messages",
+              "text": [],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "content": "😂 12",
+                    "author": ["unmoo", "/assets/images/home/chat/unmoo.webp"],
+                    "description": "I have been mining for two hours and I just realised I am in creative mode",
+                    "fields": [
+                      ["Original message", "[Jump to message!](/)"]
+                    ],
+                    "footer": ["Funniest messages • Today at 12:34"]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },

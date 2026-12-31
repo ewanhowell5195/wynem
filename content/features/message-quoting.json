@@ -26,14 +26,117 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Images", "The image is shown in full"],
-            ["Files", "You get a link to download them"],
-            ["Embeds", "They are copied under the quote"],
-            ["Stickers", "Their names are listed"],
-            ["Forum posts", "The title and first message are shown"]
+            {
+              "name": "Forum posts",
+              "text": [
+                "The title and first message are shown, so everyone can see what the post is about without having to open it."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/1090728442059771904" },
+                    "author": ["Forum post by CCCode", "/assets/images/icons/quote.webp", "/"],
+                    "title": "How do I make a texture glow?",
+                    "thumbnail": "/assets/images/avatars/cccode.webp",
+                    "description": "I want the eyes on my mob to glow in the dark, like the ones on an enderman. Is there a way to do that with a resource pack?",
+                    "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+                    "timestamp": "Today at 12:34",
+                    "buttons": [
+                      { "label": "Jump", "url": "/" },
+                      { "emoji": "bin", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Files",
+              "text": [
+                "You get a link to download them."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/911224713169211412/1090728442059771904" },
+                    "author": ["Message sent by unmoo", "/assets/images/icons/quote.webp", "/"],
+                    "thumbnail": "/assets/images/home/chat/unmoo.webp",
+                    "description": "This is the world from last summer, in case anyone still wants it",
+                    "fields": [
+                      ["Attached file", "**[summer_world.zip](https://example.com)**"]
+                    ],
+                    "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+                    "timestamp": "Today at 12:34",
+                    "buttons": [
+                      { "label": "Jump", "url": "/" },
+                      { "emoji": "bin", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Embeds",
+              "text": [
+                "They are copied under the quote."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/911224713169211412/1090728442059771904" },
+                    "author": ["Message sent by CCCode", "/assets/images/icons/quote.webp", "/"],
+                    "thumbnail": "/assets/images/avatars/cccode.webp",
+                    "description": "Do not forget about this!",
+                    "fields": [
+                      ["Additional content", "`[1 Embed]`"]
+                    ],
+                    "embeds": [
+                      {
+                        "colour": "#43B481",
+                        "title": "Movie night",
+                        "description": "Saturday at 8pm in <#Lounge>"
+                      }
+                    ],
+                    "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+                    "timestamp": "Today at 12:34",
+                    "buttons": [
+                      { "label": "Jump", "url": "/" },
+                      { "emoji": "bin", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Stickers",
+              "text": [
+                "Their names are listed."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/911224713169211412/1090728442059771904" },
+                    "author": ["Message sent by TheAnnoying", "/assets/images/icons/quote.webp", "/"],
+                    "thumbnail": "/assets/images/avatars/theannoying.webp",
+                    "description": "Good morning everyone",
+                    "fields": [
+                      ["1 Sticker", "Wave"]
+                    ],
+                    "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
+                    "timestamp": "Today at 12:34",
+                    "buttons": [
+                      { "label": "Jump", "url": "/" },
+                      { "emoji": "bin", "style": "red" }
+                    ]
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
@@ -55,31 +158,8 @@
             "timestamp": "Today at 12:34"
           }
         }
-      ]
-    },
-    {
-      "name": "Point people to a forum post",
-      "text": [
-        "Everyone can see what the post is about without having to open it."
       ],
-      "content": [
-        {
-          "type": "embed",
-          "data": {
-            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "https://discord.com/channels/911223311135047680/1090728442059771904" },
-            "author": ["Forum post by CCCode", "/assets/images/icons/quote.webp", "/"],
-            "title": "How do I make a texture glow?",
-            "thumbnail": "/assets/images/avatars/cccode.webp",
-            "description": "I want the eyes on my mob to glow in the dark, like the ones on an enderman. Is there a way to do that with a resource pack?",
-            "footer": ["Quoted by Ewan", "/assets/images/logo/ewan.webp"],
-            "timestamp": "Today at 12:34",
-            "buttons": [
-              { "label": "Jump", "url": "/" },
-              { "emoji": "bin", "style": "red" }
-            ]
-          }
-        }
-      ]
+      "band": true
     }
   ]
 }

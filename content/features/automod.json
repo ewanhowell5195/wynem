@@ -18,22 +18,123 @@
   },
   "sections": [
     {
-      "name": "Members are told what they did wrong",
+      "name": "What each rule stops",
       "wide": true,
       "text": [
-        "Discord blocks the message before anyone else sees it, then shows the member a reason that matches the rule."
+        "Discord blocks the message before anyone else sees it, then shows the member the reason."
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Disguised Discord links", "\"Please do not disguise Discord links\""],
-            ["Disguised invites", "\"Please do not disguise server invite links\""],
-            ["All disguised links", "\"Please do not use disguised links\""],
-            ["Invites", "\"Please do not send Discord invites\""],
-            ["Large text", "\"Please do not use markdown titles\""],
-            ["Letter spam", "\"Please do not spam letters\""]
+            {
+              "name": "Discord links",
+              "text": [
+                "Links that pretend to go to Discord.",
+                "Members are told: \"Please do not disguise Discord links\""
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "TheAnnoying",
+                    "colour": "#E67E22",
+                    "image": "/assets/images/avatars/theannoying.webp",
+                    "message": "I got free Nitro from this! [https://discord.com/nitro](https://example.com)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Fake invites",
+              "text": [
+                "Links that pretend to be an invite to another server.",
+                "Members are told: \"Please do not disguise server invite links\""
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "TheAnnoying",
+                    "colour": "#E67E22",
+                    "image": "/assets/images/avatars/theannoying.webp",
+                    "message": "This is the Blockbench server: [https://discord.gg/blockbench](https://example.com)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Hidden links",
+              "text": [
+                "Any link that is hidden behind other text.",
+                "Members are told: \"Please do not use disguised links\""
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "TheAnnoying",
+                    "colour": "#E67E22",
+                    "image": "/assets/images/avatars/theannoying.webp",
+                    "message": "Vote for my build [here](https://example.com)"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Invites",
+              "text": [
+                "Invites to other servers.",
+                "Members are told: \"Please do not send Discord invites\""
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "TheAnnoying",
+                    "colour": "#E67E22",
+                    "image": "/assets/images/avatars/theannoying.webp",
+                    "message": "Everyone join my server! https://discord.gg/example"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Large text",
+              "text": [
+                "Messages that use Discord's heading sizes.",
+                "Members are told: \"Please do not use markdown titles\""
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "TheAnnoying",
+                    "colour": "#E67E22",
+                    "image": "/assets/images/avatars/theannoying.webp",
+                    "message": "# LOOK AT MY NEW SKIN"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Letter spam",
+              "text": [
+                "The same letter over and over again.",
+                "Members are told: \"Please do not spam letters\""
+              ],
+              "content": [
+                {
+                  "type": "message",
+                  "data": {
+                    "name": "TheAnnoying",
+                    "colour": "#E67E22",
+                    "image": "/assets/images/avatars/theannoying.webp",
+                    "message": "NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
@@ -52,7 +153,8 @@
             "description": "The following AutoMod rules have been added to the server:\n`discordlinks` `disguisedservers` `markdownlinks` `invites` `markdowntitles` `letterspam`\n\nYou can customise them further from the server's AutoMod settings page"
           }
         }
-      ]
+      ],
+      "band": true
     }
   ]
 }

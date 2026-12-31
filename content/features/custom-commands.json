@@ -31,65 +31,123 @@
       ],
       "content": [
         {
-          "type": "list",
-          "layout": "grid",
+          "type": "tabs",
           "items": [
-            ["Send a message", "It can include the member's name, the date, and other placeholders"],
-            ["Send an embed", "Made with the same builder as [custom embeds](/features/custom-embeds)"],
-            ["Send link buttons", "Up to 25 in one message"],
-            ["Edit an image", "Put someone's image into your own template"],
-            ["Run your own code", "For anything that the other types cannot do"]
+            {
+              "name": "Send a message",
+              "text": [
+                "It can include the member's name, the date, and other [placeholders](/guides/placeholders)."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/customcommand" },
+                    "content": "Good morning <@Lianecx>! The next event is on Saturday, so remember to sign up in <#events>."
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Send an embed",
+              "text": [
+                "Made with the same builder as [custom embeds](/features/custom-embeds)."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/customcommand" },
+                    "colour": "#F6A821",
+                    "title": "Commissions are open",
+                    "description": "I am making resource packs, models, and skins.",
+                    "fields": [
+                      ["Price", "Depends on the size", true],
+                      ["Wait", "About two weeks", true]
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Send link buttons",
+              "text": [
+                "Up to 25 in one message."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
+                    "buttons": [
+                      { "label": "Website", "url": "https://example.com" },
+                      { "label": "Downloads", "url": "https://example.com" },
+                      { "label": "YouTube", "url": "https://example.com" }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Run your own code",
+              "text": [
+                "Write some JavaScript for anything that the other types cannot do. [The custom code guide](/guides/custom-code) shows you how."
+              ],
+              "content": [
+                {
+                  "type": "code",
+                  "code": [
+                    "const answers = [\"Yes\", \"No\", \"Maybe\", \"Ask again later\"]",
+                    "answers[Math.floor(Math.random() * answers.length)]"
+                  ]
+                },
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
+                    "components": [
+                      {
+                        "type": "container",
+                        "accent": true,
+                        "components": [
+                          "Ask again later"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
       "name": "Make your own image commands",
+      "wide": true,
+      "band": true,
       "text": [
         "Choose a background, then where the image goes on it. You can rotate it, stretch it to fit a shape, or put it behind the background, and use up to 3 images at once."
       ],
       "content": [
         {
-          "type": "components",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
-            "components": [
-              {
-                "type": "image",
-                "url": "/assets/images/features/custom-commands/wanted.webp"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "name": "Write your own code",
-      "text": [
-        "Write some JavaScript, and Wynem runs it when somebody uses the command. [The custom code guide](/guides/custom-code) shows you how."
-      ],
-      "content": [
-        {
-          "type": "code",
-          "code": [
-            "const answers = [\"Yes\", \"No\", \"Maybe\", \"Ask again later\"]",
-            "answers[Math.floor(Math.random() * answers.length)]"
+          "type": "steps",
+          "contain": true,
+          "signs": ["add", "equal"],
+          "items": [
+            {
+              "image": "/assets/images/features/custom-commands/poster.webp",
+              "name": "Your background"
+            },
+            {
+              "image": "/assets/images/avatars/theannoying.webp",
+              "name": "Someone's avatar"
+            },
+            {
+              "image": "/assets/images/features/custom-commands/wanted.webp",
+              "name": "What Wynem sends"
+            }
           ]
-        },
-        {
-          "type": "components",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/customcommand" },
-            "components": [
-              {
-                "type": "container",
-                "accent": true,
-                "components": [
-                  "Ask again later"
-                ]
-              }
-            ]
-          }
         }
       ]
     },

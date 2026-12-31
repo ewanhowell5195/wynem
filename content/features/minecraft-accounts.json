@@ -37,38 +37,51 @@
       ]
     },
     {
-      "name": "Link it once",
-      "text": [
-        "Your account is linked to you and not to a server, so it works everywhere, including in DMs."
-      ],
+      "name": "It works everywhere",
+      "wide": true,
+      "band": true,
+      "text": [],
       "content": [
         {
-          "type": "embed",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft setaccount" },
-            "title": "Account set",
-            "description": "Set `EwanHowell` as your Minecraft account"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Use someone else's",
-      "text": [
-        "Mention a member who has linked their account, instead of asking for their username."
-      ],
-      "content": [
-        {
-          "type": "components",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraftskins render" },
-            "components": [
-              {
-                "type": "image",
-                "url": "/assets/images/features/minecraft-accounts/render.webp"
-              }
-            ]
-          }
+          "type": "columns",
+          "items": [
+            {
+              "name": "Link it once",
+              "text": [
+                "Your account is linked to you and not to a server, so it works everywhere, including in DMs."
+              ],
+              "content": [
+                {
+                  "type": "embed",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft setaccount" },
+                    "title": "Account set",
+                    "description": "Set `EwanHowell` as your Minecraft account"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Use someone else's",
+              "text": [
+                "Mention a member who has linked their account, instead of asking for their username."
+              ],
+              "content": [
+                {
+                  "type": "components",
+                  "data": {
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraftskins render" },
+                    "components": [
+                      {
+                        "type": "image",
+                        "url": "/assets/images/features/minecraft-accounts/render.webp"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     }
