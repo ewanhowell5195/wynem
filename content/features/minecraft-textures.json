@@ -4,7 +4,7 @@
   "demo": {
     "type": "embed",
     "data": {
-      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/minecraft resourcepacks texture" },
+      "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "minecraft resourcepacks texture" },
       "title": "steve.png",
       "fields": [
         ["Version", "`1.20.4`", true],
@@ -43,7 +43,7 @@
       ],
       "content": [
         {
-          "type": "tabs",
+          "type": "columns",
           "items": [
             {
               "name": "Blocks",
@@ -54,7 +54,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "name": "/minecraft resourcepacks block" },
+                    "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "e!block enchanting_table" },
                     "title": "Enchanting Table",
                     "fields": [
                       ["Version", "`26.3`", true],
@@ -74,7 +74,7 @@
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "name": "/minecraft resourcepacks item" },
+                    "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "e!item crossbow" },
                     "title": "Crossbow",
                     "fields": [
                       ["Version", "`26.3`", true],
@@ -88,19 +88,54 @@
             {
               "name": "Game files",
               "text": [
-                "Download all of the [files](/commands/minecraftassets) for a version, or a whole resource pack."
+                "[Compare](/commands/versiondifference) two versions, or [download](/commands/minecraftassets) all of the files for one."
               ],
               "content": [
                 {
                   "type": "embed",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "/minecraft resourcepacks assets" },
+                    "reply": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "e!versiondiff 26.2 26.3" },
+                    "title": "**26.2** vs **26.3**",
+                    "url": "https://cccode.pages.dev/version-diff/?26.2,26.3",
+                    "footer": ["Minecraft assets comparison"]
+                  }
+                },
+                {
+                  "type": "embed",
+                  "data": {
+                    "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "e!assets 26.3" },
                     "description": "[Minecraft **26.3** assets](/commands/minecraftassets)"
                   }
                 }
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Use textures in image commands",
+      "text": [
+        "Write `texture:diamond_ore` where an image command asks for an image. Add a version to the end, such as `texture:steve:1.20.4`, to choose which one."
+      ],
+      "content": [
+        {
+          "type": "components",
+          "data": {
+            "reply": { "name": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "message": "e!petpet texture:diamond_ore" },
+            "components": [
+              {
+                "type": "container",
+                "components": [
+                  {
+                    "type": "image",
+                    "url": "/assets/images/features/minecraft-textures/petpet.webp"
+                  },
+                  "-# petpet.gif - 112x112 - 18.9 KB"
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -138,26 +173,6 @@
               "to": "/commands/minecrafttexture"
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "Use them in image commands",
-      "text": [
-        "Write `texture:diamond_ore` where an image command asks for an image. Add a version to the end, such as `texture:steve:1.20.4`, to choose which one."
-      ],
-      "content": [
-        {
-          "type": "components",
-          "data": {
-            "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "/imagecompositing gallery" },
-            "components": [
-              {
-                "type": "image",
-                "url": "/assets/images/features/minecraft-textures/gallery.webp"
-              }
-            ]
-          }
         }
       ]
     }
