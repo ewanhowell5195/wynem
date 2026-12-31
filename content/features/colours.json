@@ -1,4 +1,5 @@
 {
+  "images": ["features/colours/hueshift.webp", "features/colours/gradientmap.webp", "features/colours/colourise.webp", "features/colours/saturate.webp"],
   "link": { "label": "View the colour command", "to": "/commands/colour" },
   "demo": {
     "type": "embed",

@@ -1,4 +1,5 @@
 {
+  "images": ["features/join-messages/welcome.webp"],
   "link": { "to": "/dashboard/join-messages" },
   "commands": "/commands/server/joinmessages",
   "demo": {

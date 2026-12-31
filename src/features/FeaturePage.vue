@@ -7,6 +7,7 @@
   import Button from "../kit/Button.vue"
   import FeatureTiles from "./FeatureTiles.vue"
   import { features } from "./features.js"
+  import { linkLabel } from "./names.js"
 
   const props = defineProps({ feature: Object, content: Object })
 
@@ -30,7 +31,7 @@
           <h1 class="ui-display">{{ feature.name }}</h1>
           <p class="ui-large">{{ feature.description }}</p>
           <div class="buttons">
-            <Button :to="content.link.to">{{ content.link.label ?? "Set up in the dashboard" }}</Button>
+            <Button :to="content.link.to">{{ linkLabel(content.link) }}</Button>
             <Button v-if="content.commands" secondary :to="content.commands">View commands</Button>
           </div>
         </div>

@@ -1,4 +1,5 @@
 {
+  "images": ["features/minecraft-skins/kick.webp"],
   "link": { "label": "View the commands", "to": "/commands/minecraft/skins" },
   "demo": {
     "type": "components",

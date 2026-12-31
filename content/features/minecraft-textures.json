@@ -1,4 +1,5 @@
 {
+  "images": ["features/minecraft-textures/enchanting_table.webp", "features/minecraft-textures/crossbow.webp", "features/minecraft-textures/faithful_32x.webp", "features/minecraft-textures/mspainted.webp"],
   "link": { "label": "View the command", "to": "/commands/minecrafttexture" },
   "commands": "/commands/minecraft/resourcepacks",
   "demo": {

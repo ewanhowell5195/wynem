@@ -1,4 +1,5 @@
 {
+  "images": ["features/customisation/blue.webp", "features/customisation/green.webp", "features/customisation/pink.webp", "features/customisation/yellow.webp"],
   "link": { "to": "/dashboard/appearance" },
   "commands": "/commands/bot",
   "demo": {

@@ -1,4 +1,5 @@
 {
+  "images": ["features/gifs/transition.webp", "features/gifs/explode.webp", "features/gifs/rainbow.webp", "features/gifs/slidecompare.webp"],
   "link": { "label": "View the commands", "to": "/commands/images/gifs" },
   "demo": {
     "type": "components",
