@@ -5,10 +5,10 @@
   "demo": {
     "type": "modal",
     "data": {
-      "title": "Ticket: Commission",
+      "title": "Ticket: Support",
       "rows": [
-        ["What is your budget?", "How much would you like to spend?", true],
-        ["What would you like made?", "Describe it in as much detail as you can", true, 1000]
+        ["What do you need help with?", "Describe it in as much detail as you can", true, 1000],
+        ["What have you tried so far?", "Restarting the game"]
       ]
     }
   },
@@ -50,10 +50,10 @@
                   "type": "embed",
                   "data": {
                     "content": "<@CCCode>, a member of <@&Support> (<@Ewan>) will be with you shortly!",
-                    "author": ["[Commission] CCCode's Ticket", "/assets/images/icons/faq.webp"],
+                    "author": ["[Support] CCCode's Ticket", "/assets/images/icons/faq.webp"],
                     "fields": [
-                      ["What is your budget?", "£5, or a shoutout to my 12 followers"],
-                      ["What would you like made?", "Every texture in the game, but in 512x. I need it by Friday"]
+                      ["What do you need help with?", "My screen is completely black and nothing is loading"],
+                      ["What have you tried so far?", "I turned my monitor on. It is fine now, thank you"]
                     ]
                   }
                 }
@@ -125,7 +125,7 @@
               ]
             },
             {
-              "name": "Technical support",
+              "name": "Bug reports",
               "text": [
                 "Ask for the things you always need to know."
               ],
@@ -133,7 +133,7 @@
                 {
                   "type": "modal",
                   "data": {
-                    "title": "Ticket: Support",
+                    "title": "Ticket: Bug Report",
                     "rows": [
                       ["Which version are you using?", "26.3", true],
                       ["What is going wrong?", "Include the error message if there is one", true, 1000]
