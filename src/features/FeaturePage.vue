@@ -68,6 +68,9 @@
     :deep(.embed-image)
       max-width: unquote("min(400px, 100vw - 172px, 100cqw - 89px)")
 
+    :deep(.has-thumbnail > .embed-image)
+      max-width: unquote("min(100%, 400px, 100vw - 172px)")
+
   .hero
     min-height: 460px
 
