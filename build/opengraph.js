@@ -30,6 +30,7 @@ function writeCategory(path, category) {
 
 writePage("dashboard", { title: "Dashboard - Wynem", description: "Manage Wynem in your servers" })
 writePage("colours", { title: "Colours - Wynem", description: "View a colour palette" })
+writePage("contact", { title: "Contact - Wynem", description: "Get help with Wynem, report a bug, or suggest something new" })
 writePage("privacy", { title: "Privacy Policy - Wynem", description: "View the Privacy Policy for Wynem" })
 writePage("terms", { title: "Terms of Service - Wynem", description: "View the Terms of Service for Wynem" })
 writePage("guides", { title: "Guides - Wynem", description: "Learn more about using Wynem" })

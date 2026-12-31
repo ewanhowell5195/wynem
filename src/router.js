@@ -44,6 +44,11 @@ const pages = [
     meta: { title: "Colours - Wynem", frame: true }
   },
   {
+    path: "/contact",
+    component: () => import("./pages/contact.vue"),
+    meta: { title: "Contact - Wynem", frame: true }
+  },
+  {
     path: "/privacy",
     component: () => import("./pages/privacy.vue"),
     meta: { title: "Privacy Policy - Wynem", frame: true }

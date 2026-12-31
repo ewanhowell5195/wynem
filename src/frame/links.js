@@ -10,7 +10,7 @@ export const links = {
   twitter: { label: "Twitter", icon: "twitter", href: "https://twitter.com/WynemBot", outside: true },
   bluesky: { label: "Bluesky", icon: "bluesky", href: "https://bsky.app/profile/wynem.com", outside: true },
   donate: { label: "Donate", href: "https://ko-fi.com/ewanhowell", outside: true },
-  contact: { label: "Contact", href: "mailto:contact@wynem.com", outside: true },
+  contact: { label: "Contact", to: "/contact" },
   privacy: { label: "Privacy", to: "/privacy" },
   terms: { label: "Terms", to: "/terms" }
 }
