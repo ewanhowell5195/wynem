@@ -74,7 +74,7 @@
       align-items: center
       gap: var(--ui-space-1)
       height: 56px
-      padding-right: unquote("max(var(--frame-pad), 56px - max(0px, (100% - var(--frame-width) - var(--frame-pad) * 2) / 2))")
+      padding-right: unquote("max(var(--frame-pad), 56px - max(0px, (100% - var(--frame-wide) - var(--frame-pad) * 2) / 2))")
 
   .blue
     --nav-text: #FFF

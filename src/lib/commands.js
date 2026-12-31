@@ -20,7 +20,7 @@ export const pathToCategory = path => `/commands/${path.join("/")}`
 
 export const findCategory = path => path.reduce((category, name) => Object.hasOwn(category?.categories ?? {}, name) ? category.categories[name] : undefined, data.value)
 
-export function findCommand(name) {
+function findCommand(name) {
   const { commands } = data.value
   if (Object.hasOwn(commands, name)) return name
   return Object.keys(commands).find(id => commands[id].aliases?.includes(name))

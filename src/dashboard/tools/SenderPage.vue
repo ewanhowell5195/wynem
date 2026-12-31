@@ -58,7 +58,7 @@
     align-items: center
     gap: var(--ui-space-3) var(--ui-space-4)
 
-  .bar > .field, .bar > .channel
+  .bar > .channel
     flex: 1 1 240px
     max-width: 340px
 
@@ -96,7 +96,7 @@
       min-width: 0
 
   @container page (max-width: 600px)
-    .bar > .field, .bar > .channel
+    .bar > .channel
       max-width: none
 
     .buttons

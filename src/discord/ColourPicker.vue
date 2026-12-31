@@ -2,13 +2,9 @@
   import Icon from "./Icon.js"
   import { useColourPicker } from "../lib/colour.js"
 
-  const props = defineProps({ default: { type: String, default: null }, icon: { type: String, default: "chevron" } })
-
   const colour = defineModel({ type: String })
 
-  const { container, popout, input, open, above, hue, saturation, value, inputText, drag, moveArea, moveHue, onInput, reset, toggle } = useColourPicker(colour, () => props.default)
-
-  defineExpose({ toggle })
+  const { container, popout, input, open, above, hue, saturation, value, inputText, drag, moveArea, moveHue, onInput, reset, toggle } = useColourPicker(colour, () => null)
 </script>
 
 <template>
@@ -16,8 +12,8 @@
     <div class="embed-select colour-field" :class="{ active: open }" @click="toggle">
       <div class="colour-swatch" :class="{ empty: !colour }" :style="{ background: colour && `#${colour}` }"></div>
       <div class="colour-text" :class="{ placeholder: !colour }">{{ colour ? `#${colour}` : "Choose a colour" }}</div>
-      <div v-if="colour && colour !== props.default" class="colour-clear" @click.stop="reset"><Icon name="close" /></div>
-      <Icon :name="icon" />
+      <div v-if="colour" class="colour-clear" @click.stop="reset"><Icon name="close" /></div>
+      <Icon name="chevron" />
     </div>
     <div v-show="open" class="colour-popout" :class="{ above }" ref="popout">
       <div class="colour-area" :style="{ backgroundColor: `hsl(${hue}, 100%, 50%)` }" @pointerdown="drag($event, moveArea)" @pointermove="drag($event, moveArea)">

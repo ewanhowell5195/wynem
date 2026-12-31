@@ -17,7 +17,7 @@ const pages = [
   {
     path: "/",
     component: () => import("./pages/home.vue"),
-    meta: { title: "Wynem", frame: true, flush: true },
+    meta: { title: "Wynem", frame: true },
     beforeEnter(to) {
       const redirect = homeRedirect(to.query)
       if (redirect) return Object.assign(redirect, { replace: true })
@@ -27,28 +27,28 @@ const pages = [
     path: "/dashboard/:id([0-9]+|personal)?/:section([\\w-]+)?/:action(new|edit|import|duplicate)?/:name?/:command?",
     component: () => import("./pages/dashboard.vue"),
     props: true,
-    meta: { title: "Dashboard - Wynem", frame: true, flush: true }
+    meta: { title: "Dashboard - Wynem", frame: true }
   },
   {
     path: "/commands/:path(.*)?",
     component: () => import("./pages/commands.vue"),
     props: true,
-    meta: { title: "Commands - Wynem", frame: true, flush: true, find: to => import("./commands/route.js").then(({ findRoute }) => findRoute(to)) }
+    meta: { title: "Commands - Wynem", frame: true, find: to => import("./commands/route.js").then(({ findRoute }) => findRoute(to)) }
   },
   {
     path: "/colours",
     component: () => import("./pages/colours.vue"),
-    meta: { title: "Colours - Wynem", frame: true, flush: true }
+    meta: { title: "Colours - Wynem", frame: true }
   },
   {
     path: "/privacy",
     component: () => import("./pages/privacy.vue"),
-    meta: { title: "Privacy Policy - Wynem", frame: true, flush: true }
+    meta: { title: "Privacy Policy - Wynem", frame: true }
   },
   {
     path: "/terms",
     component: () => import("./pages/terms.vue"),
-    meta: { title: "Terms of Service - Wynem", frame: true, flush: true }
+    meta: { title: "Terms of Service - Wynem", frame: true }
   }
 ]
 
@@ -116,7 +116,7 @@ router.beforeEach(async to => {
 router.afterEach((to, from, failure) => {
   if (failure || silent || (to.path === from.path && to.hash !== from.hash)) return
   view.value++
-  if (to.meta.frame && !to.path.startsWith("/kit")) nextTick(analytics)
+  if (to.meta.frame) nextTick(analytics)
 })
 
 legacy.install(router, parentRoute)

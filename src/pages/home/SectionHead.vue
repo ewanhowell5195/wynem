@@ -1,9 +1,9 @@
 <script setup>
-  defineProps({ label: String, title: String, text: String, centred: Boolean })
+  defineProps({ label: String, title: String, text: String })
 </script>
 
 <template>
-  <header class="section-head" :class="{ centred }">
+  <header class="section-head">
     <span v-if="label" class="label">{{ label }}</span>
     <h2 class="ui-title">{{ title }}</h2>
     <p v-if="text" class="ui-large">{{ text }}</p>
@@ -29,9 +29,4 @@
   p
     margin: var(--ui-space-3) 0 0
     color: var(--ui-text-soft)
-
-  .centred
-    margin-left: auto
-    margin-right: auto
-    text-align: center
 </style>

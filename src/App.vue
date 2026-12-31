@@ -17,7 +17,7 @@
 <template>
   <Legacy v-if="legacy" />
   <div v-else class="ui">
-    <Frame v-if="meta.frame" :flush="meta.flush">
+    <Frame v-if="meta.frame">
       <RouterView />
     </Frame>
     <RouterView v-else />
