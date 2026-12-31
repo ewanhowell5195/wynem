@@ -68,6 +68,7 @@
       height: auto
       width: auto
       max-width: 100%
+      border-radius: 8px
 
   .cv2-spoiler
     position: relative
