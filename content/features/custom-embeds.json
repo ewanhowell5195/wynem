@@ -13,7 +13,7 @@
       ],
       "image": "/assets/images/home/fjord.webp",
       "buttons": [
-        { "label": "Read the rules", "url": "https://example.com" }
+        { "label": "Read the rules", "url": "https://ewanhowell.com/" }
       ]
     }
   },
@@ -67,7 +67,7 @@
                       ["Fixed", "• The missing texture on signs\n• Water looking too dark"]
                     ],
                     "buttons": [
-                      { "label": "Download", "url": "https://example.com" }
+                      { "label": "Download", "url": "https://ewanhowell.com/resourcepacks/" }
                     ]
                   }
                 }
@@ -109,9 +109,9 @@
                     "description": "Everything you need is here. If something is missing, tell us in <#suggestions>.",
                     "thumbnail": "/assets/images/logo/ewan.webp",
                     "buttons": [
-                      { "label": "Website", "url": "https://example.com" },
-                      { "label": "Downloads", "url": "https://example.com" },
-                      { "label": "Support", "url": "https://example.com" }
+                      { "label": "Website", "url": "https://ewanhowell.com/" },
+                      { "label": "Downloads", "url": "https://ewanhowell.com/resourcepacks/" },
+                      { "label": "Support", "url": "https://ewanhowell.com/" }
                     ]
                   }
                 }

@@ -11,8 +11,8 @@
         ["It does not show up?", "Check that it was made for your version of Minecraft"]
       ],
       "buttons": [
-        { "label": "Download the pack", "url": "https://example.com" },
-        { "label": "Full instructions", "url": "https://example.com" }
+        { "label": "Download the pack", "url": "https://ewanhowell.com/resourcepacks/" },
+        { "label": "Full instructions", "url": "https://ewanhowell.com/" }
       ]
     }
   },
@@ -37,7 +37,7 @@
                   "type": "embed",
                   "data": {
                     "reply": { "name": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "message": "pack download" },
-                    "content": "You can get the pack at https://example.com"
+                    "content": "You can get the pack at https://ewanhowell.com"
                   }
                 }
               ]
@@ -52,7 +52,7 @@
                   "type": "embed",
                   "data": {
                     "reply": { "name": "Lianecx", "colour": "#4F9CF0", "image": "/assets/images/home/chat/lianecx.webp", "message": "Is there a new pack download yet?" },
-                    "content": "You can get the pack at https://example.com"
+                    "content": "You can get the pack at https://ewanhowell.com"
                   }
                 }
               ]
@@ -67,7 +67,7 @@
                   "type": "embed",
                   "data": {
                     "reply": { "name": "unmoo", "colour": "#3BA55D", "image": "/assets/images/home/chat/unmoo.webp", "message": "Is the pack free to download?" },
-                    "content": "You can get the pack at https://example.com"
+                    "content": "You can get the pack at https://ewanhowell.com"
                   }
                 }
               ]
@@ -82,7 +82,7 @@
                   "type": "embed",
                   "data": {
                     "reply": { "name": "TheAnnoying", "colour": "#E67E22", "image": "/assets/images/avatars/theannoying.webp", "message": "Where can I download the pack?" },
-                    "content": "You can get the pack at https://example.com"
+                    "content": "You can get the pack at https://ewanhowell.com"
                   }
                 }
               ]

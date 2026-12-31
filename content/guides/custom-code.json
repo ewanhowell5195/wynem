@@ -104,7 +104,7 @@
           "type": "embed",
           "data": {
             "colour": "#43B481",
-            "title": "Wynem and friends",
+            "title": "Ewan's Server",
             "description": "Welcome to the server!",
             "fields": [
               ["Members", "1234", true],

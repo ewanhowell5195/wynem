@@ -56,12 +56,12 @@
             "If you need any help, send a message to {{owner}}. The rules of {{server}} are in the rules channel."
           ]
         },
-        "When Ewan joins, Wynem sends this:",
+        "When unmoo joins, Wynem sends this:",
         {
           "type": "embed",
           "data": {
-            "title": "Welcome to Wynem and friends",
-            "description": "Hello Ewan, it is great to have you here!\n\nIf you need any help, send a message to <@Lianecx>. The rules of Wynem and friends are in the rules channel."
+            "title": "Welcome to Ewan's Server",
+            "description": "Hello unmoo, it is great to have you here!\n\nIf you need any help, send a message to <@Ewan>. The rules of Ewan's Server are in the rules channel."
           }
         }
       ]

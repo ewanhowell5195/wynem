@@ -5,13 +5,13 @@
     "type": "embed",
     "data": {
       "author": ["Banned", "/assets/images/icons/ban.webp"],
-      "title": "You have been banned from `Wynem and friends`",
+      "title": "You have been banned from `Ewan's Server`",
       "fields": [
         ["Reason", "Advertising your own server in DMs, after being asked to stop"]
       ],
       "footer": ["It is recommended to wait at least a week before making a ban appeal"],
       "buttons": [
-        { "label": "Appeal ban", "url": "https://example.com/banappeal" }
+        { "label": "Appeal ban", "url": "https://ewanhowell.com/banappeal" }
       ]
     }
   },
@@ -54,7 +54,7 @@
                   "data": {
                     "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "server banappeal" },
                     "author": ["Ban appeal link", "/assets/images/icons/ban.webp"],
-                    "description": "Server ban appeal link: https://example.com/banappeal"
+                    "description": "Server ban appeal link: https://ewanhowell.com/banappeal"
                   }
                 }
               ]
@@ -69,7 +69,7 @@
                   "type": "embed",
                   "data": {
                     "title": "Before you go",
-                    "description": "If you have been banned and think it was a mistake, you can appeal at https://example.com/banappeal\n\nAppeals are read every weekend, so please be patient."
+                    "description": "If you have been banned and think it was a mistake, you can appeal at https://ewanhowell.com/banappeal\n\nAppeals are read every weekend, so please be patient."
                   }
                 }
               ]

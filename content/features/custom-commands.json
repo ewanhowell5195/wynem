@@ -10,15 +10,15 @@
       "thumbnail": "/assets/images/emojis/grass.webp",
       "description": "Everyone is welcome! You do not need to ask, but please read the rules before you start building.",
       "fields": [
-        ["Address", "`play.example.com`", true],
+        ["Address", "`play.ewanhowell.com`", true],
         ["Version", "`26.2`", true],
         ["Bedrock port", "`19132`"],
         ["Need help?", "Ask in <#minecraft>, or ping <@&Server Staff>"]
       ],
       "footer": ["The world is backed up every night"],
       "buttons": [
-        { "label": "How to join", "url": "https://example.com" },
-        { "label": "Live map", "url": "https://example.com" }
+        { "label": "How to join", "url": "https://ewanhowell.com/" },
+        { "label": "Live map", "url": "https://ewanhowell.com/" }
       ]
     }
   },
@@ -80,9 +80,9 @@
                   "data": {
                     "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "customcommand" },
                     "buttons": [
-                      { "label": "Website", "url": "https://example.com" },
-                      { "label": "Downloads", "url": "https://example.com" },
-                      { "label": "YouTube", "url": "https://example.com" }
+                      { "label": "Website", "url": "https://ewanhowell.com/" },
+                      { "label": "Downloads", "url": "https://ewanhowell.com/resourcepacks/" },
+                      { "label": "YouTube", "url": "https://www.youtube.com/ewanhowell" }
                     ]
                   }
                 }

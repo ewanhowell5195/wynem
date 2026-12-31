@@ -108,7 +108,7 @@
                   "type": "embed",
                   "data": {
                     "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "faq" },
-                    "content": "The Minecraft server is `play.example.com`, and it always runs the latest version."
+                    "content": "The Minecraft server is `play.ewanhowell.com`, and it always runs the latest version."
                   }
                 }
               ]
