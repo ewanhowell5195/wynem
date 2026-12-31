@@ -25,29 +25,19 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../kit/links.styl"
+
   .categories
     display: grid
     grid-template-columns: repeat(3, minmax(0, 1fr))
     gap: var(--ui-space-4)
 
   .category
+    card-link()
     display: flex
     flex-direction: column
     gap: var(--ui-space-3)
     padding: var(--ui-space-5)
-    border-radius: var(--ui-radius-panel)
-    background-color: var(--ui-surface)
-    color: var(--ui-text)
-    text-decoration: none
-    user-select: none
-    transition: background-color var(--ui-speed), box-shadow var(--ui-speed)
-
-    &:hover
-      background-color: var(--ui-field)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 3px var(--ui-blue-ring)
 
   .top
     display: flex

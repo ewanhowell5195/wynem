@@ -20,6 +20,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../kit/links.styl"
+
   h2
     margin: 0
 
@@ -30,23 +32,11 @@
     margin-top: var(--ui-space-5)
 
   .tile
+    card-link()
     display: flex
     flex-direction: column
     align-items: flex-start
     padding: var(--ui-space-5)
-    border-radius: var(--ui-radius-panel)
-    background-color: var(--ui-surface)
-    color: var(--ui-text)
-    text-decoration: none
-    user-select: none
-    transition: background-color var(--ui-speed)
-
-    &:hover
-      background-color: var(--ui-field)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 3px var(--ui-blue-ring)
 
     strong
       margin-top: var(--ui-space-4)

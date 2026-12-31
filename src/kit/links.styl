@@ -1,0 +1,38 @@
+muted-link()
+  border-radius: var(--ui-radius-small)
+  color: var(--ui-text-muted)
+  font: var(--ui-type-small)
+  font-weight: 500
+  text-decoration: none
+  user-select: none
+  transition: color var(--ui-speed)
+
+  &:hover
+    color: var(--ui-text)
+
+  &:focus-visible
+    outline: none
+    box-shadow: 0 0 0 3px var(--ui-blue-ring)
+
+text-link()
+  border-radius: var(--ui-radius-small)
+  color: var(--ui-blue-text)
+
+  &:focus-visible
+    outline: none
+    box-shadow: 0 0 0 3px var(--ui-blue-ring)
+
+card-link()
+  border-radius: var(--ui-radius-panel)
+  background-color: var(--ui-surface)
+  color: var(--ui-text)
+  text-decoration: none
+  user-select: none
+  transition: background-color var(--ui-speed), box-shadow var(--ui-speed)
+
+  &:hover
+    background-color: var(--ui-field)
+
+  &:focus-visible
+    outline: none
+    box-shadow: 0 0 0 3px var(--ui-blue-ring)

@@ -21,20 +21,15 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../kit/links.styl"
+
   .server-tile
+    card-link()
     display: flex
     flex-direction: column
     overflow: hidden
-    border-radius: var(--ui-radius-panel)
-    background-color: var(--ui-surface)
-    color: var(--ui-text)
-    text-decoration: none
-    user-select: none
-    transition: background-color var(--ui-speed), box-shadow var(--ui-speed)
 
     &:hover
-      background-color: var(--ui-field)
-
       .background
         opacity: .75
 
@@ -46,10 +41,6 @@
 
       svg
         fill: var(--ui-text)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 3px var(--ui-blue-ring)
 
   .cover
     position: relative

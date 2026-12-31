@@ -30,6 +30,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../kit/links.styl"
+
   .code-block, .dc, dl
     margin: var(--ui-space-5) 0 0
 
@@ -69,12 +71,7 @@
 
   p, dl
     :deep(a)
-      border-radius: var(--ui-radius-small)
-      color: var(--ui-blue-text)
-
-      &:focus-visible
-        outline: none
-        box-shadow: 0 0 0 3px var(--ui-blue-ring)
+      text-link()
 
   dt
     color: var(--ui-text)

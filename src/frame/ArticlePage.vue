@@ -82,6 +82,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../kit/links.styl"
+
   .article
     max-width: var(--frame-narrow)
     color: var(--ui-text-soft)
@@ -116,12 +118,7 @@
         color: var(--ui-text-faint)
 
     :deep(a)
-      border-radius: var(--ui-radius-small)
-      color: var(--ui-blue-text)
-
-      &:focus-visible
-        outline: none
-        box-shadow: 0 0 0 3px var(--ui-blue-ring)
+      text-link()
 
   header
     margin-bottom: var(--ui-space-6)

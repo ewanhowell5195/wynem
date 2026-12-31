@@ -19,6 +19,8 @@
 </template>
 
 <style lang="stylus" scoped>
+  @import "../kit/links.styl"
+
   .command-heading
     margin-bottom: var(--ui-space-6)
 
@@ -30,20 +32,7 @@
     margin-bottom: var(--ui-space-2)
 
   a
-    border-radius: var(--ui-radius-small)
-    color: var(--ui-text-muted)
-    font: var(--ui-type-small)
-    font-weight: 500
-    text-decoration: none
-    user-select: none
-    transition: color var(--ui-speed)
-
-    &:hover
-      color: var(--ui-text)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 3px var(--ui-blue-ring)
+    muted-link()
 
   svg
     width: 14px
