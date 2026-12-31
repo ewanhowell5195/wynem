@@ -47,7 +47,7 @@ export const settings = [
   { key: "logs", label: "Logs", description: "Keep a record of everything that happens in your server.", on: true },
   { key: "join", label: "Join messages", description: "Welcome new members when they join.", on: true },
   { key: "quoting", label: "Message quoting", description: "Quote a message whenever its link is sent.", on: false },
-  { key: "cleanup", label: "Voice chat cleanup", description: "Delete voice channel chat messages once everyone has left.", on: true }
+  { key: "cleanup", label: "Voice chat cleanup", description: "Delete messages in a voice channel's chat while nobody is in it.", on: true }
 ]
 
 export const images = {
