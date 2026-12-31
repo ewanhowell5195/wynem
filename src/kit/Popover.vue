@@ -1,6 +1,7 @@
 <script setup>
   import { ref, nextTick } from "vue"
   import { onClickOutside } from "../lib/outside.js"
+  import { closeOnEscape } from "../lib/popout.js"
 
   defineProps({ fill: Boolean, right: Boolean })
   const emit = defineEmits(["open"])
@@ -34,12 +35,7 @@
     container.value.querySelector("button")?.focus({ preventScroll: true })
   }
 
-  function onEscape(e) {
-    if (!open.value) return
-    e.preventDefault()
-    e.stopPropagation()
-    close()
-  }
+  const onEscape = closeOnEscape(open, close)
 
   onClickOutside(container, () => open.value = false)
 </script>

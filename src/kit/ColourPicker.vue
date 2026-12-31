@@ -1,6 +1,7 @@
 <script setup>
   import Icon from "../components/Icon.js"
   import { useColourPicker } from "../lib/colour.js"
+  import { closeOnEscape } from "../lib/popout.js"
   import Field from "./Field.vue"
 
   const props = defineProps({ label: String, help: String, error: String, ariaLabel: String, invalid: Boolean, default: { type: String, default: null }, placeholder: { type: String, default: "Choose a colour" }, disabled: Boolean })
@@ -16,12 +17,10 @@
 
   defineExpose({ show: toggle })
 
-  function onEscape(e) {
-    if (!open.value) return
-    e.stopPropagation()
+  const onEscape = closeOnEscape(open, () => {
     open.value = false
     container.value.querySelector(".control").focus()
-  }
+  })
 </script>
 
 <template>

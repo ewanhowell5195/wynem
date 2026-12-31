@@ -1,7 +1,7 @@
 <script setup>
   import { ref, computed, watch, nextTick } from "vue"
   import Icon from "../components/Icon.js"
-  import { scrollToOption, usePopout } from "../lib/popout.js"
+  import { runKey, scrollToOption, usePopout } from "../lib/popout.js"
   import Field from "./Field.vue"
   import { toItems } from "./options.js"
 
@@ -55,16 +55,12 @@
   }
 
   function onKey(e) {
-    const actions = {
+    runKey(e, {
       ArrowDown: () => move(1),
       ArrowUp: () => move(-1),
       Enter: () => pick(shown.value[active.value]),
       Escape: close
-    }
-    if (!actions[e.key]) return
-    e.preventDefault()
-    e.stopPropagation()
-    actions[e.key]()
+    })
   }
 
   watch(filtered, () => open.value && show())

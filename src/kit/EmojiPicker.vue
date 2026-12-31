@@ -2,7 +2,7 @@
   import { ref, computed, nextTick } from "vue"
   import Icon from "../components/Icon.js"
   import { customEmoji, emojiKey } from "../lib/choices.js"
-  import { scrollToOption, usePopout } from "../lib/popout.js"
+  import { runKey, scrollToOption, usePopout } from "../lib/popout.js"
   import Emoji from "./Emoji.vue"
   import Field from "./Field.vue"
 
@@ -63,18 +63,14 @@
   }
 
   function onKey(e) {
-    const actions = {
+    runKey(e, {
       ArrowRight: () => move(1),
       ArrowLeft: () => move(-1),
       ArrowDown: () => moveRow(1),
       ArrowUp: () => moveRow(-1),
       Enter: () => pick(shown.value[active.value]),
       Escape: close
-    }
-    if (!actions[e.key]) return
-    e.preventDefault()
-    e.stopPropagation()
-    actions[e.key]()
+    })
   }
 </script>
 

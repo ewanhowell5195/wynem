@@ -12,6 +12,18 @@ export function scrollToOption(list, option, centre) {
   else if (offsetTop + offsetHeight > scrollTop + clientHeight) list.scrollTop = offsetTop + offsetHeight - clientHeight
 }
 
+export function runKey(e, actions) {
+  const action = actions[e.key]
+  if (!action) return
+  e.preventDefault()
+  e.stopPropagation()
+  action()
+}
+
+export function closeOnEscape(open, close) {
+  return e => open.value && runKey(e, { Escape: close })
+}
+
 export function usePopout(container, button) {
   const open = ref(false)
   const upwards = ref(false)
@@ -31,18 +43,11 @@ export function usePopout(container, button) {
     button.value.focus({ preventScroll: true })
   }
 
-  function onEscape(e) {
-    if (!open.value) return
-    e.preventDefault()
-    e.stopPropagation()
-    close()
-  }
-
   function onFocusOut(e) {
     if (e.relatedTarget && !container.value.contains(e.relatedTarget)) open.value = false
   }
 
   onClickOutside(container, () => open.value = false)
 
-  return { open, upwards, space, show, close, onEscape, onFocusOut }
+  return { open, upwards, space, show, close, onEscape: closeOnEscape(open, close), onFocusOut }
 }
