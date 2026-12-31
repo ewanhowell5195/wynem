@@ -35,6 +35,7 @@
 
   .embed-buttons
     display: flex
+    max-width: 100%
     margin-top: 8px
     gap: 8px
     flex-wrap: wrap

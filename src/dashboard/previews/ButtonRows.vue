@@ -18,12 +18,4 @@
     gap: 8px
     max-width: 100%
     margin-top: 8px
-
-  .embed-button
-    max-width: 100%
-
-    :deep(div)
-      min-width: 0
-      overflow: hidden
-      text-overflow: ellipsis
 </style>

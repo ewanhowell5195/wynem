@@ -26,6 +26,7 @@
     padding: 3px 11px
     gap: 4px
     min-width: 60px
+    max-width: 100%
     min-height: 32px
     height: 32px
     box-sizing: border-box
@@ -45,11 +46,17 @@
     &:active
       background-color: var(--dc-secondary-active)
 
+    > div
+      overflow: hidden
+      text-overflow: ellipsis
+
     > img
+      flex: none
       width: 19.25px
       height: 19.25px
 
     > svg
+      flex: none
       width: 16px
       height: 16px
       fill: var(--dc-text)
