@@ -1,11 +1,11 @@
 <script setup>
   import Icon from "../components/Icon.js"
 
-  defineProps({ icon: String })
+  defineProps({ icon: String, colour: { type: String, default: "blue" } })
 </script>
 
 <template>
-  <span class="icon-tile"><Icon :name="icon" /></span>
+  <span class="icon-tile" :style="{ '--tile': `var(--ui-${colour}-tint)`, '--tile-icon': `var(--ui-${colour}-text)` }"><Icon :name="icon" /></span>
 </template>
 
 <style lang="stylus" scoped>
@@ -17,10 +17,10 @@
     width: 36px
     height: 36px
     border-radius: var(--ui-radius)
-    background-color: var(--ui-blue-tint)
+    background-color: var(--tile)
 
   svg
     width: 20px
     height: 20px
-    fill: var(--ui-blue-text)
+    fill: var(--tile-icon)
 </style>

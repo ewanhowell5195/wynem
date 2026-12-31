@@ -4,6 +4,7 @@
   import ThemeSample from "./ThemeSample.vue"
   import Button from "../../kit/Button.vue"
   import IconButton from "../../kit/IconButton.vue"
+  import IconTile from "../../kit/IconTile.vue"
   import Spinner from "../../kit/Spinner.vue"
   import TextInput from "../../kit/TextInput.vue"
   import TextArea from "../../kit/TextArea.vue"
@@ -50,7 +51,7 @@
     },
     { name: "Text", swatches: [["text", "Main"], ["text-soft", "Labels"], ["text-muted", "Descriptions"], ["text-faint", "Placeholders"]] },
     { name: "Blue", swatches: [["blue", "Main"], ["blue-hover", "Hover"], ["blue-active", "Pressed"], ["blue-text", "Text"], ["blue-tint", "Tint"]] },
-    { name: "Status", swatches: [["red", "Danger"], ["red-text", "Danger text"], ["amber", "Warning"], ["green", "Success"]] }
+    { name: "Status", swatches: [["red", "Danger"], ["red-text", "Danger text"], ["amber", "Warning"], ["green", "Success"], ["red-tint", "Danger tint"], ["amber-tint", "Warning tint"], ["green-tint", "Success tint"]] }
   ]
 
   const type = ["display", "headline", "title", "heading", "subheading", "large", "body", "strong", "small", "caption", "code"]
@@ -116,9 +117,15 @@
   })
 
   function read() {
+  function colourText(value) {
+    if (!value.startsWith("rgba(")) return value
+    const [red, green, blue, opacity] = value.slice(5, -1).split(",").map(Number)
+    return `#${[red, green, blue].map(part => part.toString(16).padStart(2, "0")).join("")} ${Math.round(opacity * 100)}%`
+  }
+
     const style = getComputedStyle(root.value)
     const names = colours.flatMap(group => group.swatches.map(swatch => swatch[0])).concat(radii.map(radius => radius[0]))
-    for (const name of names) values[name] = style.getPropertyValue(`--ui-${name}`).trim()
+    for (const name of names) values[name] = colourText(style.getPropertyValue(`--ui-${name}`).trim())
     const probe = document.createElement("i")
     probe.style.cssText = "position: absolute; display: block; visibility: hidden"
     root.value.append(probe)
@@ -528,6 +535,15 @@
           </div>
           <div class="group">
             <h3 class="ui-caption">Avatars</h3>
+          <div class="group">
+            <h3 class="ui-caption">Icon tiles</h3>
+            <div class="row">
+              <IconTile icon="star" />
+              <IconTile icon="star" colour="red" />
+              <IconTile icon="star" colour="green" />
+              <IconTile icon="star" colour="amber" />
+            </div>
+          </div>
             <p class="ui-small">Shows initials without a picture, or an icon without a name.</p>
             <div class="row">
               <Avatar :src="pictures[0]" :size="72" />
