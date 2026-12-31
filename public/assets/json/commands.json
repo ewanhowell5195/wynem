@@ -1743,6 +1743,10 @@
           "description": "The member to bean",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Cannot be",
               "Yourself"
             ]
@@ -1892,6 +1896,10 @@
           "type": "Server Member",
           "required": true,
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself, Bots"
@@ -2125,6 +2133,10 @@
           "description": "The member to play against",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Cannot be",
               "Yourself, Bots"
             ]
@@ -2164,6 +2176,10 @@
           "type": "Server Member",
           "description": "The member to play against",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself"
@@ -2263,6 +2279,10 @@
           "type": "Server Member",
           "required": true,
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself, Bots"
@@ -2438,7 +2458,13 @@
         {
           "name": "member",
           "type": "Member",
-          "description": "The member to kill"
+          "description": "The member to kill",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "weapon",
@@ -2525,6 +2551,10 @@
           "type": "Member",
           "description": "The member to test",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Default",
               "self"
@@ -4813,6 +4843,10 @@
           "description": "The member to appear",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Default",
               "self"
             ]
@@ -4838,7 +4872,13 @@
           "name": "member1",
           "type": "Member",
           "required": true,
-          "description": "Member 1"
+          "description": "Member 1",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "member2",
@@ -4895,7 +4935,13 @@
           "name": "awardee",
           "type": "Member",
           "required": true,
-          "description": "The awardee"
+          "description": "The awardee",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "awarder",
@@ -4924,7 +4970,13 @@
           "name": "member1",
           "type": "Member",
           "required": true,
-          "description": "Band member 1"
+          "description": "Band member 1",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "member2",
@@ -4957,7 +5009,13 @@
           "name": "member",
           "type": "Member",
           "required": true,
-          "description": "The member that is beloved"
+          "description": "The member that is beloved",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         }
       ]
     },
@@ -4980,7 +5038,13 @@
         {
           "name": "birthday-boy",
           "type": "Member",
-          "description": "Birthday boy/girl"
+          "description": "Birthday boy/girl",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "guest1",
@@ -5018,7 +5082,13 @@
           "name": "member",
           "type": "Member",
           "required": true,
-          "description": "The member to bonk"
+          "description": "The member to bonk",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "text",
@@ -5055,6 +5125,10 @@
           "description": "The member to disappear",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Default",
               "self"
             ]
@@ -5081,7 +5155,13 @@
           "name": "distraction",
           "type": "Member",
           "required": true,
-          "description": "The distraction"
+          "description": "The distraction",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "girlfriend",
@@ -5125,6 +5205,10 @@
           "type": "Member",
           "description": "The member to draw the cards",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Default",
               "self"
@@ -5214,7 +5298,13 @@
           "name": "kicked",
           "type": "Member",
           "required": true,
-          "description": "The kicked"
+          "description": "The kicked",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "kicker",
@@ -5243,7 +5333,13 @@
           "name": "bride",
           "type": "Member",
           "required": true,
-          "description": "The bride"
+          "description": "The bride",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "groom",
@@ -5276,7 +5372,13 @@
           "name": "monkey1",
           "type": "Member",
           "required": true,
-          "description": "Monkey 1"
+          "description": "Monkey 1",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "monkey2",
@@ -5307,7 +5409,13 @@
           "name": "monkey1",
           "type": "Member",
           "required": true,
-          "description": "Monkey 1"
+          "description": "Monkey 1",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "monkey2",
@@ -5335,7 +5443,13 @@
           "name": "member",
           "type": "Member",
           "required": true,
-          "description": "The member to silence"
+          "description": "The member to silence",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         }
       ]
     },
@@ -5356,7 +5470,13 @@
           "name": "receiver",
           "type": "Member",
           "required": true,
-          "description": "The slap receiver"
+          "description": "The slap receiver",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "giver",
@@ -5385,7 +5505,13 @@
           "name": "peter",
           "type": "Member",
           "required": true,
-          "description": "Peter Parker"
+          "description": "Peter Parker",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "thanos",
@@ -5415,7 +5541,13 @@
           "name": "receiver",
           "type": "Member",
           "required": true,
-          "description": "The yeet receiver"
+          "description": "The yeet receiver",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "yeeter",
@@ -7690,7 +7822,13 @@
       "arguments": [
         {
           "name": "member",
-          "type": "Member"
+          "type": "Member",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         },
         {
           "name": "message",
@@ -8010,7 +8148,13 @@
           "name": "member",
           "type": "Member",
           "required": true,
-          "description": "Your valentine"
+          "description": "Your valentine",
+          "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ]
+          ]
         }
       ]
     },
@@ -9469,6 +9613,10 @@
           "type": "Member",
           "description": "The member",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Default",
               "self"
@@ -10947,6 +11095,10 @@
           "description": "The member to add the note to",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Cannot be",
               "Yourself, Bots"
             ],
@@ -11002,6 +11154,10 @@
           "required": true,
           "description": "The member to ban",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself"
@@ -11115,6 +11271,10 @@
           "required": true,
           "description": "The user to unban",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "In the server"
@@ -11291,6 +11451,10 @@
           "description": "The member to end the timeout of",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Cannot be",
               "Yourself"
             ],
@@ -11341,6 +11505,10 @@
           "required": true,
           "description": "The member to kick",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself"
@@ -11553,6 +11721,10 @@
           "description": "The member to view the records of",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Cannot be",
               "Bots"
             ],
@@ -11593,6 +11765,10 @@
           "required": true,
           "description": "The member to timeout",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself, Bots"
@@ -11657,6 +11833,10 @@
           "required": true,
           "description": "The member to warn",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Cannot be",
               "Yourself, Bots"
@@ -12800,6 +12980,10 @@
           "description": "The member to add the role to",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Role requirement",
               "Below your highest role and {{bot}}'s highest role"
             ]
@@ -12913,6 +13097,10 @@
           "required": true,
           "description": "The member to remove the role from",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Role requirement",
               "Below your highest role and {{bot}}'s highest role"
@@ -13416,6 +13604,10 @@
           "description": "The member to get the avatar of",
           "details": [
             [
+              "When replying",
+              "The person you replied to"
+            ],
+            [
               "Default",
               "self"
             ]
@@ -13488,6 +13680,10 @@
           "type": "Member",
           "description": "The member to get the information of",
           "details": [
+            [
+              "When replying",
+              "The person you replied to"
+            ],
             [
               "Default",
               "self"
