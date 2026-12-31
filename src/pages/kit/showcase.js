@@ -186,6 +186,13 @@ export const groups = [
       image: "/assets/images/logo/ewan.webp",
       message: "A plain user message"
     } },
+    { type: "message", data: {
+      name: "Ewan",
+      colour: "#D14949",
+      image: "/assets/images/logo/ewan.webp",
+      message: "A user message with an attachment",
+      attachment: "/assets/images/home/waterfall.webp"
+    } },
     { type: "embed", data: {
       reply: {
         name: "Ewan",
