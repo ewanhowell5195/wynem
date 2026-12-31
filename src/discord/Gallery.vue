@@ -6,14 +6,14 @@
 
   const revealed = reactive({})
 
-  const makeRow = (images, height) => ({ images, style: { gridTemplateColumns: `repeat(${images.length}, 1fr)`, height: `${height}px` } })
+  const makeRow = (images, height) => ({ images, style: { gridTemplateColumns: `repeat(${images.length}, 1fr)`, gridTemplateRows: "minmax(0, 1fr)", height: `${height}px` } })
 
   const rows = computed(() => {
     const images = props.images.map((image, id) => Object.assign({ id }, typeof image === "string" ? { url: image } : image))
     if (images.length === 1) return [{ images, single: true }]
     if (images.length === 3) {
       images[0].style = { gridRow: "1 / 3" }
-      return [{ images, style: { gridTemplateColumns: "2fr 1fr", gridTemplateRows: "1fr 1fr", height: "350px" } }]
+      return [{ images, style: { gridTemplateColumns: "2fr 1fr", gridTemplateRows: "repeat(2, minmax(0, 1fr))", height: "350px" } }]
     }
     if (images.length === 4) return [makeRow(images.slice(0, 2), 173), makeRow(images.slice(2), 173)]
     const rows = []
