@@ -227,13 +227,7 @@
       height: 16px
       fill: currentColor
 
-  .add-field
-    align-self: flex-start
-    display: flex
-    align-items: center
-    gap: 6px
-    height: 28px
-    padding: 0 10px
+  .add-field, .timestamp-button
     dashed-outline()
     border-radius: 4px
     background: none
@@ -243,8 +237,16 @@
     user-select: none
     transition: color .1s
 
-    &:hover
+    &:hover, &.open
       color: var(--dc-text-soft)
+
+  .add-field
+    align-self: flex-start
+    display: flex
+    align-items: center
+    gap: 6px
+    height: 28px
+    padding: 0 10px
 
     svg
       width: 14px
@@ -262,17 +264,6 @@
 
   .timestamp-button
     padding: 0 6px
-    dashed-outline()
-    border-radius: 4px
-    background: none
-    color: var(--dc-text-faint)
-    font: inherit
-    cursor: pointer
-    user-select: none
-    transition: color .1s
-
-    &:hover, &.open
-      color: var(--dc-text-soft)
 
     &.set
       color: inherit

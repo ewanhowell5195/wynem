@@ -55,6 +55,22 @@
 </template>
 
 <style lang="stylus" scoped>
+  nav-underline(inset)
+    position: relative
+
+    &::after
+      content: ""
+      position: absolute
+      left: inset
+      right: inset
+      bottom: 3px
+      height: 2px
+      border-radius: 1px
+      background-color: var(--nav-text-on)
+      transform: scaleX(0)
+      transform-origin: right
+      transition: transform .2s ease
+
   .nav
     --nav-text: var(--ui-text-muted)
     --nav-text-on: var(--ui-text)
@@ -98,23 +114,10 @@
     user-select: none
 
   .name
-    position: relative
+    nav-underline(0)
     display: flex
     align-items: center
     height: 34px
-
-    &::after
-      content: ""
-      position: absolute
-      left: 0
-      right: 0
-      bottom: 3px
-      height: 2px
-      border-radius: 1px
-      background-color: var(--nav-text-on)
-      transform: scaleX(0)
-      transform-origin: right
-      transition: transform .2s ease
 
   .brand:is(:hover, [data-held]) .name::after
     transform: scaleX(1)
@@ -149,7 +152,7 @@
     gap: 2px
 
   .links > a, .discord
-    position: relative
+    nav-underline(12px)
     display: flex
     align-items: center
     gap: var(--ui-space-2)
@@ -162,19 +165,6 @@
     text-decoration: none
     user-select: none
     transition: color var(--ui-speed)
-
-    &::after
-      content: ""
-      position: absolute
-      left: 12px
-      right: 12px
-      bottom: 3px
-      height: 2px
-      border-radius: 1px
-      background-color: var(--nav-text-on)
-      transform: scaleX(0)
-      transform-origin: right
-      transition: transform .2s ease
 
     &:hover, &.on, &[data-held]
       color: var(--nav-text-on)
