@@ -28,7 +28,7 @@ const buildGuide = ({ intro, sections }) => ({
   sections: sections.map(({ id, name, content }) => ({ id, name, content: content.map(buildBlock) }))
 })
 
-const buildFeature = ({ sections = [], ...feature }) => Object.assign(feature, { sections: sections.map(({ name, wide, text, content }) => ({ name, wide, text: text.map(buildBlock), content: content.map(buildBlock) })) })
+const buildFeature = ({ demo, sections, ...feature }) => Object.assign(feature, { demo: [].concat(demo), sections: sections.map(({ name, wide, text, content }) => ({ name, wide, text: text.map(buildBlock), content: content.map(buildBlock) })) })
 
 function buildGuideList(guides) {
   return guides.map(({ preview, ...guide }) => {

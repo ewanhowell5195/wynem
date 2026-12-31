@@ -2,7 +2,6 @@
   import { computed } from "vue"
   import BackLink from "../components/BackLink.vue"
   import ContentBlocks from "../components/ContentBlocks.vue"
-  import Icon from "../components/Icon.js"
   import DiscordMock from "../discord/DiscordMock.vue"
   import PageBanner from "../frame/PageBanner.vue"
   import Button from "../kit/Button.vue"
@@ -25,18 +24,15 @@
           <BackLink to="/features">Features</BackLink>
           <h1 class="ui-display">{{ feature.name }}</h1>
           <p class="ui-large">{{ feature.description }}</p>
-          <ul v-if="content.points">
-            <li v-for="point in content.points" :key="point"><Icon name="check-bold" />{{ point }}</li>
-          </ul>
           <div class="buttons">
             <Button :to="content.link.to">{{ content.link.label ?? "Set up in the dashboard" }}</Button>
             <Button v-if="content.commands" secondary :to="content.commands">View commands</Button>
           </div>
         </div>
-        <div class="demo"><DiscordMock v-for="block in [].concat(content.demo)" :block="block" /></div>
+        <div class="demo"><DiscordMock v-for="(block, i) in content.demo" :key="i" :block="block" /></div>
       </div>
     </PageBanner>
-    <div v-if="content.sections.length" class="frame-column sections">
+    <div class="frame-column sections">
       <section v-for="section in content.sections" :key="section.name" class="section" :class="{ wide: section.wide }">
         <div class="text">
           <h2 class="ui-title">{{ section.name }}</h2>
@@ -77,27 +73,6 @@
     margin: var(--ui-space-3) 0 0
     color: var(--ui-text-soft)
     text-wrap: pretty
-
-  ul
-    display: flex
-    flex-direction: column
-    gap: var(--ui-space-3)
-    margin: var(--ui-space-6) 0 0
-    padding: 0
-    list-style: none
-
-  li
-    display: flex
-    gap: var(--ui-space-3)
-    color: var(--ui-text-soft)
-    font: var(--ui-type-body)
-
-    svg
-      flex: none
-      width: 18px
-      height: 18px
-      margin-top: 1px
-      fill: var(--ui-blue-text)
 
   .buttons
     display: flex
