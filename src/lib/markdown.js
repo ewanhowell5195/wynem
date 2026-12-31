@@ -12,7 +12,8 @@ export function parseString(str) {
             .replace(/\*\*((?:.|\n)+?)\*\*/g, "<strong>$1</strong>")
             .replace(/^>\s/gm, '<span class="listbar"></span>')
             .replace(/^(###|##|#|-#)\s(.*)\n?/gm, (m, marker, text) => `<span class="${{ "###": "heading3", "##": "heading2", "#": "heading1", "-#": "small" }[marker]}">${text}</span>`)
-            .replace(/\[([^\[\]]+?)\]\((.+?)\)/g, (m, s, l) => {
+            .replace(/<(code|div) class="[^"]*">[^]*?<\/\1>|\[([^\[\]]+?)\]\((.+?)\)|https?:\/\/[^\s<>]*[^\s<>.,:;"')\]]/g, (m, tag, s = m, l = m) => {
+              if (tag) return m
               if (l.startsWith("/")) return `<a class="anchor" href="${l}">${s}</a>`
               return `<a class="anchor" href="${l}" target="_blank">${s}</a>`
             })
