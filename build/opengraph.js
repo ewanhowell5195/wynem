@@ -1,6 +1,5 @@
 import path from "node:path"
 import fs from "node:fs"
-import routes from "../src/legacy/routes.js"
 import { pageTitle, categoryName, firstLine } from "../src/commands/names.js"
 import { plainText } from "../src/commands/text.js"
 import { data, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
@@ -27,10 +26,6 @@ function writeCategory(path, category) {
     description: category.description ? plainText(firstLine(category.description)) : `View the commands in the ${categoryName(path.at(-1))} category`
   })
   for (const [id, child] of Object.entries(category.categories ?? {})) writeCategory(path.concat(id), child)
-}
-
-for (const route of routes) {
-  if (route.meta) writePage(route.path.replace(/:.*/, ""), route.meta)
 }
 
 writePage("dashboard", { title: "Dashboard - Wynem", description: "Manage Wynem in your servers" })

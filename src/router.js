@@ -1,6 +1,5 @@
 import { nextTick, ref } from "vue"
 import { createRouter, createWebHistory } from "vue-router"
-import * as legacy from "./legacy/router.js"
 import { features, loadFeature, pathToFeature } from "./features/features.js"
 import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
@@ -93,8 +92,8 @@ export const view = ref(0)
 
 export const router = createRouter({
   history: createWebHistory(),
-  routes: pages.concat(kit, legacy.routes, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
-  scrollBehavior: (to, from) => to.meta.legacy ? legacy.scrollBehavior(to, from) : !silent && scrollTarget(to, from)
+  routes: pages.concat(kit, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
+  scrollBehavior: (to, from) => !silent && scrollTarget(to, from)
 })
 
 function parentRoute(route) {
@@ -120,7 +119,6 @@ export const start = first.name === "missing" ? router.resolve(parentRoute(first
 
 router.beforeEach(async to => {
   if (to.name === "missing") return parentRoute(to)
-  if (to.meta.legacy) return
   const page = await to.meta.find?.(to)
   if (page?.missing) return parentRoute(to)
   if (page?.redirect) return { path: page.redirect, query: to.query, replace: true }
@@ -133,7 +131,5 @@ router.afterEach((to, from, failure) => {
   if (to.meta.frame) nextTick(analytics)
 })
 
-legacy.install(router, parentRoute)
-
-router.beforeResolve((to, from) => silent || legacy.silent ? undefined : crossfade(to, from))
+router.beforeResolve((to, from) => silent ? undefined : crossfade(to, from))
 router.afterEach(crossfaded)
