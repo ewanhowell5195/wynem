@@ -12,7 +12,7 @@
               "type": "image",
               "url": "/assets/images/features/memes/breakingnews.webp"
             },
-            "-# breaking_news_text.png - 480x320 - 250.6 KB"
+            "-# breaking_news_text.png - 480x360 - 129.5 KB"
           ]
         }
       ]
@@ -23,7 +23,7 @@
       "name": "Add some text",
       "wide": true,
       "text": [
-        "Each command takes your text, and most of them take an image too."
+        "Each command takes your text, and some of them take an image too."
       ],
       "content": [
         {
@@ -31,24 +31,9 @@
           "contain": true,
           "items": [
             {
-              "image": "/assets/images/features/memes/caption.webp",
-              "name": "Caption",
-              "to": "/commands/caption"
-            },
-            {
-              "image": "/assets/images/features/memes/toptext.webp",
-              "name": "Add text",
-              "to": "/commands/toptext"
-            },
-            {
               "image": "/assets/images/features/memes/say.webp",
               "name": "Say",
               "to": "/commands/say"
-            },
-            {
-              "image": "/assets/images/features/memes/tombstone.webp",
-              "name": "Tombstone",
-              "to": "/commands/tombstone"
             },
             {
               "image": "/assets/images/features/memes/changemymind.webp",
@@ -64,11 +49,6 @@
               "image": "/assets/images/features/memes/certified.webp",
               "name": "Certified moment",
               "to": "/commands/certifiedmoment"
-            },
-            {
-              "image": "/assets/images/features/memes/notification.webp",
-              "name": "Notification",
-              "to": "/commands/notification"
             }
           ]
         }
@@ -196,16 +176,16 @@
         {
           "type": "components",
           "data": {
-            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "imagecompositing newyork" },
+            "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "imagecompositing gallery" },
             "components": [
               {
                 "type": "container",
                 "components": [
                   {
                     "type": "image",
-                    "url": "/assets/images/features/memes/newyork.webp"
+                    "url": "/assets/images/features/memes/gallery.webp"
                   },
-                  "-# billboard.png - 600x400 - 608.6 KB"
+                  "-# gallery.png - 1024x722 - 1.1 MB"
                 ]
               }
             ]
