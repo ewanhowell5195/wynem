@@ -1,7 +1,6 @@
 <script setup>
-  import Icon from "../components/Icon.js"
-  import Link from "../components/Link.vue"
-  import LogoGrid from "../components/LogoGrid.vue"
+  import ArrowLink from "../components/ArrowLink.vue"
+  import PageBanner from "../frame/PageBanner.vue"
   import { data, pathToCommand } from "../lib/commands.js"
   import { contextCommands } from "./names.js"
   import CategoryCards from "./CategoryCards.vue"
@@ -15,13 +14,10 @@
 
 <template>
   <div class="commands-home">
-    <header>
-      <LogoGrid />
-      <div class="frame-column">
-        <h1 class="ui-headline">Commands</h1>
-        <CommandSearch v-model="search" />
-      </div>
-    </header>
+    <PageBanner>
+      <h1 class="ui-headline">Commands</h1>
+      <CommandSearch v-model="search" />
+    </PageBanner>
     <div class="frame-column body">
       <SearchResults v-if="search.trim()" :query="search" />
       <template v-else>
@@ -34,12 +30,12 @@
           <section>
             <h2 class="ui-subheading">Prefix commands</h2>
             <p>Start a message with <code class="ui-code">e!</code>, then the command name. You can ping Wynem instead of using the prefix.</p>
-            <Link class="more" :to="pathToCommand('prefix')">Change the prefix<Icon name="arrow_right" /></Link>
+            <ArrowLink :to="pathToCommand('prefix')">Change the prefix</ArrowLink>
           </section>
           <section>
             <h2 class="ui-subheading">Right-click commands</h2>
             <p>Right-click a member or a message, then pick a command under Apps.</p>
-            <Link class="more" :to="contextCommands.path">View right-click commands<Icon name="arrow_right" /></Link>
+            <ArrowLink :to="contextCommands.path">View right-click commands</ArrowLink>
           </section>
         </div>
         <PopularCommands v-if="usage" />
@@ -49,15 +45,8 @@
 </template>
 
 <style lang="stylus" scoped>
-  header
-    position: relative
-    overflow: hidden
-    padding: var(--ui-space-9) 0
-    background: linear-gradient(180deg, var(--ui-blue-tint), transparent)
+  .page-banner
     text-align: center
-
-    .frame-column
-      position: relative
 
   h1
     margin: 0 0 var(--ui-space-5)
@@ -84,23 +73,8 @@
       margin: var(--ui-space-2) 0 0
       color: var(--ui-text-muted)
 
-  .more
-    display: inline-flex
-    align-items: center
-    gap: var(--ui-space-1)
+  .arrow-link
     margin-top: var(--ui-space-3)
-    color: var(--ui-blue-text)
-    font: var(--ui-type-strong)
-    text-decoration: none
-    user-select: none
-
-    &:hover
-      text-decoration: underline
-
-    svg
-      width: 16px
-      height: 16px
-      fill: currentColor
 
   @media (max-width: 767px)
     .ways

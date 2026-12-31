@@ -1,13 +1,12 @@
 <script setup>
-  import Icon from "../components/Icon.js"
-  import Link from "../components/Link.vue"
+  import BackLink from "../components/BackLink.vue"
 
   defineProps({ title: String, back: String, backName: String })
 </script>
 
 <template>
   <header class="page-heading">
-    <Link v-if="back" class="back" :to="back"><Icon name="arrow_left" />{{ backName }}</Link>
+    <BackLink v-if="back" :to="back">{{ backName }}</BackLink>
     <div class="row">
       <div class="text">
         <h1 class="ui-title">{{ title }}</h1>
@@ -22,30 +21,8 @@
   .page-heading
     margin-bottom: var(--ui-space-6)
 
-  .back
-    display: inline-flex
-    align-items: center
-    gap: 6px
+  .back-link
     margin-bottom: var(--ui-space-2)
-    border-radius: var(--ui-radius-small)
-    color: var(--ui-text-muted)
-    font: var(--ui-type-small)
-    font-weight: 500
-    text-decoration: none
-    user-select: none
-    transition: color var(--ui-speed)
-
-    &:hover
-      color: var(--ui-text)
-
-    &:focus-visible
-      outline: none
-      box-shadow: 0 0 0 3px var(--ui-blue-ring)
-
-    svg
-      width: 16px
-      height: 16px
-      fill: currentColor
 
   .row
     display: flex

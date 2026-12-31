@@ -1,7 +1,6 @@
 <script setup>
   import { computed } from "vue"
-  import Icon from "../components/Icon.js"
-  import Link from "../components/Link.vue"
+  import ArrowLink from "../components/ArrowLink.vue"
   import { data, findCategory, pathToCategory } from "../lib/commands.js"
   import CommandArguments from "./CommandArguments.vue"
   import CommandFacts from "./CommandFacts.vue"
@@ -40,7 +39,7 @@
     <section v-if="related.length" class="related">
       <div class="top">
         <h2 class="ui-heading">More in {{ categoryName(command.category.at(-1)) }}</h2>
-        <Link v-if="siblings.length > nearby + 1" :to="pathToCategory(command.category)">View all {{ siblings.length }}<Icon name="arrow_right" /></Link>
+        <ArrowLink v-if="siblings.length > nearby + 1" :to="pathToCategory(command.category)">View all {{ siblings.length }}</ArrowLink>
       </div>
       <CommandList :items="related" />
     </section>
@@ -77,24 +76,6 @@
 
   h2
     margin: 0
-
-  .top a
-    display: flex
-    align-items: center
-    gap: var(--ui-space-1)
-    flex: none
-    color: var(--ui-blue-text)
-    font: var(--ui-type-strong)
-    text-decoration: none
-    user-select: none
-
-    &:hover
-      text-decoration: underline
-
-    svg
-      width: 16px
-      height: 16px
-      fill: currentColor
 
   @container page (max-width: 760px)
     .columns

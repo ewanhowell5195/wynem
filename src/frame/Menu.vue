@@ -3,9 +3,9 @@
   import { useRoute } from "vue-router"
   import Icon from "../components/Icon.js"
   import { user, signInUrl } from "../lib/account.js"
-  import { bot } from "./bot.js"
   import { links, main, extras, isCurrent } from "./links.js"
   import { leave, signOutFailed } from "./session.js"
+  import BotStatus from "./BotStatus.vue"
   import FrameLink from "./FrameLink.vue"
   import Burger from "./Burger.vue"
 
@@ -36,12 +36,7 @@
         </div>
         <p v-if="signOutFailed" class="problem">Couldn't sign you out. Please try again.</p>
       </nav>
-      <div class="status">
-        <i :class="{ offline: !bot.online }"></i>
-        <strong>{{ bot.online ? "Online" : "Offline" }}</strong>
-        <span v-if="bot.servers">{{ bot.servers }} servers</span>
-        <span v-if="bot.ping">{{ bot.ping }} ms</span>
-      </div>
+      <BotStatus />
     </aside>
   </div>
 </template>
@@ -161,27 +156,7 @@
     font: var(--ui-type-small)
     color: var(--ui-red-text)
 
-  .status
-    display: flex
-    flex-wrap: wrap
-    align-items: center
-    gap: var(--ui-space-2) var(--ui-space-3)
+  .bot-status
     padding: var(--ui-space-4) var(--ui-space-6)
     border-top: 1px solid var(--ui-line)
-    font: var(--ui-type-small)
-    color: var(--ui-text-muted)
-
-    i
-      width: 8px
-      height: 8px
-      border-radius: 50%
-      background-color: var(--ui-green)
-
-      &.offline
-        background-color: var(--ui-red)
-
-    strong
-      margin-left: calc(var(--ui-space-1) * -1)
-      color: var(--ui-text)
-      font-weight: 600
 </style>

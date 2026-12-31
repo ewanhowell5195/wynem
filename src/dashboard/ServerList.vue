@@ -1,6 +1,6 @@
 <script setup>
   import { ref, computed } from "vue"
-  import LogoGrid from "../components/LogoGrid.vue"
+  import PageBanner from "../frame/PageBanner.vue"
   import Avatar from "../kit/Avatar.vue"
   import Button from "../kit/Button.vue"
   import Empty from "../kit/Empty.vue"
@@ -25,9 +25,8 @@
 
 <template>
   <div class="server-list">
-    <header>
-      <LogoGrid />
-      <div class="frame-column">
+    <PageBanner>
+      <div class="intro">
         <Avatar :src="personal.icon" :size="80" />
         <div class="welcome">
           <h1 class="ui-headline">Welcome, {{ name }}!</h1>
@@ -35,7 +34,7 @@
         </div>
         <Button icon="person" :to="pathTo(personal.id)">Personal settings</Button>
       </div>
-    </header>
+    </PageBanner>
     <div class="frame-column">
       <section>
         <div class="top">
@@ -67,17 +66,10 @@
   .server-list
     padding-bottom: var(--ui-section)
 
-  header
-    position: relative
-    overflow: hidden
-    padding: var(--ui-space-9) 0
-    background: linear-gradient(180deg, var(--ui-blue-tint), transparent)
-
-    .frame-column
-      position: relative
-      display: flex
-      align-items: center
-      gap: var(--ui-space-5) var(--ui-space-6)
+  .intro
+    display: flex
+    align-items: center
+    gap: var(--ui-space-5) var(--ui-space-6)
 
   .welcome
     flex: 1
@@ -139,12 +131,12 @@
       opacity: .5
 
   @media (max-width: 767px)
-    header
+    .server-list .page-banner
       padding: var(--ui-space-8) 0
       text-align: center
 
-      .frame-column
-        flex-direction: column
+    .intro
+      flex-direction: column
 
     .welcome p
       text-wrap: balance

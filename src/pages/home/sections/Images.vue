@@ -1,7 +1,6 @@
 <script setup>
   import { computed, shallowRef, watch } from "vue"
-  import Icon from "../../../components/Icon.js"
-  import Link from "../../../components/Link.vue"
+  import ArrowLink from "../../../components/ArrowLink.vue"
   import Button from "../../../kit/Button.vue"
   import SectionHead from "../SectionHead.vue"
   import { images } from "../data.js"
@@ -69,7 +68,7 @@
         <div class="command">
           <CopyCommand v-if="effect.path" plain :command="`/${effect.path.replaceAll('/', ' ')}${effect.options ? ` ${effect.options}` : ''}`" />
           <span v-else class="hint">Pick an effect to see its command</span>
-          <Link v-if="effect.path" class="more" :to="`/commands/${effect.id}`">View command<Icon name="arrow_right" /></Link>
+          <ArrowLink v-if="effect.path" :to="`/commands/${effect.id}`">View command</ArrowLink>
         </div>
         <div class="effects" role="group" aria-label="Effect">
           <button v-for="item in effects" :key="item.id" type="button" class="effect" :class="{ active: item === effect }" :aria-pressed="item === effect" @click="effect = item">{{ item.label }}</button>
@@ -181,25 +180,11 @@
     color: var(--ui-text-faint)
     font: var(--ui-type-small)
 
-  .more
-    display: inline-flex
-    align-items: center
-    gap: var(--ui-space-1)
+  .command .arrow-link
     margin-left: auto
-    color: var(--ui-blue-text)
     font: var(--ui-type-small)
     font-weight: 500
-    text-decoration: none
     white-space: nowrap
-    user-select: none
-
-    &:hover
-      text-decoration: underline
-
-    svg
-      width: 16px
-      height: 16px
-      fill: currentColor
 
   .effects
     display: grid

@@ -1,7 +1,7 @@
 <script setup>
   import Icon from "../components/Icon.js"
-  import { bot } from "./bot.js"
   import { links, main, socials } from "./links.js"
+  import BotStatus from "./BotStatus.vue"
   import FrameLink from "./FrameLink.vue"
 
   const legal = [links.donate, links.contact, links.privacy, links.terms]
@@ -20,12 +20,7 @@
         <div class="about">
           <div class="brand"><Icon name="wynem-trimmed" /><span>Wynem</span></div>
           <p>A bot that does (almost) everything.</p>
-          <div class="status">
-            <i :class="{ offline: !bot.online }"></i>
-            <strong>{{ bot.online ? "Online" : "Offline" }}</strong>
-            <span v-if="bot.servers">{{ bot.servers }} servers</span>
-            <span v-if="bot.ping">{{ bot.ping }} ms</span>
-          </div>
+          <BotStatus />
         </div>
         <div v-for="column in columns" :key="column.title" class="column">
           <h2>{{ column.title }}</h2>
@@ -74,28 +69,6 @@
     svg
       width: 18px
       height: 18px
-
-  .status
-    display: flex
-    flex-wrap: wrap
-    align-items: center
-    gap: var(--ui-space-2) var(--ui-space-3)
-    font: var(--ui-type-small)
-    color: var(--ui-text-muted)
-
-    i
-      width: 8px
-      height: 8px
-      border-radius: 50%
-      background-color: var(--ui-green)
-
-      &.offline
-        background-color: var(--ui-red)
-
-    strong
-      margin-left: calc(var(--ui-space-1) * -1)
-      color: var(--ui-text)
-      font-weight: 600
 
   .column
     display: flex

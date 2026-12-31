@@ -4,7 +4,7 @@
   import Swatch from "../colours/Swatch.vue"
   import { formatColour, formats, readColour, sortByHue, sorts } from "../colours/palette.js"
   import { unpackPalette } from "../colours/unpack.js"
-  import LogoGrid from "../components/LogoGrid.vue"
+  import PageBanner from "../frame/PageBanner.vue"
   import Button from "../kit/Button.vue"
   import ChoiceBar from "../kit/ChoiceBar.vue"
   import Empty from "../kit/Empty.vue"
@@ -73,13 +73,10 @@
 
 <template>
   <div class="colours">
-    <header>
-      <LogoGrid />
-      <div class="frame-column">
-        <h1 class="ui-headline">Colour palette</h1>
-        <p v-if="state === 'ready'" class="ui-large">{{ count(colours.length) }} {{ colours.length === 1 ? "colour" : "colours" }}</p>
-      </div>
-    </header>
+    <PageBanner>
+      <h1 class="ui-headline">Colour palette</h1>
+      <p v-if="state === 'ready'" class="ui-large">{{ count(colours.length) }} {{ colours.length === 1 ? "colour" : "colours" }}</p>
+    </PageBanner>
     <div class="frame-column body">
       <Loading v-if="state === 'loading'" />
       <Failed v-else-if="state === 'failed'" @retry="load">The palette could not be loaded.</Failed>
@@ -111,15 +108,8 @@
 </template>
 
 <style lang="stylus" scoped>
-  header
-    position: relative
-    overflow: hidden
-    padding: var(--ui-space-9) 0
-    background: linear-gradient(180deg, var(--ui-blue-tint), transparent)
+  .page-banner
     text-align: center
-
-    .frame-column
-      position: relative
 
     h1
       margin: 0
