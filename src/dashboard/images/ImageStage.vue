@@ -118,9 +118,9 @@
   <div ref="stage" class="stage" :style="{ height: `${view.height}px` }" @pointermove="move" @pointerup="stop" @pointercancel="stop">
     <template v-if="width">
       <div class="board" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }"></div>
-      <SampleImage v-for="shape in behind" :key="shape.index" :index="shape.index" :corners="shape.corners" :width="width" :height="view.height" />
+      <SampleImage v-for="shape in behind" :key="shape.index" :index="shape.index" :corners="shape.corners" :round="shape.area.shape === 'round'" :width="width" :height="view.height" />
       <img :src="url" alt="" draggable="false" referrerpolicy="no-referrer" :class="{ enlarged: view.scale > 1 }" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }">
-      <SampleImage v-for="shape in infront" :key="shape.index" :index="shape.index" :corners="shape.corners" :width="width" :height="view.height" />
+      <SampleImage v-for="shape in infront" :key="shape.index" :index="shape.index" :corners="shape.corners" :round="shape.area.shape === 'round'" :width="width" :height="view.height" />
       <div class="outside" :style="{ left: `${view.x}px`, top: `${view.y}px`, width: `${view.w}px`, height: `${view.h}px` }"></div>
       <svg>
         <polygon v-for="shape in ordered" :key="shape.index" :points="shape.points" :class="{ selected: shape.index === selected, behind: shape.area.location === 'behind' }" tabindex="0" role="button" :aria-label="`Image ${shape.index + 1}. Use the arrow keys to move it.`" @focus="selected = shape.index" @touchstart.prevent @pointerdown="startMove($event, shape.index)" @keydown="nudge($event, shape.index)" />

@@ -10,7 +10,8 @@
   const areas = defineModel({ type: Array })
   const selected = defineModel("selected", { type: Number })
 
-  const describe = area => `${isDistorted(area) ? "Distorted" : area.type === "rotated" ? "Rotated" : "Simple"}, ${area.location === "behind" ? "behind" : "in front"}`
+  const typeOf = area => isDistorted(area) ? "Distorted" : area.type === "rotated" ? "Rotated" : "Simple"
+  const describe = area => [typeOf(area), area.shape === "round" && "round", area.location === "behind" ? "behind" : "in front"].filter(Boolean).join(", ")
 </script>
 
 <template>

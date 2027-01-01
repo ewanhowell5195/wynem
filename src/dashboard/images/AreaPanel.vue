@@ -9,7 +9,8 @@
 
   const area = defineModel({ type: Object })
 
-  const shapes = [{ value: false, label: "Simple" }, { value: true, label: "Distorted" }]
+  const types = [{ value: false, label: "Simple" }, { value: true, label: "Distorted" }]
+  const shapes = [{ value: "square", label: "Square" }, { value: "round", label: "Round" }]
   const locations = [{ value: "infront", label: "In front" }, { value: "behind", label: "Behind" }]
 
   const boxLabels = [["Position", ["X", "Y"]], ["Size", ["Width", "Height"]], ["Rotation", ["Degrees"]]]
@@ -32,8 +33,12 @@
   <div class="area-panel">
     <div class="groups">
       <div>
+        <div class="label">Type</div>
+        <ChoiceBar label="Type" :options="types" :model-value="distorted" @update:model-value="area = setDistorted(area, $event)" />
+      </div>
+      <div>
         <div class="label">Shape</div>
-        <ChoiceBar label="Shape" :options="shapes" :model-value="distorted" @update:model-value="area = setDistorted(area, $event)" />
+        <ChoiceBar label="Shape" :options="shapes" :model-value="area.shape" @update:model-value="area = Object.assign({}, area, { shape: $event })" />
       </div>
       <div>
         <div class="label">Compared to the background</div>

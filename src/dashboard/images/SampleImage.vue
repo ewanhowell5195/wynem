@@ -4,7 +4,7 @@
   import { samplePixels, sampleColours } from "../../lib/samples.js"
   import { warp } from "../../lib/warp.js"
 
-  const props = defineProps({ index: Number, corners: Array, width: Number, height: Number })
+  const props = defineProps({ index: Number, corners: Array, round: Boolean, width: Number, height: Number })
 
   const SIZE = 200
 
@@ -27,13 +27,13 @@
     const { width, height } = bounds.value
     Object.assign(canvas.value, { width, height })
     const pixels = new ImageData(width, height)
-    warp(samplePixels(props.index), pixels, corners.value)
+    warp(samplePixels(props.index, props.round), pixels, corners.value)
     canvas.value.getContext("2d").putImageData(pixels, 0, 0)
   }, { flush: "post" })
 </script>
 
 <template>
-  <div v-if="transform" class="sample" :style="{ transform, background: sampleColours[index] }">{{ index + 1 }}</div>
+  <div v-if="transform" class="sample" :class="{ round }" :style="{ transform, background: sampleColours[index] }">{{ index + 1 }}</div>
   <canvas v-else-if="visible" ref="canvas" :style="{ left: `${bounds.left}px`, top: `${bounds.top}px`, clipPath: `polygon(${corners.map(corner => corner.map(e => `${e}px`).join(' ')).join()})` }"></canvas>
 </template>
 
@@ -55,4 +55,7 @@
     font-size: 110px
     font-weight: 700
     text-shadow: -3px 3px 1px #00000080
+
+  .round
+    border-radius: 50%
 </style>

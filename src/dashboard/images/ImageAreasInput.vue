@@ -29,7 +29,7 @@
 
   function newArea({ width, height }) {
     const [w, h] = [width, height].map(e => Math.max(1, Math.round(e / 2)))
-    return { type: "simple", coords: [Math.round((width - w) / 2), Math.round((height - h) / 2), w, h], location: "infront" }
+    return { type: "simple", coords: [Math.round((width - w) / 2), Math.round((height - h) / 2), w, h], location: "infront", shape: "square" }
   }
 
   function pickBackground({ id, url, width, height }) {
