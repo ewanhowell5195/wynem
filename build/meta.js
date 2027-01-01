@@ -7,6 +7,7 @@ import { data, findCategory, findPage, parseCommands, pathToCategory, pathToComm
 import { escape } from "../src/lib/messages.js"
 import { withSlash } from "../src/lib/paths.js"
 import { readJSON } from "./json.js"
+import { structuredData } from "./structuredData.js"
 
 export const origin = "https://wynem.com"
 const logo = "logo/logo.webp"
@@ -44,12 +45,19 @@ const pages = {
 
 export const missing = { pageTitle: "Page not found - Wynem", missing: true }
 
+const sections = {
+  features: ["Features", "/features/"],
+  guides: ["Guides", "/guides/"],
+  commands: ["Commands", "/commands/"]
+}
+
 function featurePage(id) {
   const feature = readJSON("content/features.json").find(feature => feature.id === id)
   if (!feature) return
   const { link } = readJSON(`content/features/${id}.json`)
   return {
     title: feature.name,
+    parents: [sections.features],
     description: feature.description,
     icon: feature.icon,
     colour: featureColour(feature),
@@ -60,13 +68,15 @@ function featurePage(id) {
 
 function guidePage(id) {
   const guide = readJSON("content/guides.json").find(guide => guide.id === id)
-  return guide && { title: guide.name, description: guide.description, icon: guide.icon }
+  return guide && { title: guide.name, parents: [sections.guides], description: guide.description, icon: guide.icon }
 }
+
+const categoryParents = path => [sections.commands].concat(path.map((id, i) => [categoryName(id), withSlash(pathToCategory(path.slice(0, i + 1)))]))
 
 function commandPage(id) {
   const { description, category, slash, prefix } = data.value.commands[id]
   const ways = [slash && `\`/${slash}\``, prefix && `\`e!${prefix}\``].filter(Boolean)
-  return { title: id, description: firstLine(description), note: ways.join(" or "), icon: categoryIcon(category[0]) }
+  return { title: id, parents: categoryParents(category), description: firstLine(description), note: ways.join(" or "), icon: categoryIcon(category[0]) }
 }
 
 function commandsPage(pathname) {
@@ -74,11 +84,11 @@ function commandsPage(pathname) {
   if (page.redirect !== undefined || !page.type) return
   const meta = {
     home: () => ({ title: "Commands", description: "View all of Wynem's commands", icon: links.commands.icon }),
-    context: () => ({ title: contextCommands.name, description: "View the commands you can run by right-clicking a member or a message", icon: contextCommands.icon }),
+    context: () => ({ title: contextCommands.name, parents: [sections.commands], description: "View the commands you can run by right-clicking a member or a message", icon: contextCommands.icon }),
     category() {
       const name = categoryName(page.path.at(-1))
       const category = findCategory(page.path)
-      return { title: name, description: firstLine(category.description) ?? `View the commands in the ${name} category`, icon: categoryIcon(page.path[0]) }
+      return { title: name, parents: categoryParents(page.path.slice(0, -1)), description: firstLine(category.description) ?? `View the commands in the ${name} category`, icon: categoryIcon(page.path[0]) }
     },
     command: () => commandPage(page.id)
   }[page.type]()
@@ -144,6 +154,7 @@ export function renderPage(template, page, base = origin) {
   if (page.missing) return template.replace(metaBlock, () => `<title>${page.pageTitle}</title>\n    ${noindex}`)
   const image = `${base}/assets/images/${page.image ?? page.thumbnail}`
   const description = escape(plainText(page.description).replace(/\n/g, " "))
+  const data = structuredData(origin, page)
   const tags = [
     `<title>${escape(page.pageTitle)}</title>`,
     `<link rel="icon" type="image/webp" sizes="16x16" href="/assets/images/logo/logo_16.webp">`,
@@ -151,6 +162,8 @@ export function renderPage(template, page, base = origin) {
     `<link rel="canonical" href="${origin}${page.path}">`,
     `<meta name="description" content="${description}">`,
     `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Wynem">`,
+    `<meta property="og:locale" content="en_GB">`,
     `<meta property="og:url" content="${origin}${page.path}">`,
     `<meta property="og:title" content="${escape(page.pageTitle)}">`,
     `<meta property="og:description" content="${description}">`,
@@ -160,5 +173,6 @@ export function renderPage(template, page, base = origin) {
     `<script id="discord:component-embed" type="application/json">${componentEmbed(page, base)}</script>`
   ]
   if (page.hidden) tags.push(noindex)
+  if (data) tags.push(`<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c")}</script>`)
   return template.replace(metaBlock, () => tags.join("\n    "))
 }
