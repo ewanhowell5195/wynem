@@ -11,7 +11,7 @@
 
   const kinds = [{ value: "slash", label: "Slash" }, { value: "prefix", label: "Prefix" }]
 
-  const stored = localStorage.getItem("commandType")
+  const stored = import.meta.env.SSR ? null : localStorage.getItem("commandType")
   const chosen = ref(stored === "prefix" ? "prefix" : "slash")
   const kind = computed({
     get: () => chosen.value,

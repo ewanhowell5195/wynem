@@ -1,5 +1,5 @@
 import { nextTick, ref } from "vue"
-import { START_LOCATION, createRouter, createWebHistory } from "vue-router"
+import { START_LOCATION, createMemoryHistory, createRouter, createWebHistory } from "vue-router"
 import { features, loadFeature, pathToFeature } from "./features/features.js"
 import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
@@ -91,7 +91,7 @@ function scrollTarget(to, from) {
     const target = { el: to.hash, top: parseFloat(getComputedStyle(element).scrollMarginTop) }
     return from === START_LOCATION ? document.fonts.ready.then(() => target) : target
   }
-  return to.path === from.path && to.hash === from.hash ? false : { top: 0 }
+  return from === START_LOCATION || (to.path === from.path && to.hash === from.hash) ? false : { top: 0 }
 }
 
 let silent = 0
@@ -99,7 +99,7 @@ let silent = 0
 export const view = ref(0)
 
 export const router = createRouter({
-  history: createWebHistory(),
+  history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
   routes: pages.concat(kit, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
   scrollBehavior: (to, from) => !silent && scrollTarget(to, from)
 })
@@ -121,23 +121,25 @@ export function silentReplace(to) {
   return router.replace({ path, query, hash, force: true }).finally(() => silent--)
 }
 
-const first = router.resolve(location.pathname)
+const first = router.resolve(import.meta.env.SSR ? "/" : location.pathname)
 
 export const start = first.name === "missing" ? router.resolve(parentRoute(first)) : first
 
-router.beforeEach(async to => {
-  if (to.name === "missing") return parentRoute(to)
-  const page = await to.meta.find?.(to)
-  if (page?.missing) return parentRoute(to)
-  if (page?.redirect) return { path: page.redirect, query: to.query, replace: true }
-  document.title = page?.title ?? to.meta.title
-})
+if (!import.meta.env.SSR) {
+  router.beforeEach(async to => {
+    if (to.name === "missing") return parentRoute(to)
+    const page = await to.meta.find?.(to)
+    if (page?.missing) return parentRoute(to)
+    if (page?.redirect) return { path: page.redirect, query: to.query, replace: true }
+    document.title = page?.title ?? to.meta.title
+  })
 
-router.afterEach((to, from, failure) => {
-  if (failure || silent || (to.path === from.path && to.hash !== from.hash)) return
-  view.value++
-  if (to.meta.frame) nextTick(analytics)
-})
+  router.afterEach((to, from, failure) => {
+    if (failure || silent || (to.path === from.path && to.hash !== from.hash)) return
+    view.value++
+    if (to.meta.frame) nextTick(analytics)
+  })
 
-router.beforeResolve((to, from) => silent ? undefined : crossfade(to, from))
-router.afterEach(crossfaded)
+  router.beforeResolve((to, from) => silent ? undefined : crossfade(to, from))
+  router.afterEach(crossfaded)
+}

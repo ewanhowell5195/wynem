@@ -14,4 +14,4 @@ async function load() {
   }
 }
 
-load()
+if (!import.meta.env.SSR) load()

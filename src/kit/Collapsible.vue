@@ -2,7 +2,7 @@
   import { ref, watch } from "vue"
   import Icon from "../components/Icon.js"
 
-  const props = defineProps({ title: String, detail: String, expanded: Boolean })
+  const props = defineProps({ title: String, detail: String, expanded: Boolean, keep: Boolean })
 
   const open = ref(props.expanded)
 
@@ -17,7 +17,7 @@
       <span v-if="detail">{{ detail }}</span>
       <Icon name="chevron" />
     </button>
-    <div v-if="open" class="body"><slot></slot></div>
+    <div v-if="open || keep" v-show="open" class="body"><slot></slot></div>
   </div>
 </template>
 

@@ -68,7 +68,7 @@
 
   const copyAll = () => copy(sorted.value.map(colour => formatColour(colour, format.value)).join("\n"))
 
-  watch(() => [route.query.c, route.query.id], load, { immediate: true })
+  watch(() => [route.query.c, route.query.id], load, { immediate: !import.meta.env.SSR })
 </script>
 
 <template>

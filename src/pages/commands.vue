@@ -64,7 +64,7 @@
     if (text) visitTimer = setTimeout(() => gtag("event", "search", { search_term: `Command: ${text}` }), 1000)
   })
 
-  if (!usage.value) loadUsage()
+  if (!import.meta.env.SSR && !usage.value) loadUsage()
 
   onBeforeUnmount(clearTimers)
 </script>

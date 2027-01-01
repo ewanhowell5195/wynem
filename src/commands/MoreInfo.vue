@@ -7,7 +7,7 @@
 
 <template>
   <div class="more-info">
-    <Collapsible v-for="(section, i) in sections" :key="i" :title="section.title ?? 'More information'">
+    <Collapsible v-for="(section, i) in sections" :key="i" :title="section.title ?? 'More information'" keep>
       <div class="section">
         <CommandText v-if="section.description" :text="section.description" />
         <dl v-if="section.fields">

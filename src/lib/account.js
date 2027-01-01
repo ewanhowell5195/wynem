@@ -5,11 +5,12 @@ export const account = ref()
 export const user = ref(readUser())
 export const servers = ref([])
 export const serversLoaded = ref(false)
-export const serverCount = ref(Number(localStorage.getItem("servers")))
+export const serverCount = ref(import.meta.env.SSR ? 0 : Number(localStorage.getItem("servers")))
 
 let loadingServers
 
 function readUser() {
+  if (import.meta.env.SSR) return null
   const stored = JSON.parse(localStorage.getItem("user"))
   return stored?.expires > Date.now() ? stored : null
 }

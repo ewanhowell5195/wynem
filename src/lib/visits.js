@@ -1,12 +1,15 @@
-window.dataLayer = window.dataLayer || []
 export function gtag() {
   dataLayer.push(arguments)
 }
-gtag("js", new Date())
-gtag("config", "G-DH61BQEMV2", {
-  send_page_view: false,
-  cookie_flags: "max-age=7200;SameSite=Strict"
-})
+
+if (!import.meta.env.SSR) {
+  window.dataLayer = window.dataLayer || []
+  gtag("js", new Date())
+  gtag("config", "G-DH61BQEMV2", {
+    send_page_view: false,
+    cookie_flags: "max-age=7200;SameSite=Strict"
+  })
+}
 
 let lastAnalytics = ""
 export function analytics() {

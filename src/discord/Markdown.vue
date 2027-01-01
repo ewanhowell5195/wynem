@@ -11,11 +11,12 @@
     tag: { type: String, default: "div" }
   })
 
+  // Vue drops v-html from a dynamic component when it renders on the server, so the template sets innerHTML
   const html = computed(() => props.untrusted ? parseMessage(props.text, props.placeholders, props.roles) : parseString(props.text))
 </script>
 
 <template>
-  <component :is="tag" v-html="html"></component>
+  <component :is="tag" :innerHTML="html"></component>
 </template>
 
 <style lang="stylus" scoped>

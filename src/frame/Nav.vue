@@ -11,7 +11,7 @@
   defineProps({ current: String, open: Boolean })
   defineEmits(["menu"])
 
-  const scrolled = ref(false)
+  const scrolled = ref(!import.meta.env.SSR && scrollY > 8)
   const bar = ref()
   let held
 

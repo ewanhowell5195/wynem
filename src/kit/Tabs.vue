@@ -47,4 +47,8 @@
     :deep(.tab-bar-active)
       border-radius: var(--ui-radius)
       background: var(--ui-button)
+
+    :deep(.tab-bar:not(:has(.tab-bar-active)) .tab-bar-button:first-child)
+      background: var(--ui-button)
+      color: var(--ui-text)
 </style>
