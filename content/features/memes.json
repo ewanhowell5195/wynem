@@ -123,7 +123,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "avatar award", "options": [["awardee", "@CCCode"], ["awarder", "@unmoo"]] },
+                    "command": { "user": "CCCode", "colour": "#A66BD4", "image": "/assets/images/avatars/cccode.webp", "name": "avatar award", "options": [["awardee", "@TheAnnoying"], ["awarder", "@unmoo"]] },
                     "components": [
                       {
                         "type": "container",
@@ -132,7 +132,7 @@
                             "type": "image",
                             "url": "/assets/images/features/memes/award.webp"
                           },
-                          "-# award.png - 425x300 - 289.1 KB"
+                          "-# award.png - 425x300 - 278.8 KB"
                         ]
                       }
                     ]
@@ -147,7 +147,7 @@
                 {
                   "type": "components",
                   "data": {
-                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "avatar birthday", "options": [["birthday-boy", "@Lianecx"], ["guest1", "@Ewan"], ["guest2", "@unmoo"], ["guest3", "@CCCode"], ["guest4", "@TheAnnoying"]] },
+                    "command": { "user": "Ewan", "colour": "#D14949", "image": "/assets/images/logo/ewan.webp", "name": "avatar birthday", "options": [["birthday-boy", "@Lianecx"], ["guest1", "@Ewan"], ["guest2", "@unmoo"], ["guest3", "@Wynem"], ["guest4", "@TheAnnoying"]] },
                     "components": [
                       {
                         "type": "container",
@@ -156,7 +156,7 @@
                             "type": "image",
                             "url": "/assets/images/features/memes/birthday.webp"
                           },
-                          "-# birthday.png - 900x600 - 1.2 MB"
+                          "-# birthday.png - 900x600 - 1.1 MB"
                         ]
                       }
                     ]
