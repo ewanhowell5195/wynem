@@ -27,6 +27,7 @@
       <Button>Primary</Button>
       <Button secondary>Secondary</Button>
       <Button danger>Danger</Button>
+      <Button secondary danger>Quiet danger</Button>
     </div>
     <div class="fields">
       <TextInput v-model="state.text" label="Text" help="Help" />

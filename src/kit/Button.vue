@@ -77,6 +77,17 @@
     &:focus-visible
       box-shadow: 0 0 0 3px var(--ui-red-ring)
 
+  .secondary.danger
+    background-color: var(--ui-button)
+    color: var(--ui-red-text)
+
+    &:hover
+      background-color: unquote("color-mix(in srgb, var(--ui-red) 28%, var(--ui-button-hover))")
+      color: var(--ui-on-colour)
+
+    &:active
+      background-color: unquote("color-mix(in srgb, var(--ui-red) 38%, var(--ui-button-hover))")
+
   .dashed
     border: 1px dashed var(--ui-line-control)
     background: none

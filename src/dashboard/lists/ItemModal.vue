@@ -52,7 +52,7 @@
   <Modal v-model="open" wide :title="`${exists ? 'Edit' : 'Add'} ${item}`" @closed="emit('close')">
     <form id="item-form" ref="form" @submit.prevent.stop="save"><FieldList :fields="fields" :values="draft" :errors="problems" @change="change" /></form>
     <template #actions>
-      <Button v-if="exists" class="remove" danger @click="remove">Remove</Button>
+      <Button v-if="exists" class="remove" secondary danger @click="remove">Remove</Button>
       <Button secondary @click="open = false">Cancel</Button>
       <Button submit form="item-form">{{ exists ? "Done" : "Add" }}</Button>
     </template>
