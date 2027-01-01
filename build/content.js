@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { escape } from "../src/lib/messages.js"
+import { withSlash } from "../src/lib/paths.js"
 import { readJSON } from "./json.js"
 
 const messages = ["embed", "components", "message", "modal"]
@@ -12,7 +13,7 @@ function formatText(text) {
   return escape(text).replace(/`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((\S+?)\)/g, (_, code, bold, label, url) => {
     if (code) return `<code class="ui-code">${code}</code>`
     if (bold) return `<strong>${bold}</strong>`
-    return url.startsWith("/") ? `<a href="${url}">${label}</a>` : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
+    return url.startsWith("/") ? `<a href="${withSlash(url)}">${label}</a>` : `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
   })
 }
 

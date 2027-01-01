@@ -7,7 +7,7 @@
 <template>
   <div class="used-by">
     <span>Used by</span>
-    <a v-for="command in commands" :key="command.name" :href="`/commands/${command.name}`" target="_blank" :title="`View the ${command.name} command`"><Icon name="slash" />{{ command.name }}</a>
+    <a v-for="command in commands" :key="command.name" :href="`/commands/${command.name}/`" target="_blank" :title="`View the ${command.name} command`"><Icon name="slash" />{{ command.name }}</a>
   </div>
 </template>
 

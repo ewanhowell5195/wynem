@@ -1,3 +1,5 @@
+import { withSlash } from "./paths.js"
+
 export function parseString(str) {
   return str.replace(/```(?:[a-z]*\n)?((?:.|\n)+?)```\n?/g, (_, code) => `<div class="codeblock">${code.replace(/`/g, "´").replaceAll("[", "&#91;").trim()}</div>`)
             .replace(/`((?:.|\n)+?)`/g, (_, code) => `<code class="inline-code">${code.replaceAll("[", "&#91;")}</code>`)
@@ -12,7 +14,7 @@ export function parseString(str) {
             .replace(/^(###|##|#|-#)\s(.*)\n?/gm, (m, marker, text) => `<span class="${{ "###": "heading3", "##": "heading2", "#": "heading1", "-#": "small" }[marker]}">${text}</span>`)
             .replace(/<(code|div) class="[^"]*">[^]*?<\/\1>|\[([^\[\]]+?)\]\((.+?)\)|https?:\/\/[^\s<>]*[^\s<>.,:;"')\]]/g, (m, tag, s = m, l = m) => {
               if (tag) return m
-              if (l.startsWith("/")) return `<a class="anchor" href="${l}">${s}</a>`
+              if (l.startsWith("/")) return `<a class="anchor" href="${withSlash(l)}">${s}</a>`
               return `<a class="anchor" href="${l}" target="_blank">${s}</a>`
             })
 }

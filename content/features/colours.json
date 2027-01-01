@@ -51,7 +51,7 @@
                     ],
                     "image": "/assets/images/features/colours/palette.webp",
                     "buttons": [
-                      { "label": "View palette", "url": "/colours?c=mEAnxy0Gp45_1BTjNm181Ajbs1QRx-B9vf7i5Q" }
+                      { "label": "View palette", "url": "/colours/?c=mEAnxy0Gp45_1BTjNm181Ajbs1QRx-B9vf7i5Q" }
                     ]
                   }
                 }
@@ -201,7 +201,7 @@
             ],
             "image": "/assets/images/features/colours/generated.webp",
             "buttons": [
-              { "label": "View palette", "url": "/colours?c=eEwYTbxh_8HyciiophPgWHGrzAf6NwdY0XxzF" }
+              { "label": "View palette", "url": "/colours/?c=eEwYTbxh_8HyciiophPgWHGrzAf6NwdY0XxzF" }
             ]
           }
         }

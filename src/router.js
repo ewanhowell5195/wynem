@@ -3,6 +3,7 @@ import { START_LOCATION, createMemoryHistory, createRouter, createWebHistory } f
 import { features, loadFeature, pathToFeature } from "./features/features.js"
 import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
+import { withSlash } from "./lib/paths.js"
 import { analytics } from "./lib/visits.js"
 
 function homeRedirect(query) {
@@ -103,8 +104,12 @@ let silent = 0
 
 export const view = ref(0)
 
+const history = import.meta.env.SSR ? createMemoryHistory() : createWebHistory()
+const { createHref } = history
+history.createHref = path => createHref(withSlash(path))
+
 export const router = createRouter({
-  history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
+  history,
   routes: pages.concat(kit, moved, { path: "/:pathMatch(.*)*", name: "missing", component: { render: () => null } }),
   scrollBehavior: (to, from) => !silent && scrollTarget(to, from)
 })
@@ -133,6 +138,8 @@ export const start = first.name === "missing" ? router.resolve(parentRoute(first
 if (!import.meta.env.SSR) {
   router.beforeEach(async to => {
     if (to.name === "missing") return parentRoute(to)
+    const path = withSlash(to.path)
+    if (path !== to.path) return { path, query: to.query, hash: to.hash }
     const page = await to.meta.find?.(to)
     if (page?.missing) return parentRoute(to)
     if (page?.redirect) return { path: page.redirect, query: to.query, replace: true }

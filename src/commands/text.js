@@ -1,5 +1,6 @@
 import { data, pathToCommand } from "../lib/commands.js"
 import { escape } from "../lib/messages.js"
+import { withSlash } from "../lib/paths.js"
 
 const inlines = /`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:[^)\s]+)\)|&quot;(\w+)&quot;(?= command)/g
 
@@ -10,7 +11,7 @@ function formatInline(text) {
     if (literal) return code(literal)
     if (bold) return `<strong>${formatInline(bold)}</strong>`
     if (url) return `<a href="${url}" target="_blank" rel="noopener">${label}</a>`
-    return Object.hasOwn(data.value.commands, command) ? `<a href="${pathToCommand(command)}">${code(command)}</a>` : source
+    return Object.hasOwn(data.value.commands, command) ? `<a href="${withSlash(pathToCommand(command))}">${code(command)}</a>` : source
   })
 }
 
