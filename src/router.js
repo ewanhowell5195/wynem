@@ -1,5 +1,5 @@
 import { nextTick, ref } from "vue"
-import { createRouter, createWebHistory } from "vue-router"
+import { START_LOCATION, createRouter, createWebHistory } from "vue-router"
 import { features, loadFeature, pathToFeature } from "./features/features.js"
 import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
@@ -87,7 +87,10 @@ const moved = [["/cem", "https://ewanhowell.com/cem/"], ["/cemanimation", "https
 
 function scrollTarget(to, from) {
   const element = to.hash && document.getElementById(to.hash.slice(1))
-  if (element) return { el: element, top: parseFloat(getComputedStyle(element).scrollMarginTop) }
+  if (element) {
+    const target = { el: to.hash, top: parseFloat(getComputedStyle(element).scrollMarginTop) }
+    return from === START_LOCATION ? document.fonts.ready.then(() => target) : target
+  }
   return to.path === from.path && to.hash === from.hash ? false : { top: 0 }
 }
 
