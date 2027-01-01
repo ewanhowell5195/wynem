@@ -2,6 +2,7 @@
   import { computed } from "vue"
   import { vPopupable } from "popupable-vue"
   import Markdown from "./Markdown.vue"
+  import { altFor } from "./alts.js"
 
   const props = defineProps({ data: Object, untrusted: Boolean, placeholders: Array, roles: Object })
 
@@ -24,7 +25,7 @@
 <template>
   <article v-if="!isEmpty" class="embed" :class="{ warning: data.warning, 'has-thumbnail': data.thumbnail }" :style="{ borderLeftColor: data.colour }">
     <div v-if="author" class="embed-author">
-      <img v-if="author[1]" :src="author[1]">
+      <img v-if="author[1]" :src="author[1]" alt="">
       <a v-if="author[2]" :href="author[2]" target="_blank">{{ author[0] }}</a>
       <span v-else>{{ author[0] }}</span>
     </div>
@@ -39,13 +40,13 @@
         </div>
       </div>
     </div>
-    <img v-if="data.image" class="embed-image" :src="data.image" v-popupable="{ noUpscale: true }">
+    <img v-if="data.image" class="embed-image" :src="data.image" :alt="altFor(data.image)" v-popupable="{ noUpscale: true }">
     <div v-if="data.footer || data.timestamp" class="embed-footer">
-      <img v-if="data.footer?.[1]" :src="data.footer[1]">
+      <img v-if="data.footer?.[1]" :src="data.footer[1]" alt="">
       <span>{{ data.footer?.[0] }}<span v-if="data.footer?.[0] && data.timestamp" class="embed-footer-separator">•</span>{{ data.timestamp }}</span>
     </div>
     <div v-if="data.thumbnail" class="embed-thumbnail">
-      <img :src="data.thumbnail" v-popupable="{ noUpscale: true }">
+      <img :src="data.thumbnail" :alt="altFor(data.thumbnail)" v-popupable="{ noUpscale: true }">
     </div>
   </article>
 </template>

@@ -29,7 +29,7 @@
     <DiscordButton :data="{}" @click="toggle"><Icon name="dots" /></DiscordButton>
     <div v-show="open" ref="menu" class="overflow-menu" :class="{ above }" @click="open = false">
       <component v-for="item of items" :is="item.url ? 'a' : 'div'" :class="{ 'overflow-red': item.style === 'red' }" :href="item.url" :target="item.url && '_blank'">
-        <img v-if="item.emoji" :src="`/assets/images/emojis/${item.emoji}.webp`">
+        <img v-if="item.emoji" :src="`/assets/images/emojis/${item.emoji}.webp`" alt="">
         <div class="overflow-label">
           <div>{{ item.label }}</div>
           <div v-if="item.description" class="overflow-description">{{ item.description }}</div>

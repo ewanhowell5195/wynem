@@ -8,7 +8,7 @@
 <template>
   <article class="invite">
     <div class="banner" :style="data.banner && { backgroundImage: `url(${data.banner})` }"></div>
-    <img class="icon" :src="data.icon">
+    <img class="icon" :src="data.icon" alt="">
     <div class="name">{{ data.name }}<Icon v-if="data.community" name="community" /></div>
     <div class="members">
       <span class="online">{{ data.online }} Online</span>

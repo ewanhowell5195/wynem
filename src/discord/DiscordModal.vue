@@ -41,7 +41,7 @@
 <template>
   <div class="dc modal-container">
     <div class="modal-top">
-      <img src="/assets/images/logo/logo.webp">
+      <img src="/assets/images/logo/logo.webp" alt="">
       <div>{{ data.title }}</div>
       <div class="modal-close"><Icon name="close-large" /></div>
     </div>

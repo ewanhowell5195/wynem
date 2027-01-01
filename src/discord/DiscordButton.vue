@@ -8,7 +8,7 @@
 <template>
   <OverflowMenu v-if="data.menu" :items="data.menu" />
   <component v-else :is="data.url ? 'a' : 'div'" class="embed-button" :class="[data.style && `embed-button-${data.style}`, { disabled: data.disabled }]" :href="data.url" :target="data.url && '_blank'">
-    <img v-if="data.emoji" :src="`/assets/images/emojis/${data.emoji}.webp`">
+    <img v-if="data.emoji" :src="`/assets/images/emojis/${data.emoji}.webp`" alt="">
     <div v-if="data.label">{{ data.label }}</div>
     <Icon v-if="data.url" name="url" />
     <slot></slot>

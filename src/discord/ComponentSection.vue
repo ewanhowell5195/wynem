@@ -3,6 +3,7 @@
   import { vPopupable } from "popupable-vue"
   import Markdown from "./Markdown.vue"
   import DiscordButton from "./DiscordButton.vue"
+  import { altFor } from "./alts.js"
 
   const props = defineProps({ item: Object })
 
@@ -32,7 +33,7 @@
 <template>
   <div class="cv2-section" :class="{ row: oneLine }">
     <div v-if="item.button" class="cv2-section-accessory"><DiscordButton :data="item.button" /></div>
-    <img v-else-if="item.thumbnail" class="cv2-section-accessory cv2-section-thumbnail" :src="item.thumbnail" v-popupable="{ noUpscale: true }">
+    <img v-else-if="item.thumbnail" class="cv2-section-accessory cv2-section-thumbnail" :src="item.thumbnail" :alt="altFor(item.thumbnail)" v-popupable="{ noUpscale: true }">
     <div ref="text" class="cv2-section-text">
       <Markdown v-for="entry of [item.text].flat()" class="cv2-text" :text="entry" />
     </div>

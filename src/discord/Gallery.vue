@@ -1,6 +1,7 @@
 <script setup>
   import { computed, reactive } from "vue"
   import { vPopupable, vPopupableGroup } from "popupable-vue"
+  import { altFor } from "./alts.js"
 
   const props = defineProps({ images: Array })
 
@@ -28,10 +29,10 @@
     <div v-for="row of rows" class="cv2-gallery-row" :class="{ 'cv2-gallery-single': row.single }" :style="row.style">
       <template v-for="image of row.images">
         <div v-if="image.spoiler" class="cv2-spoiler" :class="{ revealed: revealed[image.id] }" :style="image.style" @click="revealed[image.id] = true">
-          <img :src="image.url" v-popupable="{ noUpscale: true, disabled: !revealed[image.id] }">
+          <img :src="image.url" :alt="altFor(image.url)" v-popupable="{ noUpscale: true, disabled: !revealed[image.id] }">
           <div class="cv2-spoiler-pill">Spoiler</div>
         </div>
-        <img v-else :src="image.url" :style="image.style" v-popupable="{ noUpscale: true }">
+        <img v-else :src="image.url" :alt="altFor(image.url)" :style="image.style" v-popupable="{ noUpscale: true }">
       </template>
     </div>
   </div>

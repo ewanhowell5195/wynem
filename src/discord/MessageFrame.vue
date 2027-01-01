@@ -13,12 +13,12 @@
 <template>
   <div class="dc embed-container" :class="{ userless: data.userless }">
     <div v-if="data.reply" class="reply-container">
-      <img :src="data.reply.image">
+      <img :src="data.reply.image" alt="">
       <div :style="{ color: data.reply.colour }">{{ data.reply.name }}</div>
       <Markdown :text="data.reply.message" />
     </div>
     <div v-else-if="data.command" class="reply-container">
-      <img :src="data.command.image">
+      <img :src="data.command.image" alt="">
       <div :style="{ color: data.command.colour }">{{ data.command.user }}</div>
       <span>used</span>
       <EasyTooltip :disabled="data.command.context" tooltip-class="command-tooltip">
@@ -30,7 +30,7 @@
     </div>
     <div>
       <div class="pfp-container">
-        <slot name="avatar"><img :class="{ outline }" :src="data.avatar ?? '/assets/images/logo/logo.webp'"></slot>
+        <slot name="avatar"><img :class="{ outline }" :src="data.avatar ?? '/assets/images/logo/logo.webp'" alt=""></slot>
       </div>
       <div class="embed-content">
         <div class="name-row">

@@ -42,7 +42,7 @@
     <div v-show="open" class="embed-select-options">
       <div v-for="option of options" :class="{ entity: isEntity(option), active: option === selected }" @click="select(option)">
         <template v-if="isEntity(option)">
-          <img v-if="option.user" :src="option.avatar">
+          <img v-if="option.user" :src="option.avatar" alt="">
           <div v-if="option.role" class="entity-role" :style="{ color: option.colour }"><Icon name="role" /></div>
           <div v-if="option.channel" class="entity-channel"><Icon name="hash" /></div>
           <div class="entity-label">{{ option.user ?? option.role ?? option.channel }}</div>
@@ -53,7 +53,7 @@
           </div>
         </template>
         <template v-else>
-          <img v-if="option.emoji" :src="`/assets/images/emojis/${option.emoji}.webp`">
+          <img v-if="option.emoji" :src="`/assets/images/emojis/${option.emoji}.webp`" alt="">
           <div class="embed-select-option-label">
             <div>{{ option.label }}</div>
             <div v-if="option.description">{{ option.description }}</div>
