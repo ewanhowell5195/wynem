@@ -114,7 +114,7 @@
               <DateInput :aria-label="byId.timestamp.label" :model-value="values.timestamp" @update:model-value="change('timestamp', $event)" @keydown.enter.prevent="close" />
               <div class="panel-buttons">
                 <Button small secondary @click="change('timestamp', new Date().toISOString())">Now</Button>
-                <Button v-if="values.timestamp" small ghost danger @click="change('timestamp', '')">Remove</Button>
+                <Button v-if="values.timestamp" small danger @click="change('timestamp', '')">Remove</Button>
               </div>
             </template>
           </Popover>

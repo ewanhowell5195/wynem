@@ -26,9 +26,7 @@
     <div class="row">
       <Button>Primary</Button>
       <Button secondary>Secondary</Button>
-      <Button ghost>Ghost</Button>
       <Button danger>Danger</Button>
-      <Button ghost danger>Ghost danger</Button>
     </div>
     <div class="fields">
       <TextInput v-model="state.text" label="Text" help="Help" />

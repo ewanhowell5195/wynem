@@ -46,7 +46,7 @@
         </div>
       </div>
     </div>
-    <Button small ghost danger icon="bin" @click="emit('remove')">Remove image</Button>
+    <Button small danger icon="bin" @click="emit('remove')">Remove image</Button>
   </div>
 </template>
 

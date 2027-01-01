@@ -23,7 +23,7 @@
     <img v-if="image" class="preview" :class="{ invalid }" :src="image" :alt="name" referrerpolicy="no-referrer">
     <span v-else class="preview" :class="{ invalid }"><Icon name="image" /></span>
     <Button small secondary @click="choosing = true">{{ image ? "Change" : "Choose" }}</Button>
-    <Button v-if="image && field.optional" small ghost danger @click="image = ''">Remove</Button>
+    <Button v-if="image && field.optional" small danger @click="image = ''">Remove</Button>
     <Modal v-model="choosing" title="Choose an image" wide><ImagePicker label="Image URL" :check="picked => field.maxSize && shapeProblem(picked, field)" @pick="onPick" /></Modal>
   </div>
 </template>

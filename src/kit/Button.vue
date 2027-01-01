@@ -3,11 +3,11 @@
   import Link from "../components/Link.vue"
   import Spinner from "./Spinner.vue"
 
-  defineProps({ to: String, href: String, icon: String, secondary: Boolean, ghost: Boolean, dashed: Boolean, danger: Boolean, small: Boolean, submit: Boolean, disabled: Boolean, loading: Boolean })
+  defineProps({ to: String, href: String, icon: String, secondary: Boolean, dashed: Boolean, danger: Boolean, small: Boolean, submit: Boolean, disabled: Boolean, loading: Boolean })
 </script>
 
 <template>
-  <component :is="to ? Link : href ? 'a' : 'button'" class="button" :class="{ secondary, ghost, dashed, danger, small, loading }" v-bind="to ? { to } : href ? { href } : { type: submit ? 'submit' : 'button', disabled: disabled || loading }" :aria-busy="loading || undefined">
+  <component :is="to ? Link : href ? 'a' : 'button'" class="button" :class="{ secondary, dashed, danger, small, loading }" v-bind="to ? { to } : href ? { href } : { type: submit ? 'submit' : 'button', disabled: disabled || loading }" :aria-busy="loading || undefined">
     <Icon v-if="icon" :name="icon" />
     <span><slot></slot></span>
     <Spinner v-if="loading" class="busy" />
@@ -64,16 +64,6 @@
     &:active
       background-color: var(--ui-button-active)
 
-  .ghost
-    background-color: transparent
-    color: var(--ui-blue-text)
-
-    &:hover
-      background-color: var(--ui-blue-tint)
-
-    &:active
-      background-color: var(--ui-blue-ring)
-
   .danger
     background-color: var(--ui-red)
     color: var(--ui-on-colour)
@@ -86,16 +76,6 @@
 
     &:focus-visible
       box-shadow: 0 0 0 3px var(--ui-red-ring)
-
-  .ghost.danger
-    background-color: transparent
-    color: var(--ui-red-text)
-
-    &:hover
-      background-color: var(--ui-red-tint)
-
-    &:active
-      background-color: var(--ui-red-ring)
 
   .dashed
     border: 1px dashed var(--ui-line-control)

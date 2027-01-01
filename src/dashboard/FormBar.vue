@@ -8,7 +8,7 @@
 
 <template>
   <SaveBar :key="blocked" class="form-bar" :class="{ blocked }" role="status" :message="failed ? 'Your changes could not be saved. Please try again.' : message">
-    <Button small ghost danger :disabled="saving" @click="$emit('reset')">{{ reset }}</Button>
+    <Button small danger :disabled="saving" @click="$emit('reset')">{{ reset }}</Button>
     <Button small submit :form="form" :loading="saving">{{ submit }}</Button>
   </SaveBar>
 </template>

@@ -262,9 +262,7 @@
             <div class="row">
               <Button>Primary</Button>
               <Button secondary>Secondary</Button>
-              <Button ghost>Ghost</Button>
               <Button danger>Danger</Button>
-              <Button ghost danger>Ghost danger</Button>
               <Button dashed icon="add">Dashed</Button>
             </div>
           </div>
@@ -273,9 +271,7 @@
             <div class="row">
               <Button small>Primary</Button>
               <Button small secondary>Secondary</Button>
-              <Button small ghost>Ghost</Button>
               <Button small danger>Danger</Button>
-              <Button small ghost danger>Ghost danger</Button>
               <Button small dashed icon="add">Dashed</Button>
             </div>
           </div>
@@ -617,7 +613,7 @@
           <div class="group">
             <h3 class="ui-caption">Save bar</h3>
             <SaveBar class="full">
-              <Button small ghost danger>Reset</Button>
+              <Button small danger>Reset</Button>
               <Button small>Save</Button>
             </SaveBar>
           </div>
