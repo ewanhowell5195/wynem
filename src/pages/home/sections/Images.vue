@@ -60,9 +60,9 @@
       </div>
       <div class="demo ui-level-2" @pointerenter="preload" @focusin="preload">
         <div class="stage">
-          <div class="picture" :class="effect.id"><Transition name="fade" :duration="250"><img :key="shown.key" :src="shown.src" :alt="shown.alt"></Transition></div>
+          <div class="picture" :class="effect.id"><Transition name="fade" :duration="250"><img :key="shown.key" :src="shown.src" :alt="shown.alt" loading="lazy"></Transition></div>
           <div class="samples" role="group" aria-label="Sample image">
-            <button v-for="item in samples" :key="item.id" type="button" class="sample" :class="{ active: item === sample }" :aria-pressed="item === sample" :aria-label="item.alt" @click="pick(item)"><img :src="item.src" alt=""></button>
+            <button v-for="item in samples" :key="item.id" type="button" class="sample" :class="{ active: item === sample }" :aria-pressed="item === sample" :aria-label="item.alt" @click="pick(item)"><img :src="item.src" alt="" loading="lazy"></button>
           </div>
         </div>
         <div class="command">
