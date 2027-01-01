@@ -23,16 +23,17 @@ export function useList(target, page) {
       throw err
     })
     if (!result) return
-    const { entry, errors, sources, ...details } = result
+    const { entry, errors, sources, source, ...details } = result
     cache[list] = details
     setListCount(target, page, details.entries.length)
-    return { entry, errors, sources }
+    return { entry, errors, sources, source }
   }
 
   return {
     details: computed(() => cache[list]),
     load: name => send(path + (name ? entryPath(name) : "")),
     loadSources: () => send(importPath),
+    loadUser: id => send(importPath + entryPath(id)),
     loadFrom: ({ source, name }) => send((source === target ? path : importPath + entryPath(source)) + entryPath(name)),
     create: (type, state, from) => send(path, "POST", Object.assign({ type, from }, state)),
     update: (name, state) => send(path + entryPath(name), "PUT", state),
