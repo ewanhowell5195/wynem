@@ -10,6 +10,7 @@ import { readJSON } from "./json.js"
 const origin = "https://wynem.com"
 const logo = "logo/logo.webp"
 const metaBlock = /<title>[^]*?<meta name="theme-color"[^>]*>/
+const analyticsScript = /\s*<script[^>]*googletagmanager[^>]*><\/script>/
 
 const button = ({ label, href, to }, name = label) => ({ label: name, url: href ?? to })
 
@@ -34,7 +35,8 @@ const pages = {
   "/colours": { title: "Colours", description: "View a colour palette", icon: "palette", buttons: [{ label: "View the palette command", url: pathToCommand("palette") }] },
   "/contact": { title: "Contact", description: "Get help with Wynem, report a bug, or suggest something new", icon: "mail", buttons: [button(links.contact, "Open"), button(links.discord)] },
   "/privacy": { title: "Privacy Policy", description: "View the Privacy Policy for Wynem", icon: "document" },
-  "/terms": { title: "Terms of Service", description: "View the Terms of Service for Wynem", icon: "document" }
+  "/terms": { title: "Terms of Service", description: "View the Terms of Service for Wynem", icon: "document" },
+  "/embed/chat": { pageTitle: "Chat - Wynem", embed: true }
 }
 
 function featurePage(id) {
@@ -81,7 +83,7 @@ export function resolvePage(pathname) {
   pathname = pathname.replace(/(.)\/$/, "$1")
   const [, type, id] = pathname.match(/^\/(features|guides)\/([^/]+)$/) ?? []
   const page = pages[pathname] ?? (type === "features" ? featurePage(id) : type === "guides" ? guidePage(id) : /^\/commands(\/|$)/.test(pathname) ? commandsPage(pathname) : undefined)
-  if (!page) return
+  if (!page || page.embed) return page
   const thumbnail = page.icon ? `embeds/${page.colour ?? "blue"}_${page.icon}.webp` : logo
   for (const image of [thumbnail].concat(page.image ?? [])) {
     if (!fs.existsSync(`public/assets/images/${image}`)) throw new Error(`The embed for ${pathname} needs public/assets/images/${image}`)
@@ -113,8 +115,14 @@ function componentEmbed({ title, description, note, thumbnail, image, buttons, c
   return json
 }
 
+function renderEmbed(template, page) {
+  if (!analyticsScript.test(template)) throw new Error("index.html has no analytics script to remove")
+  return template.replace(analyticsScript, "").replace(metaBlock, () => `<title>${escape(page.pageTitle)}</title>\n    <meta name="color-scheme" content="dark">\n    <meta name="robots" content="noindex">`)
+}
+
 export function renderPage(template, page, base = origin) {
   if (!metaBlock.test(template)) throw new Error("index.html has no title and theme-color tags to replace")
+  if (page.embed) return renderEmbed(template, page)
   const image = `${base}/assets/images/${page.image ?? page.thumbnail}`
   const description = escape(plainText(page.description).replace(/\n/g, " "))
   const tags = [

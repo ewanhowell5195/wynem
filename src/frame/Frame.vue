@@ -1,14 +1,16 @@
 <script setup>
-  import { ref, watch } from "vue"
+  import { onMounted, ref, watch } from "vue"
   import { useRoute } from "vue-router"
   import FrameNav from "./Nav.vue"
   import FrameMenu from "./Menu.vue"
   import FrameFooter from "./Footer.vue"
+  import { loadBot } from "./bot.js"
 
   const route = useRoute()
   const menuOpen = ref(false)
 
   watch(() => route.fullPath, () => menuOpen.value = false)
+  onMounted(loadBot)
 </script>
 
 <template>

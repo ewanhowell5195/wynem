@@ -67,6 +67,11 @@ const pages = [
     path: "/guides",
     component: () => import("./pages/guides.vue"),
     meta: { title: "Guides - Wynem", frame: true }
+  },
+  {
+    path: "/embed/chat",
+    component: () => import("./pages/embed/chat.vue"),
+    meta: { title: "Chat - Wynem" }
   }
 ].concat(contentPages(features, pathToFeature, loadFeature), contentPages(guides, pathToGuide, loadGuide))
 

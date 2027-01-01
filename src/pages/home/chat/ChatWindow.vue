@@ -5,7 +5,7 @@
   import ChatInput from "./ChatInput.vue"
   import { members } from "./members.js"
 
-  const props = defineProps({ channel: String, chat: Object })
+  const props = defineProps({ channel: String, chat: Object, fill: Boolean })
 
   const channels = ["welcome", "announcements", "general", props.channel, "minecraft", "off-topic"]
   const online = Object.values(members).concat({ name: "Wynem", avatar: "/assets/images/logo/logo.webp", app: true })
@@ -40,7 +40,7 @@
 </script>
 
 <template>
-  <div class="chat-window ui-level-1">
+  <div class="chat-window ui-level-1" :class="{ fill }">
     <div class="channels" aria-hidden="true">
       <strong>Your server</strong>
       <ul>
@@ -52,7 +52,7 @@
         <span aria-hidden="true">#</span>
         <strong>{{ channel }}</strong>
       </header>
-      <div ref="list" class="list" role="group" :aria-label="`Messages in ${channel}`" tabindex="0" @scroll.passive="onScroll">
+      <div ref="list" class="list" role="group" :aria-label="`Messages in ${channel}`" :tabindex="fill ? undefined : 0" @scroll.passive="onScroll">
         <div ref="content" class="content">
           <ChatRow v-for="entry in chat.messages" :key="entry.id" :settled="entry.settled"><ChatMessage :entry="entry" /></ChatRow>
         </div>
@@ -229,6 +229,13 @@
 
     .channels
       display: none
+
+  .fill
+    height: 100vh
+    box-sizing: border-box
+
+    .list
+      overflow: hidden
 
   @media (max-width: 560px)
     header
