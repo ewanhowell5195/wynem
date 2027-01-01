@@ -2,8 +2,8 @@ import fs from "node:fs"
 import { categoryIcon, categoryName, contextCommands, firstLine, pageTitle } from "../src/commands/names.js"
 import { plainText } from "../src/commands/text.js"
 import { featureColour, linkLabel, pathToFeature } from "../src/features/names.js"
-import { links } from "../src/frame/links.js"
-import { data, findCategory, findPage, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
+import { homeTitle, links } from "../src/frame/links.js"
+import { data, findCategory, findPage, listCommands, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
 import { escape } from "../src/lib/messages.js"
 import { withSlash } from "../src/lib/paths.js"
 import { readJSON } from "./json.js"
@@ -24,17 +24,17 @@ data.value = parseCommands(fs.readFileSync("public/assets/json/commands.json", "
 const pages = {
   "/": {
     title: "Wynem",
-    pageTitle: "Wynem",
+    pageTitle: homeTitle,
     description: "Wynem is a multipurpose Discord bot, covering moderation, image editing, Minecraft, games, and a lot more!",
     buttons: [button(links.invite), button(links.features), button(links.commands)]
   },
   "/features": {
     title: "Features",
-    description: "See what Wynem can do in your server",
+    description: "See what Wynem can do in your server, including moderation, tickets, custom commands, image editing, and Minecraft tools",
     icon: "star",
     image: "embeds/features.webp"
   },
-  "/guides": { title: "Guides", description: "Learn more about using Wynem", icon: "document" },
+  "/guides": { title: "Guides", description: "Learn how to get started with Wynem, and how to use placeholders, durations, and custom code", icon: "document" },
   "/dashboard": { title: "Dashboard", description: "Manage Wynem in your servers", icon: "settings", hidden: true },
   "/colours": { title: "Colours", description: "View a colour palette", icon: "palette", buttons: [{ label: "View the palette command", url: pathToCommand("palette") }], hidden: true },
   "/contact": { title: "Contact", description: "Get help with Wynem, report a bug, or suggest something new", icon: "mail", buttons: [button(links.contact, "Open"), button(links.discord)] },
@@ -73,6 +73,12 @@ function guidePage(id) {
 
 const categoryParents = path => [sections.commands].concat(path.map((id, i) => [categoryName(id), withSlash(pathToCategory(path.slice(0, i + 1)))]))
 
+function describeCategory(name, category) {
+  const categories = Object.keys(category.categories ?? {}).map(categoryName)
+  const names = (categories.length < 3 ? listCommands(category) : categories).slice(0, 3)
+  return `View the commands in the ${name} category, including ${new Intl.ListFormat("en").format(names)}`
+}
+
 function commandPage(id) {
   const { description, category, slash, prefix } = data.value.commands[id]
   const ways = [slash && `\`/${slash}\``, prefix && `\`e!${prefix}\``].filter(Boolean)
@@ -83,12 +89,12 @@ function commandsPage(pathname) {
   const page = findPage(pathname.slice("/commands".length))
   if (page.redirect !== undefined || !page.type) return
   const meta = {
-    home: () => ({ title: "Commands", description: "View all of Wynem's commands", icon: links.commands.icon }),
+    home: () => ({ title: "Commands", description: "View all of Wynem's commands, covering moderation, images, games, Minecraft, and a lot more", icon: links.commands.icon }),
     context: () => ({ title: contextCommands.name, parents: [sections.commands], description: "View the commands you can run by right-clicking a member or a message", icon: contextCommands.icon }),
     category() {
       const name = categoryName(page.path.at(-1))
       const category = findCategory(page.path)
-      return { title: name, parents: categoryParents(page.path.slice(0, -1)), description: firstLine(category.description) ?? `View the commands in the ${name} category`, icon: categoryIcon(page.path[0]) }
+      return { title: name, parents: categoryParents(page.path.slice(0, -1)), description: firstLine(category.description) ?? describeCategory(name, category), icon: categoryIcon(page.path[0]) }
     },
     command: () => commandPage(page.id)
   }[page.type]()

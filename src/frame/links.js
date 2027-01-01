@@ -15,6 +15,8 @@ export const links = {
   terms: { label: "Terms", to: "/terms" }
 }
 
+export const homeTitle = "Wynem - A Multipurpose Discord Bot"
+
 export const main = [links.features, links.commands, links.guides, links.dashboard]
 export const extras = [links.developer, links.twitter, links.bluesky]
 export const socials = [links.discord, links.twitter, links.bluesky]

@@ -2,6 +2,7 @@ import { nextTick, ref } from "vue"
 import { START_LOCATION, createMemoryHistory, createRouter, createWebHistory } from "vue-router"
 import { features, loadFeature, pathToFeature } from "./features/features.js"
 import { guides, loadGuide, pathToGuide } from "./guides/guides.js"
+import { homeTitle } from "./frame/links.js"
 import { crossfade, crossfaded } from "./lib/crossfade.js"
 import { withSlash } from "./lib/paths.js"
 import { analytics } from "./lib/visits.js"
@@ -21,7 +22,7 @@ const pages = [
   {
     path: "/",
     component: () => import("./pages/home.vue"),
-    meta: { title: "Wynem", frame: true },
+    meta: { title: homeTitle, frame: true },
     beforeEnter(to) {
       const redirect = homeRedirect(to.query)
       if (redirect) return Object.assign(redirect, { replace: true })
