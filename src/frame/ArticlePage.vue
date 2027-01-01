@@ -4,20 +4,19 @@
   import SideNav from "./SideNav.vue"
   import SidebarLayout from "./SidebarLayout.vue"
 
-  const props = defineProps({ title: String, pages: Array })
+  const props = defineProps({ title: String, pages: Array, sections: Array })
 
   const route = useRoute()
   const { path } = route
 
   const article = ref()
-  const sections = ref([])
   const active = ref()
   let arriving = true
   let anchor
 
-  const groups = computed(() => props.pages.map(page => page.name === props.title ? Object.assign({}, page, { to: path, pages: sections.value.map(({ id, name }) => ({ name, to: `${path}#${id}` })) }) : page))
+  const groups = computed(() => props.pages.map(page => page.name === props.title ? Object.assign({}, page, { to: path, pages: props.sections.map(({ id, name }) => ({ name, to: `${path}#${id}` })) }) : page))
   const current = computed(() => active.value ? `${path}#${active.value}` : path)
-  const heading = computed(() => sections.value.find(({ id }) => id === active.value)?.name ?? props.title)
+  const heading = computed(() => props.sections.find(({ id }) => id === active.value)?.name ?? props.title)
 
   const findSections = () => Array.from(article.value.querySelectorAll("section"))
 
@@ -54,7 +53,6 @@
   watch(() => route.hash, follow, { flush: "post" })
 
   onMounted(() => {
-    sections.value = findSections().map(element => ({ id: element.id, name: element.dataset.name ?? element.querySelector("h2").textContent }))
     updateActive()
     addEventListener("scroll", onScroll, { passive: true })
     addEventListener("resize", updateActive)

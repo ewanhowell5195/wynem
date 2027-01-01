@@ -1,15 +1,26 @@
 <script setup>
   import LegalPage from "../legal/LegalPage.vue"
+
+  const sections = [
+    { id: "statement", name: "Privacy statement" },
+    { id: "information", name: "Information we collect", title: "The information we collect and how we collect it" },
+    { id: "use", name: "How we use information" },
+    { id: "opting-out", name: "Opting out" },
+    { id: "removal", name: "Removal of data" },
+    { id: "children", name: "Children's privacy" },
+    { id: "third-parties", name: "Third-party websites" },
+    { id: "rights", name: "Your rights" },
+    { id: "contact", name: "Contact information" }
+  ]
 </script>
 
 <template>
-  <LegalPage title="Privacy Policy" updated="24 December 2026">
+  <LegalPage title="Privacy Policy" updated="24 December 2026" :sections="sections">
     <p>By using the Discord bot Wynem, you agree that you have read and agree to this policy.</p>
     <p>This is our Privacy Policy, which will describe the types of data collected, how it is used, how to opt out of data collection, and how to remove your data.</p>
     <p>The terms "we", "us", and "our" refer to the owner and moderators of Wynem. The terms "bot" and "Wynem" refer to the Discord bot itself. The terms "you" and "your" refer to you, the user.</p>
     <p>We may update this Privacy Policy at any time. Any changes will be announced in the Wynem notices channel and on Bluesky, and the date at the top of this policy will be updated. Changes are effective from that date.</p>
-    <section id="statement">
-      <h2 class="ui-title">Privacy statement</h2>
+    <template #statement>
       <p>We respect the privacy of your information. This policy describes the types of information that we may collect from you or that you may provide when you use Wynem, as well as describing our practices for collecting, using, maintaining, protecting and disclosing that information.</p>
       <p>This policy applies to any data collected through these sources:</p>
       <ul>
@@ -18,9 +29,8 @@
         <li>Servers the bot is added to</li>
         <li>Any commands ran</li>
       </ul>
-    </section>
-    <section id="information" data-name="Information we collect">
-      <h2 class="ui-title">The information we collect and how we collect it</h2>
+    </template>
+    <template #information>
       <h3 class="ui-subheading">Personally identifiable information</h3>
       <p>Wynem collects and stores the Minecraft account (its UUID) that you link to your Discord account to allow Minecraft account-related commands to use your Discord name instead of requiring your Minecraft username each time. This link also allows others to check the Minecraft account associated with your Discord account. This information is provided voluntarily, can be removed by you at any time, and is stored locally on the bot server. This will only be personally identifiable if your Minecraft username is personally identifiable.</p>
       <h3 class="ui-subheading">Reminders</h3>
@@ -49,9 +59,8 @@
       <h3 class="ui-subheading">Commands</h3>
       <p>Any command executed through Wynem is sent to a private Discord channel. This logs the full message content, including attachments. If a command causes an error, the error and the message that caused it are also sent to a private Discord channel. This data is only stored within Discord, and is never stored locally.</p>
       <p>A record of how many times you have executed each command is stored in a local database on the bot server.</p>
-    </section>
-    <section id="use">
-      <h2 class="ui-title">How we use information</h2>
+    </template>
+    <template #use>
       <h3 class="ui-subheading">Bot installations</h3>
       <p>Bot installation and removal information is logged to keep track of the types of servers and user accounts where Wynem is being used, as well as the frequency with which Wynem is added or removed from servers or individual user accounts.</p>
       <h3 class="ui-subheading">Direct messages</h3>
@@ -59,9 +68,8 @@
       <h3 class="ui-subheading">Commands</h3>
       <p>Commands are logged to help track error messages and bot abuse. When an error occurs, the command logs can be used to see the activity that occurred around the error.</p>
       <p>Command usage statistics are recorded and stored so that users can see how much they use Wynem and which commands are their personal most popular. Only you can view your own command usage statistics.</p>
-    </section>
-    <section id="opting-out">
-      <h2 class="ui-title">Opting out</h2>
+    </template>
+    <template #opting-out>
       <p>How to opt out of having this data collected:</p>
       <h3 class="ui-subheading">Server owners/admins</h3>
       <p>To opt out of having any commands logged from your server, remove Wynem from your server.</p>
@@ -70,9 +78,8 @@
       <h3 class="ui-subheading">Users</h3>
       <p>To opt out of having direct messages logged, do not direct message the bot.</p>
       <p>To opt out of logging for commands or activities conducted through a User App, uninstall Wynem from your account.</p>
-    </section>
-    <section id="removal">
-      <h2 class="ui-title">Removal of data</h2>
+    </template>
+    <template #removal>
       <p>You can export the data Wynem stores about you, such as your settings and reminders, with the exportdata command. Server admins with the Manage Server permission can also use it to export the data Wynem stores about their server, including its settings and moderation records.</p>
       <p>Some commands exist for you to remove your own data, such as removing your linked Minecraft account, your text to speech language, your reminders, or your personal custom commands. These commands can be used to remove that data.</p>
       <h3 class="ui-subheading">Attachments</h3>
@@ -88,13 +95,11 @@
         <li>Data removed from the local database may remain in backups for up to 30 days.</li>
         <li>Server logs and moderation records are owned by the server they were created in, and can only be removed by that server's owners or admins.</li>
       </ul>
-    </section>
-    <section id="children">
-      <h2 class="ui-title">Children's privacy</h2>
+    </template>
+    <template #children>
       <p>Discord does not provide services to children under the age of 13, so this extends to the usage of Wynem. If you are a parent or guardian and you are aware that your child has provided us with personal data, please contact us so that we can remove it.</p>
-    </section>
-    <section id="third-parties">
-      <h2 class="ui-title">Third-party websites</h2>
+    </template>
+    <template #third-parties>
       <p>Wynem may contain links to third-party websites or services. These websites are operated independently of Wynem and have their own privacy policies and terms of service. We encourage you to review the privacy practices of any third-party website or service before sharing your personal information with them.</p>
       <p>Wynem never sells your information. Other than the backups described above, it only sends data to the following third-party services, and only when you or your server use the feature that needs them:</p>
       <ul>
@@ -103,21 +108,19 @@
         <li>GitHub receives issue numbers when a server's issue tracker is used.</li>
       </ul>
       <p>Any data collected through these third-party websites is separate from Wynem and is not governed by this Privacy Policy. We are not responsible for the privacy practices, content, or data handling of these websites. If you interact with these third-party sites or services through links provided by Wynem, please be aware that any data you choose to share is subject to their policies, not ours.</p>
-    </section>
-    <section id="rights">
-      <h2 class="ui-title">Your rights</h2>
+    </template>
+    <template #rights>
       <p>The developer of Wynem is responsible for the data described in this policy, and can be contacted through the contacts listed below.</p>
       <p>Data is processed on the basis of legitimate interests: providing the features you and your server choose to use, providing support, preventing abuse of Wynem, and keeping the bot running reliably.</p>
       <p>You have the right to access, correct, export, and request the removal of your data, and to object to or restrict how it is processed, except where this policy states otherwise. To use these rights, use the commands described above or contact us through the contacts listed below.</p>
       <p>If you are unhappy with how your data is handled, you can complain to the Information Commissioner's Office (<a href="https://ico.org.uk/" target="_blank">ico.org.uk</a>).</p>
-    </section>
-    <section id="contact">
-      <h2 class="ui-title">Contact information</h2>
+    </template>
+    <template #contact>
       <p>If you have any questions about this Privacy Policy, you can contact us:</p>
       <ul>
         <li>On Discord: <a href="https://discord.wynem.com/" target="_blank">Ewan's Server</a></li>
         <li>By email: <a href="mailto:contact@wynem.com">contact@wynem.com</a></li>
       </ul>
-    </section>
+    </template>
   </LegalPage>
 </template>

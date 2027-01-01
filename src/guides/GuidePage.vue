@@ -10,7 +10,7 @@
 </script>
 
 <template>
-  <ArticlePage :title="guide.name" :pages="pages">
+  <ArticlePage :title="guide.name" :pages="pages" :sections="content.sections">
     <template #above><BackLink to="/guides">Guides</BackLink></template>
     <ContentBlocks :blocks="content.intro" />
     <section v-for="section in content.sections" :id="section.id" :key="section.id">
