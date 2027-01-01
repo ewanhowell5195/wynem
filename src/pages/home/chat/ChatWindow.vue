@@ -16,11 +16,11 @@
   let observer
 
   function toEnd() {
-    list.value.scrollTop = list.value.scrollHeight
+    list.value.scrollTop = 0
   }
 
   function onScroll({ target }) {
-    pinned = target.scrollHeight - target.scrollTop - target.clientHeight < 48
+    pinned = target.scrollTop > -48
   }
 
   watch(() => props.chat.messages[props.chat.messages.length - 1]?.id, async () => {
@@ -54,7 +54,7 @@
       </header>
       <div ref="list" class="list" role="group" :aria-label="`Messages in ${channel}`" tabindex="0" @scroll.passive="onScroll">
         <div ref="content" class="content">
-          <ChatRow v-for="entry in chat.messages" :key="entry.id"><ChatMessage :entry="entry" /></ChatRow>
+          <ChatRow v-for="entry in chat.messages" :key="entry.id" :settled="entry.settled"><ChatMessage :entry="entry" /></ChatRow>
         </div>
       </div>
       <ChatInput :channel="channel" :input="chat.input" :typing="chat.typing" />
@@ -200,7 +200,7 @@
   .list
     display: flex
     flex: 1
-    flex-direction: column
+    flex-direction: column-reverse
     min-height: 0
     padding: 16px 16px 8px
     overflow-x: hidden
@@ -214,7 +214,6 @@
     display: flex
     flex: none
     flex-direction: column
-    margin-top: auto
 
   @media (max-width: 1160px)
     .chat-window

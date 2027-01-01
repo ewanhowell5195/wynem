@@ -1,6 +1,8 @@
 <script setup>
   import { ref, onMounted, onUnmounted } from "vue"
 
+  defineProps({ settled: Boolean })
+
   const row = ref()
   const inner = ref()
   let observer
@@ -25,7 +27,7 @@
 </script>
 
 <template>
-  <div ref="row" class="row" @transitionend="settle">
+  <div ref="row" class="row" :class="{ settled }" @transitionend="settle">
     <div ref="inner" class="inner"><slot></slot></div>
   </div>
 </template>
@@ -38,6 +40,12 @@
 
     &.moving
       overflow: hidden
+
+    &.settled
+      height: auto
+
+      .inner
+        animation: none
 
     & + .row .inner
       padding-top: 17px

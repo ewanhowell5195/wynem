@@ -19,8 +19,8 @@ export function useChat() {
   const answer = (step, reply) => add(Object.assign(step.text ? { reply: { image: step.member.avatar, name: step.member.name, message: step.text.replace(/{{(.+?)}}/g, "@$1") } } : { command: { image: step.member.avatar, user: step.member.name, name: step.command, options: step.options } }, reply))
 
   function show(step) {
-    if (step.text) post(step)
-    answer(step, step.edits?.[step.edits.length - 1] ?? step.reply)
+    if (step.text) post(step).settled = true
+    answer(step, step.edits?.[step.edits.length - 1] ?? step.reply).settled = true
   }
 
   async function write(target, key, text, wait) {
