@@ -5,11 +5,13 @@ import { featureColour, linkLabel, pathToFeature } from "../src/features/names.j
 import { links } from "../src/frame/links.js"
 import { data, findCategory, findPage, parseCommands, pathToCategory, pathToCommand } from "../src/lib/commands.js"
 import { escape } from "../src/lib/messages.js"
+import { withSlash } from "../src/lib/paths.js"
 import { readJSON } from "./json.js"
 
-const origin = "https://wynem.com"
+export const origin = "https://wynem.com"
 const logo = "logo/logo.webp"
 const metaBlock = /<title>[^]*?<meta name="theme-color"[^>]*>/
+const noindex = `<meta name="robots" content="noindex">`
 const analyticsScript = /\s*<script[^>]*googletagmanager[^>]*><\/script>/
 
 const button = ({ label, href, to }, name = label) => ({ label: name, url: href ?? to })
@@ -21,6 +23,7 @@ data.value = parseCommands(fs.readFileSync("public/assets/json/commands.json", "
 const pages = {
   "/": {
     title: "Wynem",
+    pageTitle: "Wynem",
     description: "Wynem is a multipurpose Discord bot, covering moderation, image editing, Minecraft, games, and a lot more!",
     buttons: [button(links.invite), button(links.features), button(links.commands)]
   },
@@ -31,13 +34,15 @@ const pages = {
     image: "embeds/features.webp"
   },
   "/guides": { title: "Guides", description: "Learn more about using Wynem", icon: "document" },
-  "/dashboard": { title: "Dashboard", description: "Manage Wynem in your servers", icon: "settings" },
-  "/colours": { title: "Colours", description: "View a colour palette", icon: "palette", buttons: [{ label: "View the palette command", url: pathToCommand("palette") }] },
+  "/dashboard": { title: "Dashboard", description: "Manage Wynem in your servers", icon: "settings", hidden: true },
+  "/colours": { title: "Colours", description: "View a colour palette", icon: "palette", buttons: [{ label: "View the palette command", url: pathToCommand("palette") }], hidden: true },
   "/contact": { title: "Contact", description: "Get help with Wynem, report a bug, or suggest something new", icon: "mail", buttons: [button(links.contact, "Open"), button(links.discord)] },
   "/privacy": { title: "Privacy Policy", description: "View the Privacy Policy for Wynem", icon: "document" },
   "/terms": { title: "Terms of Service", description: "View the Terms of Service for Wynem", icon: "document" },
   "/embed/chat": { pageTitle: "Chat - Wynem", embed: true }
 }
+
+export const missing = { pageTitle: "Page not found - Wynem", missing: true }
 
 function featurePage(id) {
   const feature = readJSON("content/features.json").find(feature => feature.id === id)
@@ -72,7 +77,8 @@ function commandsPage(pathname) {
     context: () => ({ title: contextCommands.name, description: "View the commands you can run by right-clicking a member or a message", icon: contextCommands.icon }),
     category() {
       const name = categoryName(page.path.at(-1))
-      return { title: name, description: firstLine(findCategory(page.path).description) ?? `View the commands in the ${name} category`, icon: categoryIcon(page.path[0]) }
+      const category = findCategory(page.path)
+      return { title: name, description: firstLine(category.description) ?? `View the commands in the ${name} category`, icon: categoryIcon(page.path[0]) }
     },
     command: () => commandPage(page.id)
   }[page.type]()
@@ -88,8 +94,8 @@ export function resolvePage(pathname) {
   for (const image of [thumbnail].concat(page.image ?? [])) {
     if (!fs.existsSync(`public/assets/images/${image}`)) throw new Error(`The embed for ${pathname} needs public/assets/images/${image}`)
   }
-  return Object.assign({ pageTitle: pathname === "/" ? page.title : `${page.title} - Wynem`, buttons: [{ label: "Open", url: pathname }] }, page, {
-    path: pathname === "/" ? pathname : `${pathname}/`,
+  return Object.assign({ pageTitle: `${page.title} - Wynem`, buttons: [{ label: "Open", url: pathname }] }, page, {
+    path: withSlash(pathname),
     thumbnail,
     colour: colours[page.colour ?? "blue"]
   })
@@ -104,12 +110,24 @@ export function listPages() {
   return Object.keys(pages).concat(content, "/commands", contextCommands.path, listCategories(data.value.categories), Object.keys(data.value.commands).map(pathToCommand))
 }
 
+export function listOldPages() {
+  const commands = Object.entries(data.value.commands).flatMap(([id, { category, slash, context }]) => [
+    ["prefix"].concat(category, id),
+    slash && ["slash"].concat(slash.split(" ")),
+    context && ["context", context.type, context.name.toLowerCase().replaceAll(" ", "-")]
+  ])
+  const groups = Object.values(data.value.commands).flatMap(({ slash }) => slash?.includes(" ") ? [["slash"].concat(slash.split(" ").slice(0, -1))] : [])
+  const categories = listCategories(data.value.categories).map(path => ["prefix"].concat(path.split("/").slice(2)))
+  const old = new Set(commands.concat(groups, categories).filter(Boolean).map(parts => parts.join("/")))
+  return Array.from(old, path => [`/commands/${path}/`, withSlash(findPage(path).redirect)])
+}
+
 function componentEmbed({ title, description, note, thumbnail, image, buttons, colour }, base) {
   const media = file => ({ media: { url: `${base}/assets/images/${file}` } })
   const text = [`## ${title}\n${description}`].concat(note ?? []).map(content => ({ type: 10, content }))
   const components = [{ type: 9, components: text, accessory: Object.assign({ type: 11 }, media(thumbnail)) }]
   if (image) components.push({ type: 12, items: [media(image)] })
-  components.push({ type: 1, components: buttons.map(({ label, url }) => ({ type: 2, style: 5, label, url: url.startsWith("/") ? base + url : url })) })
+  components.push({ type: 1, components: buttons.map(({ label, url }) => ({ type: 2, style: 5, label, url: url.startsWith("/") ? base + withSlash(url) : url })) })
   const json = JSON.stringify({ component: { type: 17, accent_color: parseInt(colour.slice(1), 16), components } }).replace(/</g, "\\u003c")
   if (Buffer.byteLength(json) > 3000) throw new Error(`The embed for "${title}" is ${Buffer.byteLength(json)} bytes, over Discord's 3000 byte limit`)
   return json
@@ -117,12 +135,13 @@ function componentEmbed({ title, description, note, thumbnail, image, buttons, c
 
 function renderEmbed(template, page) {
   if (!analyticsScript.test(template)) throw new Error("index.html has no analytics script to remove")
-  return template.replace(analyticsScript, "").replace(metaBlock, () => `<title>${escape(page.pageTitle)}</title>\n    <meta name="color-scheme" content="dark">\n    <meta name="robots" content="noindex">`)
+  return template.replace(analyticsScript, "").replace(metaBlock, () => `<title>${escape(page.pageTitle)}</title>\n    <meta name="color-scheme" content="dark">\n    ${noindex}`)
 }
 
 export function renderPage(template, page, base = origin) {
   if (!metaBlock.test(template)) throw new Error("index.html has no title and theme-color tags to replace")
   if (page.embed) return renderEmbed(template, page)
+  if (page.missing) return template.replace(metaBlock, () => `<title>${page.pageTitle}</title>\n    ${noindex}`)
   const image = `${base}/assets/images/${page.image ?? page.thumbnail}`
   const description = escape(plainText(page.description).replace(/\n/g, " "))
   const tags = [
@@ -140,5 +159,6 @@ export function renderPage(template, page, base = origin) {
     `<meta name="theme-color" content="${page.colour}">`,
     `<script id="discord:component-embed" type="application/json">${componentEmbed(page, base)}</script>`
   ]
+  if (page.hidden) tags.push(noindex)
   return template.replace(metaBlock, () => tags.join("\n    "))
 }

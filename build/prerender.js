@@ -8,8 +8,8 @@ const serverFolder = path.resolve("node_modules/.prerender")
 const commandsFile = "assets/json/commands.json"
 const root = `<div id="app"></div>`
 
-// Cloudflare serves the home page for addresses without a page of their own, and homeRedirect in src/router.js moves the old ?query addresses
-const hideElsewhere = `<script>if (location.pathname !== "/" || /[?&](commands|features|privacy|cem)/.test(location.search)) document.documentElement.classList.add("elsewhere")</script>
+// homeRedirect in src/router.js moves these old addresses
+const hideElsewhere = `<script>if (/[?&](commands|features|privacy|cem)/.test(location.search)) document.documentElement.classList.add("elsewhere")</script>
     <style>.elsewhere .prerendered { display: none }</style>`
 
 function listFiles(manifest, entries) {
