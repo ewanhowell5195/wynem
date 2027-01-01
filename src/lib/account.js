@@ -2,17 +2,17 @@ import { ref } from "vue"
 import { API } from "./api.js"
 
 export const account = ref()
-export const user = ref(readUser())
+export const user = ref(null)
 export const servers = ref([])
 export const serversLoaded = ref(false)
-export const serverCount = ref(import.meta.env.SSR ? 0 : Number(localStorage.getItem("servers")))
+export const serverCount = ref(0)
 
 let loadingServers
 
-function readUser() {
-  if (import.meta.env.SSR) return null
+export function restoreAccount() {
   const stored = JSON.parse(localStorage.getItem("user"))
-  return stored?.expires > Date.now() ? stored : null
+  user.value = stored?.expires > Date.now() ? stored : null
+  serverCount.value = Number(localStorage.getItem("servers"))
 }
 
 function setAccount(value) {

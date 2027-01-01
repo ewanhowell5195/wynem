@@ -4,10 +4,13 @@
   import FrameNav from "./Nav.vue"
   import FrameMenu from "./Menu.vue"
   import FrameFooter from "./Footer.vue"
+  import { restoreAccount } from "../lib/account.js"
   import { loadBot } from "./bot.js"
 
   const route = useRoute()
   const menuOpen = ref(false)
+
+  if (!import.meta.env.SSR) restoreAccount()
 
   watch(() => route.fullPath, () => menuOpen.value = false)
   onMounted(loadBot)
