@@ -15,6 +15,45 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+    <script>
+      (() => {
+        const files = "script[type=module][src^='/assets/'], link[rel=modulepreload][href^='/assets/'], link[rel=stylesheet][href^='/assets/']"
+        let recovering
+
+        // Cloudflare answers a missing file with a web page, which browsers then keep for hours
+        async function broken(url) {
+          try {
+            const response = await fetch(url, { cache: "reload" })
+            await response.arrayBuffer()
+            return !response.ok || response.headers.get("content-type").includes("html")
+          } catch {
+            return true
+          }
+        }
+
+        async function recover() {
+          if (recovering) return
+          recovering = true
+          if (document.readyState === "loading") await new Promise(resolve => addEventListener("DOMContentLoaded", resolve))
+          const page = document.querySelector("script[type=module]").src + location.pathname
+          const loaded = performance.getEntriesByType("resource").map(({ name }) => name).filter(name => name.startsWith(`${location.origin}/assets/`) && /[.](js|css)$/.test(name))
+          let urls = Array.from(new Set(loaded.concat(Array.from(document.querySelectorAll(files), file => file.src || file.href))))
+          for (let tries = 0; tries < 24; tries++) {
+            if (tries) await new Promise(resolve => setTimeout(resolve, 5000))
+            const results = await Promise.all(urls.map(broken))
+            urls = urls.filter((url, i) => results[i])
+            if (urls.length) continue
+            // sessionStorage throws in an iframe when third party cookies are blocked
+            if (window.name === page) return
+            window.name = page
+            return location.reload()
+          }
+        }
+
+        addEventListener("error", event => event.target !== window && event.target.matches(files) && recover(), true)
+        addEventListener("vite:preloadError", recover)
+      })()
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DH61BQEMV2"></script>
     <script type="module" src="/src/main.js"></script>
   </head>

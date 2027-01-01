@@ -145,6 +145,12 @@ if (!import.meta.env.SSR) {
     if (to.meta.frame) nextTick(analytics)
   })
 
+  let preloadError
+  addEventListener("vite:preloadError", event => preloadError = event.payload)
+  router.onError((error, to, from) => {
+    if (error === preloadError && from !== START_LOCATION) location.assign(to.fullPath)
+  })
+
   router.beforeResolve((to, from) => silent ? undefined : crossfade(to, from))
   router.afterEach(crossfaded)
 }
