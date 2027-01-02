@@ -87,7 +87,7 @@ function commandPage(id) {
 
 function commandsPage(pathname) {
   const page = findPage(pathname.slice("/commands".length))
-  if (page.redirect !== undefined || !page.type) return
+  if (!page.type) return
   const meta = {
     home: () => ({ title: "Commands", description: "View all of Wynem's commands, covering moderation, images, games, Minecraft, and a lot more", icon: links.commands.icon }),
     context: () => ({ title: contextCommands.name, parents: [sections.commands], description: "View the commands you can run by right-clicking a member or a message", icon: contextCommands.icon }),
@@ -124,18 +124,6 @@ function listCategories(categories, parents = []) {
 export function listPages() {
   const content = ["features", "guides"].flatMap(folder => readJSON(`content/${folder}.json`).map(({ id }) => `/${folder}/${id}`))
   return Object.keys(pages).concat(content, "/commands", contextCommands.path, listCategories(data.value.categories), Object.keys(data.value.commands).map(pathToCommand))
-}
-
-export function listOldPages() {
-  const commands = Object.entries(data.value.commands).flatMap(([id, { category, slash, context }]) => [
-    ["prefix"].concat(category, id),
-    slash && ["slash"].concat(slash.split(" ")),
-    context && ["context", context.type, context.name.toLowerCase().replaceAll(" ", "-")]
-  ])
-  const groups = Object.values(data.value.commands).flatMap(({ slash }) => slash?.includes(" ") ? [["slash"].concat(slash.split(" ").slice(0, -1))] : [])
-  const categories = listCategories(data.value.categories).map(path => ["prefix"].concat(path.split("/").slice(2)))
-  const old = new Set(commands.concat(groups, categories).filter(Boolean).map(parts => parts.join("/")))
-  return Array.from(old, path => [`/commands/${path}/`, withSlash(findPage(path).redirect)])
 }
 
 function componentEmbed({ title, description, note, thumbnail, image, buttons, colour }, base) {

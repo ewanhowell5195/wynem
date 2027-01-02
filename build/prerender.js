@@ -8,10 +8,6 @@ const serverFolder = path.resolve("node_modules/.prerender")
 const commandsFile = "assets/json/commands.json"
 const root = `<div id="app"></div>`
 
-// homeRedirect in src/router.js moves these old addresses
-const hideElsewhere = `<script>if (/[?&](commands|features|privacy|cem)/.test(location.search)) document.documentElement.classList.add("elsewhere")</script>
-    <style>.elsewhere .prerendered { display: none }</style>`
-
 function listFiles(manifest, entries) {
   const files = new Set()
   const seen = new Set()
@@ -44,7 +40,6 @@ export async function prerender(template, pathnames) {
     const { html, modules } = await render(pathname === "/" ? pathname : `${pathname}/`)
     const tags = listFiles(manifest, lazyEntries(manifest, pathname, modules)).filter(file => !template.includes(`"/${file}"`)).map(file => file.endsWith(".css") ? `<link rel="stylesheet" crossorigin href="/${file}">` : `<link rel="modulepreload" crossorigin href="/${file}">`)
     if (/^\/(commands|features\/)/.test(pathname)) tags.push(`<link rel="preload" as="fetch" crossorigin href="/${commandsFile}">`)
-    if (pathname === "/") tags.push(hideElsewhere)
     pages[pathname] = template.replace("</head>", () => `  ${tags.join("\n    ")}\n  </head>`).replace(root, () => `<div id="app"><div class="prerendered">${html}</div></div>`)
   }
   fs.rmSync(serverFolder, { recursive: true })

@@ -7,26 +7,13 @@ import { crossfade, crossfaded } from "./lib/crossfade.js"
 import { withSlash } from "./lib/paths.js"
 import { analytics } from "./lib/visits.js"
 
-function homeRedirect(query) {
-  if (query.commands) return { path: `/commands/${query.commands}/${query.command ?? ""}` }
-  if ("features" in query) return { path: "/features" }
-  if ("privacy" in query) return { path: "/privacy" }
-  if (query.cem) return { path: "/cem/", query: { entity: query.cem } }
-  if ("cem" in query) return { path: "/cem" }
-  if ("cem_animation_doc" in query) return { path: "/cemanimation" }
-}
-
 const contentPages = (entries, pathTo, load) => entries.map(entry => ({ path: pathTo(entry.id), component: () => load(entry), meta: { title: `${entry.name} - Wynem`, frame: true } }))
 
 const pages = [
   {
     path: "/",
     component: () => import("./pages/home.vue"),
-    meta: { title: homeTitle, frame: true },
-    beforeEnter(to) {
-      const redirect = homeRedirect(to.query)
-      if (redirect) return Object.assign(redirect, { replace: true })
-    }
+    meta: { title: homeTitle, frame: true }
   },
   {
     path: "/dashboard/:id([0-9]+|personal)?/:section([\\w-]+)?/:action(new|edit|import|duplicate)?/:name?/:command?",

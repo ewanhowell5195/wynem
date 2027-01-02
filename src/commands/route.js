@@ -4,6 +4,5 @@ import { pageTitle } from "./names.js"
 export async function findRoute(to) {
   if (!data.value && !await loadCommands()) return
   const page = findPage(to.params.path)
-  if (page.type) return { title: pageTitle(page) }
-  return page.redirect ? page : { missing: true }
+  return page.type ? { title: pageTitle(page) } : page
 }
