@@ -23,7 +23,7 @@ export const groups = [
   ] },
   { title: "Markdown", blocks: [
     { type: "embed", data: {
-      description: "Role mention <@&Moderator>, emoji <:star:> and slash command <:/help>\n[Site link](/features) and [outside link](https://discord.com)"
+      description: "Role mention <@&Moderator> and emoji <:star:>\n[Site link](/features) and [outside link](https://discord.com)"
     } }
   ] },
   { title: "Multiple embeds, colours, warning style", blocks: [

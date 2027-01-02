@@ -6,7 +6,6 @@ export function parseString(str) {
             .replace(/´/g, "`")
             .replace(/<@&(.+?)>/g, '<span class="ping role">@$1</span>')
             .replace(/<([@#].+?)>/g, '<span class="ping">$1</span>')
-            .replace(/<:(\/.+?)>/g, (s, m) => `<a class="ping" href="/commands/slash${m.replace(/\s/g, "/")}">${m}</a>`)
             .replace(/<:(.+?):>/g, '<img class="emoji" src="/assets/images/emojis/$1.webp" alt="$1" />')
             .replace(/<t:(.+?)>/g, '<span class="timestamp">$1</span>')
             .replace(/\*\*((?:.|\n)+?)\*\*/g, "<strong>$1</strong>")
